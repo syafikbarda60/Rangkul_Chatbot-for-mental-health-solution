@@ -4,10 +4,12 @@ import { useState } from "react";
 import { Icon } from "@/components/Icon";
 import { LogoMark } from "@/components/Logo";
 import { MoodChart } from "@/components/MoodChart";
-import { btn, PageHeader, panel } from "@/components/ui";
+import { PageHeader, panel } from "@/components/kit";
 import { MOODS } from "@/lib/data";
 import { fmtDate, startOfDay } from "@/lib/format";
 import { useRangkul } from "@/lib/store";
+import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 
 export default function Ringkasan() {
   const { tasks, journals, sessions, blocks } = useRangkul();
@@ -48,27 +50,27 @@ export default function Ringkasan() {
       <PageHeader title="Ringkasan mingguan" lead="Rangkuman tugas, mood, dan saran untuk minggu berikutnya." />
 
       <div className="mb-5 flex items-center gap-2">
-        <button onClick={() => setOffset(offset + 1)} className={btn.quiet} aria-label="Minggu sebelumnya"><Icon name="left" /></button>
-        <p className="min-w-44 text-center font-display text-lg font-bold">{offset === 0 ? "7 hari terakhir" : `${fmtDate(start)} - ${fmtDate(end)}`}</p>
-        <button onClick={() => setOffset(Math.max(0, offset - 1))} disabled={offset === 0} className={`${btn.quiet} disabled:opacity-30`} aria-label="Minggu berikutnya"><Icon name="right" /></button>
+        <Button onClick={() => setOffset(offset + 1)} variant="ghost" size="sm" aria-label="Minggu sebelumnya"><Icon name="left" /></Button>
+        <p className="min-w-44 text-center font-display text-lg font-medium">{offset === 0 ? "7 hari terakhir" : `${fmtDate(start)} - ${fmtDate(end)}`}</p>
+        <Button onClick={() => setOffset(Math.max(0, offset - 1))} disabled={offset === 0} variant="ghost" size="sm" className="disabled:opacity-30" aria-label="Minggu berikutnya"><Icon name="right" /></Button>
       </div>
 
       <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {stats.map((s) => (
           <div key={s.label} className={`${panel} px-5 py-4`}>
-            <dd className="font-display text-3xl font-extrabold">{s.value}</dd>
+            <dd className="font-display text-2xl font-medium tabular-nums">{s.value}</dd>
             <dt className="text-sm text-ink-soft">{s.label}</dt>
           </div>
         ))}
       </dl>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-        <section className={`${panel} p-5 sm:p-6`}>
-          <h2 className="text-xl font-bold">Mood harian</h2>
+      <div className="mt-6 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
+        <section className={`${panel} p-4 sm:p-5`}>
+          <h2 className="text-base font-medium">Mood harian</h2>
           <div className="mt-4"><MoodChart journals={journals} end={end} /></div>
         </section>
-        <section className={`${panel} p-5 sm:p-6`}>
-          <h2 className="text-xl font-bold">Sebaran mood</h2>
+        <section className={`${panel} p-4 sm:p-5`}>
+          <h2 className="text-base font-medium">Sebaran mood</h2>
           <ul className="mt-4 space-y-3">
             {tally.map((m) => (
               <li key={m.key} className="grid grid-cols-[84px_1fr_24px] items-center gap-3 text-sm">
@@ -84,10 +86,10 @@ export default function Ringkasan() {
         </section>
       </div>
 
-      <section className="mt-6 flex flex-col gap-4 rounded-3xl bg-pen p-6 text-white sm:flex-row sm:items-center">
-        <LogoMark size={40} />
+      <section className={`${panel} mt-6 flex flex-col gap-4 p-6 sm:flex-row sm:items-center`}>
+        <span className="neu-inset-sm grid size-14 shrink-0 place-items-center rounded-2xl"><LogoMark size={36} /></span>
         <p className="flex-1 leading-relaxed">{advice}</p>
-        <Link href="/curhat?mulai=atur" className="shrink-0 rounded-full bg-stabilo px-4 py-2 text-sm font-bold text-ink">Atur minggu depan</Link>
+        <Link href="/curhat?mulai=atur" className={`${buttonVariants()} shrink-0`}>Atur minggu depan</Link>
       </section>
     </>
   );
