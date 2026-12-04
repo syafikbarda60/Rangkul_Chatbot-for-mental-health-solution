@@ -1,9 +1,13 @@
 "use client";
 import { useState } from "react";
-import { btn, Field, input } from "./ui";
+import { Field } from "./kit";
 import { toLocalInput } from "@/lib/format";
 import { act, uid, type State } from "@/lib/store";
 import type { Priority, Task, TaskStatus } from "@/lib/types";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
+import { Textarea } from "@/components/ui/textarea";
 
 const PALETTE = ["#3346d3", "#1f6e4c", "#b0548a", "#c77a12", "#0f7b8a", "#7b4fd0", "#a2452f"];
 export const STATUS_LABEL: Record<TaskStatus, string> = { todo: "To do", doing: "Doing", done: "Done" };
@@ -57,30 +61,30 @@ export function TaskForm({ task, courses, onDone }: { task?: Task; courses: Stat
 
   return (
     <form onSubmit={save} className="space-y-4">
-      <Field label="Judul tugas"><input name="title" required maxLength={120} defaultValue={task?.title} className={input} placeholder="Laporan praktikum bab 3" /></Field>
+      <Field label="Judul tugas"><Input name="title" required maxLength={120} defaultValue={task?.title} placeholder="Laporan praktikum bab 3" /></Field>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Mata kuliah" hint="Ketik nama baru untuk menambah mata kuliah.">
-          <input name="course" list="course-list" defaultValue={courses.find((c) => c.id === task?.courseId)?.name} className={input} placeholder="Basis Data" />
+          <Input name="course" list="course-list" defaultValue={courses.find((c) => c.id === task?.courseId)?.name} placeholder="Basis Data" />
           <datalist id="course-list">{courses.map((c) => <option key={c.id} value={c.name} />)}</datalist>
         </Field>
-        <Field label="Tenggat"><input name="deadline" type="datetime-local" required defaultValue={toLocalInput(task?.deadline ?? tomorrow.toISOString())} className={input} /></Field>
+        <Field label="Tenggat"><Input name="deadline" type="datetime-local" required defaultValue={toLocalInput(task?.deadline ?? tomorrow.toISOString())} /></Field>
         <Field label="Prioritas">
-          <select name="priority" defaultValue={task?.priority ?? "sedang"} className={input}>
+          <NativeSelect name="priority" defaultValue={task?.priority ?? "sedang"}>
             {Object.entries(PRIORITY_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-          </select>
+          </NativeSelect>
         </Field>
         <Field label="Status">
-          <select name="status" defaultValue={task?.status ?? "todo"} className={input}>
+          <NativeSelect name="status" defaultValue={task?.status ?? "todo"}>
             {Object.entries(STATUS_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-          </select>
+          </NativeSelect>
         </Field>
       </div>
-      <Field label="Catatan"><textarea name="description" rows={3} defaultValue={task?.description} className={input} placeholder="Format, tempat pengumpulan, anggota kelompok..." /></Field>
+      <Field label="Catatan"><Textarea name="description" rows={3} defaultValue={task?.description} placeholder="Format, tempat pengumpulan, anggota kelompok..." /></Field>
       <div className="flex flex-wrap justify-between gap-2 pt-2">
-        {task ? <button type="button" onClick={remove} className={`${btn.quiet} text-redink hover:bg-redink-wash hover:text-redink`}>Hapus tugas</button> : <span />}
+        {task ? <Button variant="ghost" size="sm" type="button" onClick={remove} className="text-redink hover:bg-redink-wash hover:text-redink">Hapus tugas</Button> : <span />}
         <div className="flex gap-2">
-          <button type="button" onClick={onDone} className={btn.ghost}>Batal</button>
-          <button className={btn.primary}>{task ? "Simpan perubahan" : "Tambah tugas"}</button>
+          <Button variant="outline" type="button" onClick={onDone}>Batal</Button>
+          <Button>{task ? "Simpan perubahan" : "Tambah tugas"}</Button>
         </div>
       </div>
     </form>
