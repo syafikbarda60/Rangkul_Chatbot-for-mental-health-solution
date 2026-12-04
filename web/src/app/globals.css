@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+/* Rangkul: student notebook. Blue pen for actions, highlighter for "today",
+   red ink for overdue and crisis, mint for done and calm. */
+@theme {
+  --color-paper: #fbfbf8;
+  --color-sheet: #ffffff;
+  --color-ink: #1b2333;
+  --color-ink-soft: #545d70;
+  --color-line: #e3e6ee;
+  --color-pen: #3346d3;
+  --color-pen-deep: #2433a3;
+  --color-pen-wash: #eceffd;
+  --color-stabilo: #f5e663;
+  --color-stabilo-wash: #fcf7cf;
+  --color-mint: #bfe6d3;
+  --color-mint-deep: #1f6e4c;
+  --color-redink: #c73f2b;
+  --color-redink-wash: #fbe9e5;
+
+  --font-display: var(--font-bricolage);
+  --font-sans: var(--font-figtree);
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display), system-ui, sans-serif;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--color-pen);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+dialog::backdrop {
+  background: rgb(27 35 51 / 0.45);
+}
+
+/* Graph-paper grid, used only behind the hero week chart. */
+.grid-paper {
+  background-image:
+    linear-gradient(var(--color-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@keyframes rise {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+.bar-rise {
+  transform-origin: bottom;
+  animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes blink {
+  0%, 80%, 100% { opacity: 0.25; }
+  40% { opacity: 1; }
+}
+.typing-dot { animation: blink 1.2s infinite both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bar-rise, .typing-dot { animation: none; }
+}
