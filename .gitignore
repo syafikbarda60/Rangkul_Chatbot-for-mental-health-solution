@@ -13,3 +13,6 @@ node_modules/
 # secrets
 .env*
 !.env.example
+
+# design kit working files
+.taste-skill/
