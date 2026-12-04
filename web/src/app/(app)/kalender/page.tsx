@@ -1,9 +1,13 @@
 "use client";
 import { useMemo, useState } from "react";
 import { Icon } from "@/components/Icon";
-import { btn, Field, input, Modal, PageHeader, panel } from "@/components/ui";
+import { Field, Modal, PageHeader, panel } from "@/components/kit";
 import { fmtDate, fmtTime, sameDay, startOfDay, toLocalInput } from "@/lib/format";
 import { act, uid, useRangkul } from "@/lib/store";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
 const START_H = 7, END_H = 23, ROW = 44; // hour grid 07:00-23:00
 const MONTH = new Intl.DateTimeFormat("id-ID", { month: "long", year: "numeric" });
@@ -64,26 +68,26 @@ export default function Kalender() {
       <PageHeader
         title="Kalender"
         lead="Tenggat tugas, blok belajar dari saran AI, dan sesi konsultasi."
-        actions={<button onClick={() => setAdding(true)} className={btn.primary}><Icon name="plus" size={18} /> Blok belajar</button>}
+        actions={<Button onClick={() => setAdding(true)}><Icon name="plus" size={18} /> Blok belajar</Button>}
       />
 
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-1">
-          <button onClick={() => shift(-1)} className={btn.quiet} aria-label="Sebelumnya"><Icon name="left" /></button>
-          <button onClick={() => setCursor(new Date())} className={btn.ghost + " px-4 py-1.5"}>Hari ini</button>
-          <button onClick={() => shift(1)} className={btn.quiet} aria-label="Berikutnya"><Icon name="right" /></button>
-          <h2 className="ml-2 font-display text-xl font-bold capitalize">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-2">
+          <Button onClick={() => shift(-1)} variant="ghost" size="sm" aria-label="Sebelumnya"><Icon name="left" /></Button>
+          <Button variant="outline" size="sm" onClick={() => setCursor(new Date())}>Hari ini</Button>
+          <Button onClick={() => shift(1)} variant="ghost" size="sm" aria-label="Berikutnya"><Icon name="right" /></Button>
+          <h2 className="ml-2 font-display text-base font-medium capitalize">
             {mode === "minggu" ? `${fmtDate(week[0])} - ${fmtDate(week[6])}` : MONTH.format(cursor)}
           </h2>
         </div>
-        <div className="flex rounded-full border border-line bg-sheet p-1" role="group" aria-label="Tampilan kalender">
+        <ToggleGroup type="single" size="sm" spacing={2} aria-label="Tampilan kalender" value={mode} onValueChange={(v) => v && setMode(v as "minggu" | "bulan")}>
           {(["minggu", "bulan"] as const).map((m) => (
-            <button key={m} onClick={() => setMode(m)} aria-pressed={mode === m} className={`rounded-full px-4 py-1.5 text-sm font-semibold capitalize ${mode === m ? "bg-pen text-white" : "text-ink-soft"}`}>{m}an</button>
+            <ToggleGroupItem key={m} value={m} className="capitalize">{m}an</ToggleGroupItem>
           ))}
-        </div>
+        </ToggleGroup>
       </div>
 
-      <div className="mb-3 flex flex-wrap gap-4 text-xs font-semibold text-ink-soft">
+      <div className="mb-5 flex flex-wrap gap-4 text-xs font-medium text-ink-soft">
         <span className="flex items-center gap-1.5"><span className="size-3 rounded bg-pen" /> Saran AI</span>
         <span className="flex items-center gap-1.5"><span className="size-3 rounded bg-mint" /> Blok buatanmu</span>
         <span className="flex items-center gap-1.5"><span className="size-3 rounded bg-ink" /> Konsultasi</span>
@@ -93,15 +97,15 @@ export default function Kalender() {
       {mode === "minggu" ? (
         <div className={`${panel} overflow-x-auto`}>
           <div className="min-w-[760px]">
-            <div className="grid grid-cols-[52px_repeat(7,1fr)] border-b border-line">
+            <div className="grid grid-cols-[52px_repeat(7,minmax(0,1fr))] border-b border-line">
               <div />
               {week.map((d) => (
                 <div key={d.toISOString()} className={`border-l border-line px-2 py-2.5 ${sameDay(d, today) ? "bg-stabilo-wash" : ""}`}>
-                  <p className="text-xs font-semibold text-ink-soft">{WD[(d.getDay() + 6) % 7]}</p>
-                  <p className="font-display text-xl font-bold">{d.getDate()}</p>
+                  <p className="text-xs font-medium text-ink-soft">{WD[(d.getDay() + 6) % 7]}</p>
+                  <p className="font-display text-base font-medium">{d.getDate()}</p>
                   <div className="mt-1 space-y-1">
                     {dueOn(d).map((t) => (
-                      <p key={t.id} title={t.title} className={`truncate rounded-md border-l-[3px] bg-sheet px-1.5 py-0.5 text-[0.7rem] font-semibold ${t.status === "done" ? "text-ink-soft line-through" : ""}`} style={{ borderColor: color(t.courseId) }}>
+                      <p key={t.id} title={t.title} className={`neu-raised-sm truncate rounded-md border-l-[3px] px-1.5 py-0.5 text-[0.7rem] font-medium ${t.status === "done" ? "text-ink-soft line-through" : ""}`} style={{ borderColor: color(t.courseId) }}>
                         {t.title}
                       </p>
                     ))}
@@ -109,7 +113,7 @@ export default function Kalender() {
                 </div>
               ))}
             </div>
-            <div className="relative grid grid-cols-[52px_repeat(7,1fr)]">
+            <div className="relative grid grid-cols-[52px_repeat(7,minmax(0,1fr))]">
               <div>
                 {Array.from({ length: END_H - START_H }, (_, i) => (
                   <div key={i} style={{ height: ROW }} className="pr-2 pt-0.5 text-right text-[0.7rem] text-ink-soft">{String(START_H + i).padStart(2, "0")}:00</div>
@@ -124,7 +128,7 @@ export default function Kalender() {
                     const h = Math.max(22, ((+en - +s) / 36e5) * ROW - 2);
                     return (
                       <button key={e.id} onClick={() => setPicked(e)} style={{ top, height: h }} className={`absolute inset-x-1 overflow-hidden rounded-lg px-1.5 py-1 text-left text-[0.72rem] leading-tight ${TONE[e.kind]}`}>
-                        <span className="block font-semibold">{e.title}</span>
+                        <span className="block font-medium">{e.title}</span>
                         <span className="opacity-80">{fmtTime(e.start)}-{fmtTime(e.end)}</span>
                       </button>
                     );
@@ -136,7 +140,7 @@ export default function Kalender() {
         </div>
       ) : (
         <div className={`${panel} overflow-hidden`}>
-          <div className="grid grid-cols-7 border-b border-line text-center text-xs font-semibold text-ink-soft">
+          <div className="grid grid-cols-7 border-b border-line text-center text-xs font-medium text-ink-soft">
             {WD.map((w) => <div key={w} className="py-2">{w}</div>)}
           </div>
           <div className="grid grid-cols-7">
@@ -147,11 +151,11 @@ export default function Kalender() {
                 <button
                   key={d.toISOString()}
                   onClick={() => { setCursor(d); setMode("minggu"); }}
-                  className={`min-h-20 border-b border-l border-line p-1.5 text-left align-top sm:min-h-28 ${inMonth ? "" : "bg-paper text-ink-soft/60"} ${sameDay(d, today) ? "bg-stabilo-wash" : ""}`}
+                  className={`min-h-20 border-b border-l border-line p-1.5 text-left align-top sm:min-h-28 ${inMonth ? "" : "text-ink-soft/60"} ${sameDay(d, today) ? "bg-stabilo-wash" : ""}`}
                 >
-                  <span className="text-sm font-semibold">{d.getDate()}</span>
+                  <span className="text-sm font-medium">{d.getDate()}</span>
                   <span className="mt-1 hidden space-y-0.5 sm:block">
-                    {due.slice(0, 2).map((t) => <span key={t.id} className="block truncate rounded border-l-[3px] bg-sheet px-1 text-[0.68rem]" style={{ borderColor: color(t.courseId) }}>{t.title}</span>)}
+                    {due.slice(0, 2).map((t) => <span key={t.id} className="neu-raised-sm block truncate rounded border-l-[3px] px-1 text-[0.68rem]" style={{ borderColor: color(t.courseId) }}>{t.title}</span>)}
                     {evs.slice(0, 1).map((e) => <span key={e.id} className={`block truncate rounded px-1 text-[0.68rem] ${TONE[e.kind]}`}>{e.title}</span>)}
                     {due.length + evs.length > 3 && <span className="block text-[0.68rem] text-ink-soft">+{due.length + evs.length - 3} lagi</span>}
                   </span>
@@ -168,17 +172,17 @@ export default function Kalender() {
       <Modal open={adding} onClose={() => setAdding(false)} title="Tambah blok belajar">
         <form onSubmit={addBlock} className="space-y-4">
           <Field label="Untuk tugas">
-            <select name="task" className={input} defaultValue="">
+            <NativeSelect name="task" defaultValue="">
               <option value="">Tidak terkait tugas</option>
               {tasks.filter((t) => t.status !== "done").map((t) => <option key={t.id} value={t.id}>{t.title}</option>)}
-            </select>
+            </NativeSelect>
           </Field>
-          <Field label="Judul" hint="Kosongkan untuk memakai judul tugas."><input name="title" className={input} placeholder="Belajar bab regresi" /></Field>
+          <Field label="Judul" hint="Kosongkan untuk memakai judul tugas."><Input name="title" placeholder="Belajar bab regresi" /></Field>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Mulai"><input name="start" type="datetime-local" required defaultValue={toLocalInput(defaultStart.toISOString())} className={input} /></Field>
-            <Field label="Selesai"><input name="end" type="datetime-local" required defaultValue={toLocalInput(new Date(+defaultStart + 5400e3).toISOString())} className={input} /></Field>
+            <Field label="Mulai"><Input name="start" type="datetime-local" required defaultValue={toLocalInput(defaultStart.toISOString())} /></Field>
+            <Field label="Selesai"><Input name="end" type="datetime-local" required defaultValue={toLocalInput(new Date(+defaultStart + 5400e3).toISOString())} /></Field>
           </div>
-          <div className="flex justify-end gap-2"><button type="button" onClick={() => setAdding(false)} className={btn.ghost}>Batal</button><button className={btn.primary}>Simpan blok</button></div>
+          <div className="flex justify-end gap-2"><Button type="button" onClick={() => setAdding(false)} variant="outline">Batal</Button><Button>Simpan blok</Button></div>
         </form>
       </Modal>
 
@@ -188,9 +192,9 @@ export default function Kalender() {
             <p className="text-ink-soft">{fmtDate(picked.start)}, {fmtTime(picked.start)} sampai {fmtTime(picked.end)}</p>
             <p className="text-sm">{picked.kind === "ai" ? "Blok ini dari saran pembagian waktu Rangkul." : picked.kind === "user" ? "Blok belajar yang kamu buat." : "Sesi konsultasi. Kelola di halaman Konsultasi."}</p>
             {picked.kind !== "konsultasi" && (
-              <button onClick={() => { act((s) => { s.blocks = s.blocks.filter((b) => b.id !== picked.id); }); setPicked(null); }} className={btn.danger}>
+              <Button onClick={() => { act((s) => { s.blocks = s.blocks.filter((b) => b.id !== picked.id); }); setPicked(null); }} variant="destructive">
                 <Icon name="trash" size={16} /> Hapus blok
-              </button>
+              </Button>
             )}
           </div>
         )}
