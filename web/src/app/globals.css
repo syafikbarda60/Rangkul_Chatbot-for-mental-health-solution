@@ -1,76 +1,184 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-/* Rangkul: student notebook. Blue pen for actions, highlighter for "today",
-   red ink for overdue and crisis, mint for done and calm. */
-@theme {
-  --color-paper: #fbfbf8;
-  --color-sheet: #ffffff;
-  --color-ink: #1b2333;
-  --color-ink-soft: #545d70;
-  --color-line: #e3e6ee;
-  --color-pen: #3346d3;
-  --color-pen-deep: #2433a3;
-  --color-pen-wash: #eceffd;
-  --color-stabilo: #f5e663;
-  --color-stabilo-wash: #fcf7cf;
-  --color-mint: #bfe6d3;
-  --color-mint-deep: #1f6e4c;
-  --color-redink: #c73f2b;
-  --color-redink-wash: #fbe9e5;
+/* Rangkul, neumorphic. One warm-stone surface; depth comes from a light shadow up-left and a
+   warm dark shadow down-right. Blue pen for actions, highlighter for "today", red ink for
+   overdue and crisis, mint for done and calm. */
 
-  --font-display: var(--font-bricolage);
-  --font-sans: var(--font-figtree);
+:root {
+  /* surface and the two light sources */
+  --neu-bg: #e9e5de;
+  --neu-hi: #ffffff;
+  --neu-lo: #cdc6ba;
+
+  --ink: #1b2333;
+  --ink-soft: #485063; /* 4.6:1 on --neu-bg */
+  --pen: #3346d3;
+  --pen-deep: #2433a3;
+  --stabilo: #f5e663;
+  --mint: #bfe6d3;
+  --mint-deep: #1d6a49;
+  --redink: #b93a27; /* 4.6:1 on --neu-bg */
+
+  /* shadcn tokens */
+  --background: var(--neu-bg);
+  --foreground: var(--ink);
+  --card: var(--neu-bg);
+  --card-foreground: var(--ink);
+  --popover: var(--neu-bg);
+  --popover-foreground: var(--ink);
+  --primary: var(--pen);
+  --primary-foreground: #ffffff;
+  --secondary: var(--neu-bg);
+  --secondary-foreground: var(--ink);
+  --muted: #e1dcd4;
+  --muted-foreground: var(--ink-soft);
+  --accent: #ddd7cd;
+  --accent-foreground: var(--ink);
+  --destructive: var(--redink);
+  --border: rgb(27 35 51 / 0.09);
+  --input: rgb(27 35 51 / 0.09);
+  --ring: var(--pen);
+  --radius: 0.75rem;
+
+  /* the motion kit (landing page) reads these */
+  --bg: var(--neu-bg);
+  --action: var(--pen);
+  --action-ink: #ffffff;
 }
 
-html {
-  background: var(--color-paper);
-  color: var(--color-ink);
+@theme inline {
+  --font-sans: var(--font-mona);
+  --font-heading: var(--font-mona);
+  --font-display: var(--font-mona);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Rangkul names, kept so page code reads in the brand's words */
+  --color-paper: var(--neu-bg);
+  --color-sheet: var(--neu-bg);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: #d5cfc5;
+  --color-pen: var(--pen);
+  --color-pen-deep: var(--pen-deep);
+  --color-pen-wash: #d6dcee;
+  --color-stabilo: var(--stabilo);
+  --color-stabilo-wash: #efe5b0;
+  --color-mint: var(--mint);
+  --color-mint-deep: var(--mint-deep);
+  --color-redink: var(--redink);
+  --color-redink-wash: #efd6cd;
+
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.25);
+  --radius-2xl: calc(var(--radius) * 1.5);
+  --radius-3xl: calc(var(--radius) * 1.75);
+  --radius-4xl: calc(var(--radius) * 2.25);
 }
 
-body {
-  font-family: var(--font-sans), system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
+/* Depth utilities. Raised for things you can press, inset for things you fill in or that hold. */
+@utility neu-raised {
+  background-color: var(--neu-bg);
+  box-shadow: 4px 4px 10px var(--neu-lo), -4px -4px 10px var(--neu-hi);
+}
+@utility neu-raised-sm {
+  background-color: var(--neu-bg);
+  box-shadow: 2px 2px 5px var(--neu-lo), -2px -2px 5px var(--neu-hi);
+}
+@utility neu-inset {
+  background-color: var(--neu-bg);
+  box-shadow: inset 3px 3px 6px var(--neu-lo), inset -3px -3px 6px var(--neu-hi);
+}
+@utility neu-inset-sm {
+  background-color: var(--neu-bg);
+  box-shadow: inset 2px 2px 4px var(--neu-lo), inset -2px -2px 4px var(--neu-hi);
+}
+/* A coloured raised surface (primary button, the pen-blue band): same light, tinted shadows. */
+@utility neu-tint {
+  box-shadow: 3px 3px 8px var(--neu-lo), -3px -3px 8px var(--neu-hi), inset 1px 1px 0 rgb(255 255 255 / 0.25);
+}
+@utility neu-pressed {
+  box-shadow: inset 2px 2px 5px var(--neu-lo), inset -2px -2px 5px var(--neu-hi);
 }
 
-h1, h2, h3 {
-  font-family: var(--font-display), system-ui, sans-serif;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply bg-background font-sans text-foreground;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-mona), system-ui, sans-serif;
+    font-weight: 500;
+    font-stretch: 104%;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2.5px solid var(--pen);
+    outline-offset: 3px;
+  }
 }
 
-:focus-visible {
-  outline: 2.5px solid var(--color-pen);
-  outline-offset: 2px;
-  border-radius: 6px;
-}
-
-dialog::backdrop {
-  background: rgb(27 35 51 / 0.45);
-}
-
-/* Graph-paper grid, used only behind the hero week chart. */
+/* Graph-paper grid behind the week chart: the student's notebook. */
 .grid-paper {
   background-image:
-    linear-gradient(var(--color-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+    linear-gradient(rgb(27 35 51 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(27 35 51 / 0.07) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 
-@keyframes rise {
-  from { transform: scaleY(0); }
-  to { transform: scaleY(1); }
-}
-.bar-rise {
-  transform-origin: bottom;
-  animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
+@keyframes rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.bar-rise { transform-origin: bottom; animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 
-@keyframes blink {
-  0%, 80%, 100% { opacity: 0.25; }
-  40% { opacity: 1; }
-}
+@keyframes blink { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
 .typing-dot { animation: blink 1.2s infinite both; }
 
 @media (prefers-reduced-motion: reduce) {
   .bar-rise, .typing-dot { animation: none; }
+}
+
+/* One container: every landing section and the nav share these edges. */
+.wrap { width: 100%; max-width: 1600px; margin-inline: auto; padding-inline: clamp(20px, 5.56vw, 80px); }
+
+/* Landing: the hero's entrance, once on load, CSS only. */
+@keyframes enter-rise { from { opacity: 0; transform: translateY(22px); } }
+@keyframes enter-settle { from { opacity: 0; transform: scale(0.98); } }
+.hero[data-enter] .enter > * { animation: enter-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hero[data-enter] .enter > :nth-child(2) { animation-delay: 0.12s; }
+.hero[data-enter] .enter > :nth-child(3) { animation-delay: 0.22s; }
+.hero[data-enter] .enter > :nth-child(4) { animation-delay: 0.3s; }
+.hero[data-enter] .enter > :nth-child(5) { animation-delay: 0.36s; }
+.hero[data-enter] .enter-media { animation: enter-settle 1s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .hero[data-enter] .enter > *, .hero[data-enter] .enter-media { animation: none; }
 }
