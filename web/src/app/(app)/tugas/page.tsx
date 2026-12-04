@@ -3,13 +3,18 @@ import { useState } from "react";
 import { AutoFill } from "@/components/AutoFill";
 import { Icon } from "@/components/Icon";
 import { PRIORITY_LABEL, STATUS_LABEL, TaskForm } from "@/components/TaskForm";
-import { btn, Modal, PageHeader, panel } from "@/components/ui";
+import { Modal, PageHeader } from "@/components/kit";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { dueLabel, fmtDate, fmtTime } from "@/lib/format";
 import { act, useRangkul } from "@/lib/store";
 import type { Task, TaskStatus } from "@/lib/types";
 
 const COLUMNS: TaskStatus[] = ["todo", "doing", "done"];
-const PRIORITY_TONE = { tinggi: "bg-redink-wash text-redink", sedang: "bg-stabilo-wash text-[#7a6a00]", rendah: "bg-paper text-ink-soft" };
+const PRIORITY_TONE = { tinggi: "bg-redink-wash text-redink", sedang: "bg-stabilo-wash text-[#6b5c00]", rendah: "bg-background text-ink-soft neu-inset-sm" };
 
 export default function Tugas() {
   const { tasks, courses } = useRangkul();
@@ -33,37 +38,32 @@ export default function Tugas() {
         lead="Semua tenggat di satu tempat. Seret kartu untuk mengubah status."
         actions={
           <>
-            <button onClick={() => setPasting(true)} className={btn.ghost}><Icon name="paste" size={18} /> Tempel pengumuman</button>
-            <button onClick={() => setEditing("baru")} className={btn.primary}><Icon name="plus" size={18} /> Tambah tugas</button>
+            <Button variant="outline" onClick={() => setPasting(true)}><Icon name="paste" size={18} /> Tempel pengumuman</Button>
+            <Button onClick={() => setEditing("baru")}><Icon name="plus" size={18} /> Tambah tugas</Button>
           </>
         }
       />
 
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter mata kuliah">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <ToggleGroup type="single" size="sm" spacing={3} aria-label="Filter mata kuliah" value={filter} onValueChange={(v) => v && setFilter(v)}>
           {[{ id: "semua", name: "Semua", color: "" }, ...courses].map((c) => (
-            <button
-              key={c.id}
-              onClick={() => setFilter(c.id)}
-              aria-pressed={filter === c.id}
-              className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-sm font-semibold ${filter === c.id ? "border-ink bg-ink text-white" : "border-line bg-sheet text-ink-soft hover:border-ink/30"}`}
-            >
+            <ToggleGroupItem key={c.id} value={c.id} className="gap-2">
               {c.color && <span className="size-2.5 rounded-full" style={{ background: c.color }} />}
               {c.name}
-            </button>
+            </ToggleGroupItem>
           ))}
-        </div>
-        <div className="flex rounded-full border border-line bg-sheet p-1" role="group" aria-label="Tampilan">
+        </ToggleGroup>
+        <ToggleGroup type="single" size="sm" spacing={2} aria-label="Tampilan" value={view} onValueChange={(v) => v && setView(v as "board" | "tabel")}>
           {(["board", "tabel"] as const).map((v) => (
-            <button key={v} onClick={() => setView(v)} aria-pressed={view === v} className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-semibold capitalize ${view === v ? "bg-pen text-white" : "text-ink-soft"}`}>
+            <ToggleGroupItem key={v} value={v} className="capitalize">
               <Icon name={v === "board" ? "board" : "table"} size={16} /> {v}
-            </button>
+            </ToggleGroupItem>
           ))}
-        </div>
+        </ToggleGroup>
       </div>
 
       {view === "board" ? (
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-3">
           {COLUMNS.map((col) => {
             const items = shown.filter((t) => t.status === col);
             return (
@@ -73,12 +73,12 @@ export default function Tugas() {
                 onDragOver={(e) => { e.preventDefault(); setDragOver(col); }}
                 onDragLeave={() => setDragOver(null)}
                 onDrop={(e) => { move(e.dataTransfer.getData("text/plain"), col); setDragOver(null); }}
-                className={`rounded-3xl p-3 transition-colors ${dragOver === col ? "bg-pen-wash ring-2 ring-pen/30" : "bg-line/35"}`}
+                className={`neu-inset rounded-2xl p-3.5 transition-shadow ${dragOver === col ? "ring-2 ring-pen/40" : ""}`}
               >
-                <h2 className="flex items-center justify-between px-2 pb-3 pt-1 font-display text-lg font-bold">
-                  {STATUS_LABEL[col]} <span className="text-sm font-semibold text-ink-soft">{items.length}</span>
+                <h2 className="flex items-center justify-between px-2 pb-3.5 pt-1 text-lg">
+                  {STATUS_LABEL[col]} <span className="neu-raised-sm grid size-7 place-items-center rounded-full text-xs font-medium text-ink-soft">{items.length}</span>
                 </h2>
-                <ul className="space-y-2.5">
+                <ul className="space-y-3.5">
                   {items.map((t) => {
                     const c = course(t.courseId);
                     const late = t.status !== "done" && new Date(t.deadline) < now;
@@ -87,66 +87,67 @@ export default function Tugas() {
                         key={t.id}
                         draggable
                         onDragStart={(e) => e.dataTransfer.setData("text/plain", t.id)}
-                        className="group cursor-grab rounded-2xl border border-line bg-sheet p-3.5 active:cursor-grabbing"
+                        className="neu-raised-sm group cursor-grab rounded-2xl p-4 transition-transform duration-150 hover:-translate-y-0.5 active:cursor-grabbing"
                       >
                         <div className="flex items-start justify-between gap-2">
-                          <button onClick={() => setEditing(t)} className={`text-left font-semibold leading-snug hover:text-pen ${t.status === "done" ? "text-ink-soft line-through" : ""}`}>{t.title}</button>
+                          <button onClick={() => setEditing(t)} className={`text-left font-medium leading-snug hover:text-pen ${t.status === "done" ? "text-ink-soft line-through" : ""}`}>{t.title}</button>
                           {t.source === "ai" && <span title="Dibuat dari pengumuman" className="text-pen"><Icon name="spark" size={16} /></span>}
                         </div>
-                        <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs font-semibold">
-                          {c && <span className="rounded-md px-2 py-0.5 text-white" style={{ background: c.color }}>{c.name}</span>}
-                          <span className={`rounded-md px-2 py-0.5 ${PRIORITY_TONE[t.priority]}`}>{PRIORITY_LABEL[t.priority]}</span>
+                        <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs font-medium">
+                          {c && <Badge className="text-white" style={{ background: c.color }}>{c.name}</Badge>}
+                          <Badge className={PRIORITY_TONE[t.priority]}>{PRIORITY_LABEL[t.priority]}</Badge>
                           <span className={`ml-auto ${late ? "text-redink" : "text-ink-soft"}`}>{t.status === "done" ? fmtDate(t.deadline) : dueLabel(t.deadline)}</span>
                         </div>
                         {/* Keyboard and touch alternative to dragging */}
-                        <select
+                        <NativeSelect
+                          size="sm"
                           value={t.status}
                           onChange={(e) => move(t.id, e.target.value as TaskStatus)}
                           aria-label={`Status ${t.title}`}
-                          className="mt-2.5 w-full rounded-lg border border-line bg-paper px-2 py-1 text-xs font-semibold text-ink-soft md:hidden md:group-focus-within:block"
+                          className="mt-3 md:hidden md:group-focus-within:block"
                         >
-                          {COLUMNS.map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}
-                        </select>
+                          {COLUMNS.map((s) => <NativeSelectOption key={s} value={s}>{STATUS_LABEL[s]}</NativeSelectOption>)}
+                        </NativeSelect>
                       </li>
                     );
                   })}
-                  {items.length === 0 && <li className="rounded-2xl border border-dashed border-ink/15 px-3 py-6 text-center text-sm text-ink-soft">Seret tugas ke sini</li>}
+                  {items.length === 0 && <li className="rounded-2xl px-3 py-6 text-center text-sm text-ink-soft">Seret tugas ke sini</li>}
                 </ul>
               </section>
             );
           })}
         </div>
       ) : (
-        <div className={`${panel} overflow-x-auto`}>
+        <Card className="overflow-x-auto p-2 sm:p-3">
           <table className="w-full min-w-[720px] text-left text-sm">
-            <thead className="border-b border-line text-ink-soft">
+            <thead className="text-ink-soft">
               <tr>
-                {["Tugas", "Mata kuliah", "Prioritas", "Tenggat", "Status", ""].map((h) => <th key={h} className="px-4 py-3 font-semibold">{h}</th>)}
+                {["Tugas", "Mata kuliah", "Prioritas", "Tenggat", "Status", ""].map((h) => <th key={h} className="px-4 py-3 font-medium">{h}</th>)}
               </tr>
             </thead>
-            <tbody className="divide-y divide-line">
+            <tbody className="divide-y divide-[var(--neu-lo)]/40">
               {shown.map((t) => {
                 const c = course(t.courseId);
                 const late = t.status !== "done" && new Date(t.deadline) < now;
                 return (
-                  <tr key={t.id} className="hover:bg-paper">
-                    <td className={`px-4 py-3 font-semibold ${t.status === "done" ? "text-ink-soft line-through" : ""}`}>{t.title}</td>
+                  <tr key={t.id} className="transition-colors hover:bg-muted/60">
+                    <td className={`px-4 py-3 font-medium ${t.status === "done" ? "text-ink-soft line-through" : ""}`}>{t.title}</td>
                     <td className="px-4 py-3">{c ? <span className="inline-flex items-center gap-2"><span className="size-2.5 rounded-full" style={{ background: c.color }} />{c.name}</span> : "-"}</td>
-                    <td className="px-4 py-3"><span className={`rounded-md px-2 py-0.5 text-xs font-semibold ${PRIORITY_TONE[t.priority]}`}>{PRIORITY_LABEL[t.priority]}</span></td>
-                    <td className={`px-4 py-3 ${late ? "font-semibold text-redink" : ""}`}>{fmtDate(t.deadline)}, {fmtTime(t.deadline)}</td>
+                    <td className="px-4 py-3"><Badge className={PRIORITY_TONE[t.priority]}>{PRIORITY_LABEL[t.priority]}</Badge></td>
+                    <td className={`px-4 py-3 ${late ? "font-medium text-redink" : ""}`}>{fmtDate(t.deadline)}, {fmtTime(t.deadline)}</td>
                     <td className="px-4 py-3">
-                      <select value={t.status} onChange={(e) => move(t.id, e.target.value as TaskStatus)} aria-label={`Status ${t.title}`} className="rounded-lg border border-line bg-sheet px-2 py-1 font-semibold">
-                        {COLUMNS.map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}
-                      </select>
+                      <NativeSelect size="sm" className="w-32" value={t.status} onChange={(e) => move(t.id, e.target.value as TaskStatus)} aria-label={`Status ${t.title}`}>
+                        {COLUMNS.map((s) => <NativeSelectOption key={s} value={s}>{STATUS_LABEL[s]}</NativeSelectOption>)}
+                      </NativeSelect>
                     </td>
-                    <td className="px-4 py-3 text-right"><button onClick={() => setEditing(t)} className={btn.quiet} aria-label={`Ubah ${t.title}`}><Icon name="edit" size={16} /></button></td>
+                    <td className="px-4 py-3 text-right"><Button variant="ghost" size="icon-sm" onClick={() => setEditing(t)} aria-label={`Ubah ${t.title}`}><Icon name="edit" size={16} /></Button></td>
                   </tr>
                 );
               })}
               {shown.length === 0 && <tr><td colSpan={6} className="px-4 py-10 text-center text-ink-soft">Belum ada tugas di filter ini.</td></tr>}
             </tbody>
           </table>
-        </div>
+        </Card>
       )}
 
       <Modal open={editing !== null} onClose={() => setEditing(null)} title={editing === "baru" ? "Tambah tugas" : "Ubah tugas"}>
