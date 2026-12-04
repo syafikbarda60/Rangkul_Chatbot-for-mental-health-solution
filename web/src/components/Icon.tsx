@@ -25,11 +25,13 @@ const PATHS = {
   heart: "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z",
   table: "M4 5h16v14H4zM4 10h16M4 15h16M10 5v14",
   board: "M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v6h-4z",
+  down: "M6 9l6 6 6-6",
+  arrow: "M5 12h13M13 6l6 6-6 6",
 } as const;
 
 export type IconName = keyof typeof PATHS;
 
-export function Icon({ name, size = 20, className = "" }: { name: IconName; size?: number; className?: string }) {
+export function Icon({ name, size = 20, className = "", ...rest }: { name: IconName; size?: number; className?: string } & React.SVGProps<SVGSVGElement>) {
   return (
     <svg
       width={size}
@@ -42,6 +44,7 @@ export function Icon({ name, size = 20, className = "" }: { name: IconName; size
       strokeLinejoin="round"
       aria-hidden="true"
       className={className}
+      {...rest}
     >
       <path d={PATHS[name]} />
     </svg>
