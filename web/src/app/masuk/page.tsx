@@ -3,8 +3,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { AuthFrame, nextPath } from "@/components/AuthFrame";
-import { btn, Field, input } from "@/components/ui";
+import { Field } from "@/components/kit";
 import { act, useRangkul } from "@/lib/store";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 export default function Masuk() {
   const router = useRouter();
@@ -29,17 +31,17 @@ export default function Masuk() {
       lead="Lanjutkan dari tugas dan cerita terakhirmu."
       aside={
         <>
-          <p className="font-display text-4xl font-bold leading-tight">Satu tempat untuk tugas, jadwal, dan perasaanmu.</p>
-          <p className="mt-4 max-w-sm text-white/80">Datamu hanya bisa dibaca dari akunmu sendiri.</p>
+          <p className="font-display text-3xl font-medium leading-tight">Satu tempat untuk tugas, jadwal, dan perasaanmu.</p>
+          <p className="mt-4 max-w-sm text-ink-soft">Datamu hanya bisa dibaca dari akunmu sendiri.</p>
         </>
       }
     >
       <form onSubmit={submit} className="space-y-4">
-        <Field label="Email"><input name="email" type="email" required autoComplete="email" defaultValue={user?.email} className={input} placeholder="nama@kampus.ac.id" /></Field>
-        <Field label="Kata sandi"><input name="password" type="password" required autoComplete="current-password" className={input} /></Field>
+        <Field label="Email"><Input name="email" type="email" required autoComplete="email" defaultValue={user?.email} placeholder="nama@kampus.ac.id" /></Field>
+        <Field label="Kata sandi"><Input name="password" type="password" required autoComplete="current-password" /></Field>
         <Link href="/lupa-sandi" className="block text-right text-sm font-semibold text-pen hover:underline">Lupa kata sandi?</Link>
         {error && <p role="alert" className="text-sm font-semibold text-redink">{error}</p>}
-        <button className={`${btn.primary} w-full py-3`}>Masuk</button>
+        <Button className="w-full">Masuk</Button>
       </form>
       <p className="mt-6 text-sm text-ink-soft">
         Belum punya akun? <Link href="/daftar" className="font-semibold text-pen hover:underline">Daftar</Link>

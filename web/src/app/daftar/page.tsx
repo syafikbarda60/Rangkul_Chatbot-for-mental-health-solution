@@ -4,8 +4,10 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { AuthFrame } from "@/components/AuthFrame";
 import { Icon } from "@/components/Icon";
-import { btn, Field, input } from "@/components/ui";
+import { Field } from "@/components/kit";
 import { act, resetAll } from "@/lib/store";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 type Draft = { name: string; email: string; campus: string };
 
@@ -34,8 +36,8 @@ export default function Daftar() {
 
   const aside = (
     <>
-      <p className="font-display text-4xl font-bold leading-tight">Rangkul membaca bebanmu, bukan menilaimu.</p>
-      <p className="mt-4 max-w-sm text-white/80">Tidak ada skor produktivitas. Hanya gambaran minggu ini dan tawaran bantuan saat kamu butuh.</p>
+      <p className="font-display text-3xl font-medium leading-tight">Rangkul membaca bebanmu, bukan menilaimu.</p>
+      <p className="mt-4 max-w-sm text-ink-soft">Tidak ada skor produktivitas. Hanya gambaran minggu ini dan tawaran bantuan saat kamu butuh.</p>
     </>
   );
 
@@ -47,7 +49,7 @@ export default function Daftar() {
           <li className="flex gap-3"><Icon name="spark" className="mt-0.5 shrink-0 text-pen" /><span>Untuk membalas, Rangkul mengirim pesanmu beserta ringkasan tugas dan jurnal terakhir ke penyedia model AI. Penyedia ini tidak memakai datamu untuk melatih model.</span></li>
           <li className="flex gap-3"><Icon name="trash" className="mt-0.5 shrink-0 text-pen" /><span>Kamu bisa menghapus sesi curhat, jurnal, atau seluruh akun kapan saja dari halaman Profil.</span></li>
         </ul>
-        <div className="mt-6 space-y-3 rounded-3xl border border-line bg-sheet p-5">
+        <div className="mt-6 space-y-3 rounded-2xl neu-raised-sm p-5">
           <label className="flex gap-3 text-sm">
             <input type="checkbox" className="mt-0.5 size-4 accent-pen" checked={agree.ai} onChange={(e) => setAgree({ ...agree, ai: e.target.checked })} />
             Aku paham pesanku diproses oleh penyedia AI untuk menghasilkan balasan.
@@ -58,8 +60,8 @@ export default function Daftar() {
           </label>
         </div>
         <div className="mt-6 flex gap-3">
-          <button onClick={() => setDraft(null)} className={btn.ghost}>Kembali</button>
-          <button onClick={create} disabled={!agree.ai || !agree.emergency} className={`${btn.primary} flex-1`}>Setuju dan buat akun</button>
+          <Button onClick={() => setDraft(null)} variant="outline">Kembali</Button>
+          <Button onClick={create} disabled={!agree.ai || !agree.emergency} className="flex-1">Setuju dan buat akun</Button>
         </div>
       </AuthFrame>
     );
@@ -68,17 +70,17 @@ export default function Daftar() {
   return (
     <AuthFrame title="Buat akun Rangkul" lead="Gratis untuk mahasiswa aktif." aside={aside}>
       <form onSubmit={next} className="space-y-4">
-        <Field label="Nama panggilan"><input name="name" required autoComplete="nickname" className={input} placeholder="Dina" /></Field>
-        <Field label="Email"><input name="email" type="email" required autoComplete="email" className={input} placeholder="nama@kampus.ac.id" /></Field>
+        <Field label="Nama panggilan"><Input name="name" required autoComplete="nickname" placeholder="Dina" /></Field>
+        <Field label="Email"><Input name="email" type="email" required autoComplete="email" placeholder="nama@kampus.ac.id" /></Field>
         <Field label="Kampus" hint="Opsional. Membantu kami menampilkan layanan konseling yang relevan.">
-          <input name="campus" autoComplete="organization" className={input} placeholder="Politeknik Negeri Semarang" />
+          <Input name="campus" autoComplete="organization" placeholder="Politeknik Negeri Semarang" />
         </Field>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Kata sandi"><input name="password" type="password" required minLength={8} autoComplete="new-password" className={input} /></Field>
-          <Field label="Ulangi kata sandi"><input name="confirm" type="password" required autoComplete="new-password" className={input} /></Field>
+          <Field label="Kata sandi"><Input name="password" type="password" required minLength={8} autoComplete="new-password" /></Field>
+          <Field label="Ulangi kata sandi"><Input name="confirm" type="password" required autoComplete="new-password" /></Field>
         </div>
         {error && <p role="alert" className="text-sm font-semibold text-redink">{error}</p>}
-        <button className={`${btn.primary} w-full py-3`}>Lanjut</button>
+        <Button className="w-full">Lanjut</Button>
       </form>
       <p className="mt-6 text-sm text-ink-soft">
         Sudah punya akun? <Link href="/masuk" className="font-semibold text-pen hover:underline">Masuk</Link>

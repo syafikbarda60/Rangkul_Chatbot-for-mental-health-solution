@@ -2,7 +2,9 @@
 import Link from "next/link";
 import { useState } from "react";
 import { AuthFrame } from "@/components/AuthFrame";
-import { btn, Field, input } from "@/components/ui";
+import { btn, Field, input } from "@/components/kit";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 // ponytail: mock flow; the backend sends the 6-digit code by email and verifies it.
 export default function LupaSandi() {
@@ -22,21 +24,21 @@ export default function LupaSandi() {
     <AuthFrame
       title={step === "selesai" ? "Kata sandi diperbarui" : "Lupa kata sandi"}
       lead={step === "email" ? "Kami kirim kode 6 angka ke emailmu." : step === "kode" ? `Kode dikirim ke ${email}. Berlaku 10 menit.` : "Silakan masuk dengan kata sandi baru."}
-      aside={<p className="font-display text-4xl font-bold leading-tight">Tenang, tugas dan ceritamu tetap aman.</p>}
+      aside={<p className="font-display text-3xl font-medium leading-tight">Tenang, tugas dan ceritamu tetap aman.</p>}
     >
       {step === "email" && (
         <form onSubmit={(e) => { e.preventDefault(); setStep("kode"); }} className="space-y-4">
-          <Field label="Email"><input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={input} autoComplete="email" /></Field>
-          <button className={`${btn.primary} w-full py-3`}>Kirim kode</button>
+          <Field label="Email"><Input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" /></Field>
+          <Button className="w-full">Kirim kode</Button>
         </form>
       )}
       {step === "kode" && (
         <form onSubmit={reset} className="space-y-4">
           <Field label="Kode verifikasi"><input name="otp" inputMode="numeric" maxLength={6} required className={`${input} tracking-[0.4em]`} autoComplete="one-time-code" /></Field>
-          <Field label="Kata sandi baru"><input name="password" type="password" required autoComplete="new-password" className={input} /></Field>
+          <Field label="Kata sandi baru"><Input name="password" type="password" required autoComplete="new-password" /></Field>
           {error && <p role="alert" className="text-sm font-semibold text-redink">{error}</p>}
-          <button className={`${btn.primary} w-full py-3`}>Simpan kata sandi</button>
-          <button type="button" onClick={() => setStep("email")} className={btn.quiet}>Ganti email</button>
+          <Button className="w-full">Simpan kata sandi</Button>
+          <Button type="button" onClick={() => setStep("email")} variant="ghost" size="sm">Ganti email</Button>
         </form>
       )}
       {step === "selesai" && <Link href="/masuk" className={`${btn.primary} w-full py-3`}>Ke halaman masuk</Link>}
