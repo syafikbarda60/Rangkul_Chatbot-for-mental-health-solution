@@ -1,0 +1,27 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import { CrisisCard } from "@/components/CrisisCard";
+import { Logo } from "@/components/Logo";
+
+export const metadata: Metadata = { title: "Bantuan darurat" };
+
+// Public on purpose: someone in crisis should not need an account to see these numbers.
+export default function Bantuan() {
+  return (
+    <div className="mx-auto max-w-2xl px-5 py-6 sm:px-8">
+      <Logo />
+      <h1 className="mt-12 text-4xl font-bold">Bantuan darurat</h1>
+      <p className="mt-3 text-lg text-ink-soft">
+        Kalau kamu sedang berpikir untuk menyakiti diri atau merasa tidak aman, hubungi salah satu layanan ini sekarang. Semuanya gratis.
+      </p>
+      <div className="mt-8"><CrisisCard /></div>
+      <div className="mt-10 space-y-3 text-ink-soft">
+        <h2 className="text-xl font-bold text-ink">Sambil menunggu tersambung</h2>
+        <p>Pindah ke tempat yang aman dan ada orang lain di dekatmu. Jauhkan benda yang bisa melukai.</p>
+        <p>Coba napas 4-7-8: tarik napas 4 hitungan, tahan 7, buang perlahan 8. Ulangi beberapa kali.</p>
+        <p>Kabari satu orang yang kamu percaya: teman, keluarga, atau dosen wali.</p>
+      </div>
+      <Link href="/" className="mt-10 inline-block text-sm font-semibold text-pen hover:underline">Kembali ke Rangkul</Link>
+    </div>
+  );
+}
