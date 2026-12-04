@@ -4,7 +4,11 @@ import { useMemo } from "react";
 import { Icon } from "@/components/Icon";
 import { LogoMark } from "@/components/Logo";
 import { WeekChart } from "@/components/WeekChart";
-import { btn, panel } from "@/components/ui";
+import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
+import { Card, CardHeader, CardTitle } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { MOODS, moodOf } from "@/lib/data";
 import { dueLabel, fmtDate, fmtDayLong, fmtDayShort, fmtTime, greeting, sameDay } from "@/lib/format";
 import { proactiveGreeting } from "@/lib/mock-ai";
@@ -15,7 +19,7 @@ import { weekLoad } from "@/lib/workload";
 // Today is marked by the highlighter column, so labels stay short enough for phones.
 const LEVEL = {
   ringan: { label: "Ringan", tone: "bg-mint text-mint-deep" },
-  sedang: { label: "Sedang", tone: "bg-stabilo-wash text-[#7a6a00]" },
+  sedang: { label: "Sedang", tone: "bg-stabilo-wash text-[#6b5c00]" },
   berat: { label: "Berat", tone: "bg-redink-wash text-redink" },
 };
 
@@ -52,28 +56,43 @@ export default function Dashboard() {
   return (
     <>
       <header className="mb-6">
-        <h1 className="text-3xl font-bold md:text-[2.4rem]">{greeting()}, {user?.name.split(" ")[0]}.</h1>
-        <p className="mt-1 text-ink-soft capitalize">{fmtDayLong(now)}</p>
+        <h1 className="text-2xl md:text-[1.75rem]">{greeting()}, {user?.name.split(" ")[0]}.</h1>
+        <p className="mt-1 text-sm text-ink-soft capitalize">{fmtDayLong(now)}</p>
       </header>
 
+      {/* At a glance: four numbers the student checks first */}
+      <dl className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {[
+          { label: "Tugas terbuka", value: tasks.filter((t) => t.status !== "done").length, href: "/tugas", tone: "" },
+          { label: "Tenggat 7 hari", value: load.days.reduce((n, d) => n + d.tasks.length, 0), href: "/kalender", tone: "" },
+          { label: "Lewat tenggat", value: load.overdue.length, href: "/tugas", tone: load.overdue.length ? "text-redink" : "" },
+          { label: "Agenda mendatang", value: agenda.length, href: "/kalender", tone: "text-pen" },
+        ].map((k) => (
+          <Link key={k.label} href={k.href} className="neu-raised-sm rounded-2xl px-4 py-3 transition-transform duration-150 hover:-translate-y-px">
+            <dt className="text-xs font-medium text-ink-soft">{k.label}</dt>
+            <dd className={`mt-0.5 text-2xl font-medium tabular-nums ${k.tone}`}>{k.value}</dd>
+          </Link>
+        ))}
+      </dl>
+
       {checkIn && (
-        <section aria-label="Sapaan dari Rangkul" className="mb-6 flex flex-col gap-4 rounded-3xl bg-ink p-5 text-white sm:flex-row sm:items-center sm:p-6">
-          <LogoMark size={40} />
-          <p className="flex-1 leading-relaxed">{checkIn}</p>
-          <div className="flex shrink-0 gap-2">
-            <Link href="/curhat?mulai=atur" className="rounded-full bg-stabilo px-4 py-2 text-sm font-bold text-ink">Bagi waktunya</Link>
-            <Link href="/curhat" className="rounded-full border border-white/30 px-4 py-2 text-sm font-semibold">Cerita dulu</Link>
+        <Card aria-label="Sapaan dari Rangkul" className="mb-5 sm:flex-row sm:items-center">
+          <span className="neu-inset-sm grid size-11 shrink-0 place-items-center rounded-xl"><LogoMark size={28} /></span>
+          <p className="flex-1 text-sm leading-relaxed">{checkIn}</p>
+          <div className="flex shrink-0 flex-wrap gap-2">
+            <Link href="/curhat?mulai=atur" className={buttonVariants({ size: "sm" })}>Bagi waktu tugasku</Link>
+            <Link href="/curhat" className={buttonVariants({ variant: "outline", size: "sm" })}>Ceritakan dulu</Link>
           </div>
-        </section>
+        </Card>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
-        <div className="space-y-6">
-          <section className={`${panel} p-5 sm:p-6`}>
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-xl font-bold">Beban 7 hari ke depan</h2>
-              <span className={`rounded-lg px-2.5 py-1 text-sm font-bold ${LEVEL[load.level].tone}`}>{LEVEL[load.level].label}</span>
-            </div>
+      <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">
+        <div className="space-y-5">
+          <Card>
+            <CardHeader>
+              <CardTitle>Beban 7 hari ke depan</CardTitle>
+              <Badge className={LEVEL[load.level].tone}>{LEVEL[load.level].label}</Badge>
+            </CardHeader>
             <WeekChart
               compact
               days={load.days.map((d, i) => ({
@@ -85,93 +104,87 @@ export default function Dashboard() {
               }))}
             />
             {load.overdue.length > 0 && (
-              <p className="mt-4 rounded-2xl bg-redink-wash px-4 py-2.5 text-sm font-semibold text-redink">
+              <p className="neu-inset-sm rounded-2xl px-4 py-2.5 text-sm font-medium text-redink">
                 {load.overdue.length} tugas sudah lewat tenggat. <Link href="/tugas" className="underline">Lihat di Tugas</Link>
               </p>
             )}
-          </section>
+          </Card>
 
-          <section className={`${panel} p-5 sm:p-6`}>
-            <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-xl font-bold">Tenggat terdekat</h2>
-              <Link href="/tugas" className={btn.quiet}>Semua tugas</Link>
-            </div>
+          <Card>
+            <CardHeader>
+              <CardTitle>Tenggat terdekat</CardTitle>
+              <Link href="/tugas" className={buttonVariants({ variant: "ghost", size: "sm" })}>Buka semua tugas</Link>
+            </CardHeader>
             {upcoming.length === 0 ? (
               <p className="py-6 text-center text-ink-soft">Tidak ada tugas terbuka. Nikmati jedanya.</p>
             ) : (
-              <ul className="divide-y divide-line">
+              <ul className="space-y-2.5">
                 {upcoming.map((t) => {
                   const late = new Date(t.deadline) < now;
                   return (
-                    <li key={t.id} className="flex items-center gap-3 py-3">
-                      <input type="checkbox" aria-label={`Tandai selesai: ${t.title}`} className="size-5 shrink-0 accent-pen" checked={false} onChange={() => toggle(t.id)} />
+                    <li key={t.id} className="neu-raised-sm flex items-center gap-3 rounded-xl px-3.5 py-2.5">
+                      <Checkbox aria-label={`Tandai selesai: ${t.title}`} checked={false} onCheckedChange={() => toggle(t.id)} />
                       <span className="h-8 w-1 shrink-0 rounded-full" style={{ background: color(t.courseId) }} />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate font-semibold">{t.title}</p>
-                        <p className="text-sm text-ink-soft">{course(t.courseId) ?? "Tanpa mata kuliah"}</p>
+                        <p className="truncate text-sm font-medium">{t.title}</p>
+                        <p className="text-xs text-ink-soft">{course(t.courseId) ?? "Tanpa mata kuliah"}</p>
                       </div>
-                      <span className={`shrink-0 text-sm font-semibold ${late ? "text-redink" : "text-ink-soft"}`}>{dueLabel(t.deadline)}</span>
+                      <span className={`shrink-0 text-xs font-medium ${late ? "text-redink" : "text-ink-soft"}`}>{dueLabel(t.deadline)}</span>
                     </li>
                   );
                 })}
               </ul>
             )}
-          </section>
+          </Card>
         </div>
 
-        <div className="space-y-6">
-          <section className={`${panel} p-5 sm:p-6`}>
-            <h2 className="text-xl font-bold">Gimana perasaanmu hari ini?</h2>
-            <div className="mt-4 flex flex-wrap gap-2" role="radiogroup" aria-label="Mood hari ini">
+        <div className="space-y-5">
+          <Card>
+            <CardTitle>Gimana perasaanmu hari ini?</CardTitle>
+            <ToggleGroup type="single" spacing={3} size="sm" aria-label="Mood hari ini" value={todayMood ?? ""} onValueChange={(v) => v && checkMood(v as Mood)}>
               {MOODS.map((m) => (
-                <button
-                  key={m.key}
-                  role="radio"
-                  aria-checked={todayMood === m.key}
-                  onClick={() => checkMood(m.key)}
-                  className={`rounded-full border px-3.5 py-2 text-sm font-semibold transition-colors ${todayMood === m.key ? "border-ink text-ink" : "border-line text-ink-soft hover:border-ink/30"}`}
-                  style={todayMood === m.key ? { background: m.color } : undefined}
-                >
+                <ToggleGroupItem key={m.key} value={m.key} className="gap-2">
+                  <span className="size-2.5 rounded-full" style={{ background: m.color }} />
                   {m.label}
-                </button>
+                </ToggleGroupItem>
               ))}
-            </div>
-            <p className="mt-4 text-sm text-ink-soft">
+            </ToggleGroup>
+            <p className="text-sm text-ink-soft">
               {todayMood ? `Tercatat: ${moodOf(todayMood).label.toLowerCase()}. ` : ""}
-              <Link href="/jurnal" className="font-semibold text-pen hover:underline">Tulis jurnal hari ini</Link>
+              <Link href="/jurnal" className="font-medium text-pen hover:underline">Tulis jurnal hari ini</Link>
             </p>
-          </section>
+          </Card>
 
-          <section className={`${panel} p-5 sm:p-6`}>
-            <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-xl font-bold">Agenda</h2>
-              <Link href="/kalender" className={btn.quiet}>Kalender</Link>
-            </div>
+          <Card>
+            <CardHeader>
+              <CardTitle>Agenda</CardTitle>
+              <Link href="/kalender" className={buttonVariants({ variant: "ghost", size: "sm" })}>Buka kalender</Link>
+            </CardHeader>
             {agenda.length === 0 ? (
               <p className="py-4 text-sm text-ink-soft">Belum ada blok belajar. Minta Rangkul membagi waktumu di Curhat.</p>
             ) : (
               <ul className="space-y-2.5">
                 {agenda.map((a) => (
-                  <li key={a.id} className="flex gap-3 rounded-2xl bg-paper p-3">
+                  <li key={a.id} className="neu-inset-sm flex gap-3 rounded-2xl p-3">
                     <div className="w-14 shrink-0 text-center">
                       <p className="text-xs font-semibold capitalize text-ink-soft">{fmtDayShort(a.start)}</p>
-                      <p className="font-display text-lg font-bold leading-tight">{fmtTime(a.start)}</p>
+                      <p className="text-lg font-medium leading-tight tabular-nums">{fmtTime(a.start)}</p>
                     </div>
                     <div className="min-w-0">
-                      <p className="truncate font-semibold">{a.title}</p>
+                      <p className="truncate font-medium">{a.title}</p>
                       <p className="text-xs text-ink-soft">{a.kind}, sampai {fmtTime(a.end)}</p>
                     </div>
                   </li>
                 ))}
               </ul>
             )}
-          </section>
+          </Card>
 
-          <Link href="/konsultasi" className="flex items-center gap-4 rounded-3xl bg-mint p-5 hover:brightness-[0.98]">
-            <span className="grid size-11 place-items-center rounded-2xl bg-sheet text-mint-deep"><Icon name="consult" /></span>
+          <Link href="/konsultasi" className="neu-raised flex items-center gap-3.5 rounded-2xl p-4 transition-transform duration-150 hover:-translate-y-0.5 active:neu-pressed">
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-mint text-mint-deep"><Icon name="consult" /></span>
             <span>
-              <span className="block font-display text-lg font-bold">Butuh teman bicara profesional?</span>
-              <span className="text-sm text-ink/75">Jadwalkan sesi dengan psikolog atau konselor.</span>
+              <span className="block font-medium">Butuh teman bicara profesional?</span>
+              <span className="text-sm text-ink-soft">Jadwalkan sesi dengan psikolog atau konselor.</span>
             </span>
           </Link>
         </div>
