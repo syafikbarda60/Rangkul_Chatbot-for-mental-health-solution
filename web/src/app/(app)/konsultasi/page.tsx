@@ -1,11 +1,13 @@
 "use client";
 import { useMemo, useState } from "react";
 import { Icon } from "@/components/Icon";
-import { btn, Field, input, Modal, PageHeader, panel } from "@/components/ui";
+import { Field, Modal, PageHeader, panel } from "@/components/kit";
 import { COUNSELORS } from "@/lib/data";
 import { dayKey, fmtDate, fmtDayLong, fmtDayShort, fmtTime } from "@/lib/format";
 import { act, uid, useRangkul } from "@/lib/store";
 import type { Slot } from "@/lib/types";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
 
 export default function Konsultasi() {
   const { slots, bookings } = useRangkul();
@@ -46,27 +48,27 @@ export default function Konsultasi() {
       <PageHeader title="Konsultasi" lead="Jadwalkan sesi dengan psikolog atau konselor. Gratis dan rahasia. Sesi yang kamu pilih ikut tampil di kalender." />
 
       {mine.length > 0 && (
-        <section className="mb-8" aria-label="Sesi kamu">
-          <h2 className="mb-3 text-xl font-bold">Sesi kamu</h2>
-          <ul className="grid gap-3 md:grid-cols-2">
+        <section className="mb-6" aria-label="Sesi kamu">
+          <h2 className="mb-3 text-base font-medium">Sesi kamu</h2>
+          <ul className="grid gap-5 md:grid-cols-2">
             {mine.map((b) => {
               const c = counselor(b.counselorId);
               const past = new Date(b.end) < new Date();
               return (
                 <li key={b.id} className={`${panel} flex items-center gap-4 p-4 ${past ? "opacity-60" : ""}`}>
-                  <div className="w-16 shrink-0 rounded-2xl bg-ink py-2 text-center text-white">
+                  <div className="neu-inset-sm w-16 shrink-0 rounded-2xl py-2 text-center">
                     <p className="text-xs capitalize">{fmtDayShort(b.start)}</p>
-                    <p className="font-display text-2xl font-bold leading-none">{new Date(b.start).getDate()}</p>
+                    <p className="font-display text-lg font-medium leading-none">{new Date(b.start).getDate()}</p>
                     <p className="text-xs">{fmtTime(b.start)}</p>
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-semibold">{c.name}</p>
-                    <p className={`text-sm font-semibold ${b.status === "menunggu" ? "text-[#8a6d00]" : "text-mint-deep"}`}>
+                    <p className="truncate font-medium">{c.name}</p>
+                    <p className={`text-sm font-medium ${b.status === "menunggu" ? "text-[#6b5c00]" : "text-mint-deep"}`}>
                       {past ? "Selesai" : b.status === "menunggu" ? "Menunggu konfirmasi" : "Terkonfirmasi"}
                     </p>
                     {b.note && <p className="truncate text-sm text-ink-soft">{b.note}</p>}
                   </div>
-                  {!past && <button onClick={() => cancel(b.id)} className={`${btn.quiet} hover:bg-redink-wash hover:text-redink`}>Batalkan</button>}
+                  {!past && <Button onClick={() => cancel(b.id)} variant="ghost" size="sm" className="text-redink hover:text-redink">Batalkan</Button>}
                 </li>
               );
             })}
@@ -74,26 +76,26 @@ export default function Konsultasi() {
         </section>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_1.15fr]">
+      <div className="grid gap-5 lg:grid-cols-[1fr_1.15fr]">
         <section aria-label="Pilih konselor">
-          <h2 className="mb-3 text-xl font-bold">Pilih konselor</h2>
-          <ul className="space-y-3">
+          <h2 className="mb-3 text-base font-medium">Pilih konselor</h2>
+          <ul className="space-y-5">
             {COUNSELORS.map((c) => (
               <li key={c.id}>
                 <button
                   onClick={() => { setCounselorId(c.id); setDay(null); }}
                   aria-pressed={counselorId === c.id}
-                  className={`flex w-full gap-4 rounded-3xl border p-4 text-left transition-colors ${counselorId === c.id ? "border-pen bg-pen-wash/60" : "border-line bg-sheet hover:border-ink/25"}`}
+                  className={`flex w-full gap-4 rounded-2xl p-5 text-left transition-[box-shadow,transform] duration-150 ${counselorId === c.id ? "neu-inset" : "neu-raised hover:-translate-y-0.5"}`}
                 >
-                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-mint font-display text-lg font-bold text-mint-deep">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-mint font-display text-lg font-medium text-mint-deep">
                     {c.name.split(" ").slice(0, 2).map((w) => w[0]).join("")}
                   </span>
                   <span className="min-w-0">
-                    <span className="block font-semibold">{c.name}</span>
-                    <span className="text-sm font-semibold capitalize text-pen">{c.type}</span>
+                    <span className="block font-medium">{c.name}</span>
+                    <span className="text-sm font-medium capitalize text-pen">{c.type}</span>
                     <span className="mt-1 block text-sm text-ink-soft">{c.bio}</span>
                     <span className="mt-2 flex flex-wrap gap-1.5">
-                      {c.focus.map((f) => <span key={f} className="rounded-md bg-paper px-2 py-0.5 text-xs font-semibold text-ink-soft">{f}</span>)}
+                      {c.focus.map((f) => <span key={f} className="rounded-md neu-raised-sm px-2 py-0.5 text-xs font-medium text-ink-soft">{f}</span>)}
                     </span>
                   </span>
                 </button>
@@ -102,29 +104,29 @@ export default function Konsultasi() {
           </ul>
         </section>
 
-        <section className={`${panel} h-fit p-5 sm:p-6`} aria-label="Pilih jadwal">
-          <h2 className="text-xl font-bold">Pilih waktu</h2>
+        <section className={`${panel} h-fit p-4 sm:p-5`} aria-label="Pilih jadwal">
+          <h2 className="text-base font-medium">Pilih waktu</h2>
           {days.length === 0 ? (
             <p className="mt-4 text-ink-soft">Belum ada jadwal terbuka untuk konselor ini. Coba konselor lain, atau hubungi hotline jika mendesak.</p>
           ) : (
             <>
-              <div className="-mx-1 mt-4 flex gap-2 overflow-x-auto px-1 pb-2">
+              <div className="-mx-2 mt-5 flex gap-3 overflow-x-auto px-2 pb-3 pt-1">
                 {days.map((d) => (
                   <button
                     key={dayKey(d)}
                     onClick={() => setDay(dayKey(d))}
                     aria-pressed={activeDay === dayKey(d)}
-                    className={`w-16 shrink-0 rounded-2xl border py-2 text-center ${activeDay === dayKey(d) ? "border-pen bg-pen text-white" : "border-line hover:border-ink/25"}`}
+                    className={`w-16 shrink-0 rounded-2xl py-2 text-center transition-[box-shadow,color] duration-150 ${activeDay === dayKey(d) ? "neu-inset-sm text-pen" : "neu-raised-sm hover:text-pen"}`}
                   >
                     <span className="block text-xs capitalize">{fmtDayShort(d)}</span>
-                    <span className="block font-display text-xl font-bold">{new Date(d).getDate()}</span>
+                    <span className="block font-display text-base font-medium">{new Date(d).getDate()}</span>
                     <span className="block text-[0.68rem]">{fmtDate(d).split(" ")[1]}</span>
                   </button>
                 ))}
               </div>
-              <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
+              <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {daySlots.map((s) => (
-                  <button key={s.id} onClick={() => { setSlot(s); setDone(false); }} className="rounded-2xl border border-line py-3 font-semibold hover:border-pen hover:text-pen">
+                  <button key={s.id} onClick={() => { setSlot(s); setDone(false); }} className="rounded-2xl neu-raised-sm py-3 font-medium tabular-nums transition-transform duration-150 hover:-translate-y-px hover:text-pen active:neu-pressed">
                     {fmtTime(s.start)} - {fmtTime(s.end)}
                   </button>
                 ))}
@@ -140,20 +142,20 @@ export default function Konsultasi() {
           <div className="space-y-4">
             <p className="flex items-center gap-2 font-semibold text-mint-deep"><Icon name="check" /> Sesi masuk ke kalendermu dengan status menunggu konfirmasi.</p>
             <p className="text-ink-soft">Konselor biasanya mengonfirmasi dalam 1x24 jam. Kalau keadaan mendesak, jangan menunggu: hubungi hotline.</p>
-            <button onClick={() => setSlot(null)} className={btn.primary}>Selesai</button>
+            <Button onClick={() => setSlot(null)}>Selesai</Button>
           </div>
         ) : (
           <form onSubmit={confirmBooking} className="space-y-4">
-            <div className="rounded-2xl bg-paper p-4">
+            <div className="rounded-2xl neu-inset-sm p-4">
               <p className="font-semibold">{counselor(slot.counselorId).name}</p>
               <p className="text-sm capitalize text-ink-soft">{fmtDayLong(slot.start)}, {fmtTime(slot.start)} - {fmtTime(slot.end)}</p>
             </div>
             <Field label="Yang ingin kamu bicarakan" hint="Opsional. Hanya dibaca oleh konselor yang kamu pilih.">
-              <textarea name="note" rows={3} maxLength={500} className={input} placeholder="Misalnya: sulit tidur sejak tugas menumpuk" />
+              <Textarea name="note" rows={3} maxLength={500} placeholder="Misalnya: sulit tidur sejak tugas menumpuk" />
             </Field>
             <div className="flex justify-end gap-2">
-              <button type="button" onClick={() => setSlot(null)} className={btn.ghost}>Batal</button>
-              <button className={btn.primary}>Minta sesi</button>
+              <Button type="button" onClick={() => setSlot(null)} variant="outline">Batal</Button>
+              <Button>Minta sesi</Button>
             </div>
           </form>
         ))}
