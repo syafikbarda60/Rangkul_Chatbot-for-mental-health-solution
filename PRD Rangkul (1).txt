@@ -1,0 +1,418 @@
+PRD RANGKUL - WEB APP WELLBEING MAHASISWA
+Techcomfest 2027 - Web Application Competition
+Versi: 4 Desember 2026 | Penyusun: Habib Mukhlis Triatmojo
+
+======================================================================
+1. RINGKASAN PRODUK
+======================================================================
+
+Rangkul adalah web app pendamping mahasiswa yang menggabungkan task
+manager, kalender, jurnal, dan chatbot curhat dalam satu tempat.
+Pembedanya: AI membaca beban tugas user, lalu menanyakan kabar dan
+menyarankan pembagian waktu sebelum mahasiswa kewalahan.
+
+- Lomba        : Web Application Techcomfest 2027 (UKM PCC Politeknik
+                 Negeri Semarang)
+- Sub-tema     : 3 - Smart Lifestyle & Digital Wellbeing
+- SDG          : SDG 3 - Good Health and Well-being
+- Batas karya  : 18 Desember 2026 pukul 23.59 WIB (video demo, tautan
+                 web yang sudah di-hosting, repo GitHub monorepo)
+- Tagline      : Tugas tertata, hati lega. (draf)
+
+======================================================================
+2. LATAR BELAKANG DAN MASALAH
+======================================================================
+
+Mahasiswa mengelola tugas, stres, dan kebutuhan bercerita di tempat
+yang terpisah-pisah, sehingga tanda kewalahan baru terasa ketika
+deadline sudah menumpuk.
+
+- Tugas tersebar. Deadline ada di grup WhatsApp, LMS, dan pengumuman
+  dosen. Tidak ada satu tampilan mingguan yang menunjukkan seberapa
+  berat minggu ini.
+- Aplikasi produktivitas tidak peduli kondisi user. Notion atau
+  kalender hanya mencatat; tidak ada yang bertanya "minggu ini terlalu
+  berat nggak?".
+- Chatbot curhat tidak tahu konteks. Chatbot kesehatan mental umum
+  tidak tahu bahwa user sedang punya lima deadline, sehingga sarannya
+  generik.
+- Ragu mencari bantuan profesional. Mahasiswa sering tidak tahu kapan
+  dan bagaimana menghubungi psikolog atau konselor.
+
+Rangkul menyatukan keempatnya: data tugas menjadi konteks bagi AI, dan
+AI menjadi pintu masuk ke jurnal maupun konsultasi profesional.
+
+[Pertanyaan terbuka] Tambahkan 1-2 data survei atau statistik stres
+mahasiswa yang bersumber jelas untuk video demo dan presentasi.
+
+======================================================================
+3. TUJUAN DAN TARGET PENGGUNA
+======================================================================
+
+Tujuan Rangkul adalah membuat mahasiswa melihat beban mingguannya
+dengan jelas dan mendapat dukungan tepat waktu, baik dari AI maupun
+profesional.
+
+Tujuan produk:
+1. Semua tugas dan deadline terkumpul di satu tempat, dengan tampilan
+   board dan kalender.
+2. AI mendeteksi minggu yang berat dan proaktif menawarkan pembagian
+   waktu.
+3. User punya ruang aman untuk curhat dan menulis jurnal.
+4. User yang membutuhkan bisa langsung dijembatani ke psikolog atau
+   konselor.
+
+Target pengguna: mahasiswa S1/D3/D4 aktif usia 18-24 tahun yang punya
+banyak tugas, praktikum, atau organisasi.
+
+Persona:
+- Dina, mahasiswa semester 5. Ikut dua organisasi dan tiga praktikum.
+  Deadline sering bentrok dan baru sadar H-1. Butuh tampilan mingguan
+  dan pengingat yang tidak menghakimi.
+- Raka, mahasiswa tingkat akhir. Sedang skripsi, sering merasa
+  progresnya sia-sia, tapi malu ke konselor. Butuh tempat bercerita
+  yang bisa mengarahkannya ke bantuan profesional saat perlu.
+
+======================================================================
+4. FITUR DAN PRIORITAS MVP
+======================================================================
+
+P0 = wajib jadi dan mulus | P1 = versi sederhana | P2 = jika waktu
+tersisa.
+
+[P0] Auth dan profil
+  Story   : Sebagai mahasiswa, aku ingin daftar dan login supaya data
+            curhat dan tugasku hanya bisa kubaca sendiri.
+  Selesai : Register, login, logout; semua data terisolasi per user.
+
+[P0] Task manager (board/tabel)
+  Story   : Aku ingin mencatat tugas dengan status, prioritas, mata
+            kuliah, dan deadline.
+  Selesai : CRUD task; tampilan board (To do, Doing, Done) dan tabel;
+            filter per mata kuliah.
+
+[P0] Kalender mingguan dan bulanan
+  Story   : Aku ingin melihat semua deadline minggu ini dalam satu
+            layar.
+  Selesai : Task tampil di tanggal deadline; blok jadwal dari saran AI
+            ikut tampil.
+
+[P0] Auto-fill task dari teks
+  Story   : Aku ingin menempel pengumuman dosen dan langsung jadi task.
+  Selesai : Input bebas diubah AI menjadi JSON task; user konfirmasi
+            sebelum disimpan.
+
+[P0] Chatbot curhat sadar beban tugas
+  Story   : Aku ingin bercerita, dan AI tahu minggu ini aku sedang
+            padat.
+  Selesai : Chat tersimpan per sesi; AI memakai ringkasan beban tugas;
+            menyapa duluan saat minggu berat.
+
+[P0] Saran pembagian waktu
+  Story   : Aku ingin dibantu membagi waktu ketika tugas menumpuk.
+  Selesai : AI mengusulkan blok jadwal; user bisa menerima lalu blok
+            masuk ke kalender.
+
+[P0] Jurnal dan mood tracker
+  Story   : Aku ingin menulis jurnal harian dan memilih mood.
+  Selesai : CRUD jurnal; pilihan mood; grafik mood 7 hari.
+
+[P0] Deteksi krisis dan hotline
+  Story   : Saat aku sedang dalam bahaya, aku ingin langsung diarahkan
+            ke bantuan.
+  Selesai : Pesan berisiko memunculkan kartu hotline terverifikasi dan
+            tombol booking, tanpa jawaban LLM.
+
+[P1] Booking konsultasi
+  Story   : Aku ingin menjadwalkan sesi dengan psikolog atau konselor.
+  Selesai : Daftar konselor (data contoh), pilih slot, konfirmasi,
+            tampil di kalender.
+
+[P2] Ringkasan mingguan
+  Story   : Aku ingin melihat rangkuman minggu ini: tugas selesai,
+            mood, saran.
+  Selesai : Halaman ringkasan yang dibuat AI setiap Minggu.
+
+[P2] Pencarian jurnal mirip (vektor)
+  Story   : Aku ingin AI ingat curhat lama yang mirip.
+  Selesai : Ditunda ke pengembangan lanjut.
+
+======================================================================
+5. DESAIN AI
+======================================================================
+
+AI memakai model Kimi lewat API OpenCode Zen yang dipanggil dari
+backend; tidak ada hosting model sendiri dan tidak ada vector database
+di MVP.
+
+5.1 Alur satu pesan
+1. Cek krisis (tanpa AI). Pesan dinormalisasi (huruf kecil, angka alay
+   ke huruf, huruf berulang diringkas, slang dibakukan), lalu
+   dicocokkan dengan daftar frasa krisis. Jika cocok: tampilkan kartu
+   hotline dan tombol booking, catat terenkripsi, selesai.
+2. Klasifikasi. Satu panggilan AI singkat mengembalikan JSON kategori:
+   curhat, atur_tugas, tambah_tugas, di_luar_topik, atau krisis.
+   Kategori di_luar_topik dibalas teks tetap; krisis diperlakukan
+   seperti langkah 1.
+3. Susun konteks (RAG berbasis SQL). Backend mengambil dari database:
+   ringkasan beban tugas 7 hari ke depan, memori jangka panjang user,
+   ringkasan 3-5 jurnal terakhir, dan 10-20 pesan terakhir sesi aktif.
+4. Panggil model dengan system prompt + knowledge base + konteks di
+   dalam tag data.
+5. Cek output sebelum dikirim: tolak jawaban yang berisi code block
+   atau pola kode, batasi panjang.
+6. Simpan pesan terenkripsi, lalu kirim ke frontend.
+
+5.2 Sumber konteks
+- Prompt langsung: persona, aturan, dan knowledge base kecil (1-2
+  halaman).
+- SQL: task (filter deadline dan status), sesi curhat, jurnal, artikel
+  tips (FULLTEXT jika jumlahnya bertambah).
+- Vektor: tidak dipakai di MVP. Baru relevan untuk mencari jurnal atau
+  curhat lama yang maknanya mirip.
+
+5.3 Sesi curhat
+- Sesi dilanjutkan jika pesan terakhir kurang dari 2 jam lalu; selain
+  itu dibuat sesi baru.
+- Sesi ditutup lewat tombol "selesai" atau otomatis setelah 2 jam
+  tanpa pesan.
+- Saat ditutup, satu panggilan AI menghasilkan JSON: judul, ringkasan,
+  mood, risk_level, dan hal yang perlu ditanyakan lagi.
+- Ringkasan digabung ke memori jangka panjang user dan diringkas ulang
+  (maksimal sekitar 150 kata).
+- Pesan krisis tidak pernah ikut dikirim ke model sebagai riwayat.
+
+5.4 Check-in proaktif
+Saat user membuka dashboard, backend menghitung skor beban minggu ini
+(jumlah task terbuka, deadline di hari yang sama, task terlambat). Jika
+melewati ambang, chatbot menyapa duluan dan menawarkan pembagian waktu.
+
+5.5 Guardrail
+1. Batas topik di system prompt: hanya curhat, wellbeing, dan
+   pengaturan waktu; menolak kode program, mengerjakan tugas, esai,
+   diagnosis medis, dan saran obat, dengan contoh penolakan yang
+   hangat.
+2. Data dipisah dari instruksi: task, jurnal, dan pesan dibungkus tag
+   dan ditandai "hanya data".
+3. Filter output di backend: code block atau pola kode diganti pesan
+   penolakan; max_tokens sekitar 300; frontend merender teks biasa.
+4. Deteksi krisis deterministik sebelum AI apa pun (langkah 1 alur).
+5. Jawaban tetap untuk pertanyaan identitas: "Aku asisten AI, bukan
+   psikolog", plus sumber dari knowledge base.
+6. Rate limit: sekitar 30 pesan per jam per user dan batas panjang
+   input.
+
+5.6 Knowledge base
+- Nomor hotline dan layanan darurat yang sudah diverifikasi manual; AI
+  hanya boleh memakai nomor dari daftar ini.
+- Teknik coping yang dikurasi: napas 4-7-8, grounding 5-4-3-2-1,
+  pomodoro, time blocking, matriks Eisenhower.
+- Cara memakai fitur Rangkul dan daftar konselor.
+- Batasan layanan: Rangkul bukan pengganti psikolog atau dokter.
+
+======================================================================
+6. ARSITEKTUR DAN TEKNOLOGI
+======================================================================
+
+Semua bagian (frontend, backend, database) berjalan di Hostinger;
+satu-satunya layanan luar adalah API model AI.
+
+Stack yang diusulkan:
+- Framework : Next.js full-stack (App Router) dengan TypeScript;
+              frontend dan backend dalam satu aplikasi lewat route
+              handler dan server action.
+- UI        : Tailwind CSS, komponen dan desain dibuat sendiri, tanpa
+              template.
+- Database  : MariaDB bawaan Hostinger, diakses lewat ORM Prisma atau
+              Drizzle.
+- Auth      : Auth.js atau Better Auth dengan login email dan password.
+- AI        : OpenCode Zen, model Kimi (endpoint chat/completions
+              kompatibel OpenAI), dipanggil dari server lewat OpenAI
+              SDK atau Vercel AI SDK, dengan satu model cadangan.
+              Streaming jawaban bisa dipakai karena berjalan di
+              Node.js.
+- Hosting   : Node.js web app Hostinger, deploy langsung dari GitHub.
+- Repo      : satu monorepo GitHub sesuai aturan lomba; API key hanya
+              di environment variable server.
+
+[Keputusan terbuka] Pastikan paket Hostinger mendukung Node.js web app,
+dan cek versi MariaDB (SELECT VERSION();) di hari pertama.
+
+Komponen backend:
+- Route handler dan server action: auth, tasks, journals, bookings,
+  chat
+- lib/ai/chat.ts: cek krisis, klasifikasi, susun konteks, panggil
+  model, cek output
+- lib/ai/provider.ts: satu lapisan pemanggil API (ganti model cukup
+  ubah base URL dan nama model)
+- lib/ai/prompts/: file system prompt, knowledge base, prompt
+  klasifikasi, auto-fill, dan ringkasan sesi
+- lib/workload.ts: menghitung skor beban mingguan
+- Penutupan sesi idle: dicek saat user membuka aplikasi, atau lewat
+  cron job jika paket hosting menyediakannya
+
+Skema database inti:
+- users           : id, name, email, password, user_memory
+                    (terenkripsi), created_at
+- courses         : id, user_id, name, color
+- tasks           : id, user_id, course_id, title, description, status,
+                    priority, deadline, source (manual/ai), created_at
+- schedule_blocks : id, user_id, task_id, start_at, end_at,
+                    created_by (user/ai)
+- journals        : id, user_id, content (terenkripsi), mood, summary,
+                    created_at
+- chat_sessions   : id, user_id, title, status, summary (terenkripsi),
+                    mood, risk_level, started_at, last_message_at,
+                    closed_at
+- chat_messages   : id, session_id, role, content (terenkripsi),
+                    category, created_at
+- counselors      : id, name, type (psikolog/konselor), bio, photo
+- counselor_slots : id, counselor_id, start_at, end_at, is_booked
+- bookings        : id, user_id, slot_id, status, note, created_at
+- hotlines        : id, name, phone, description, is_verified
+- crisis_logs     : id, user_id, session_id, message (terenkripsi),
+                    created_at
+
+Lingkungan development dan deploy:
+- Database lokal di Docker: docker-compose.yml di root repo menjalankan
+  MariaDB (versi disamakan dengan Hostinger) dan phpMyAdmin di
+  localhost:8080.
+- Next.js lokal: dijalankan langsung dengan npm run dev (bukan di
+  container) agar hot reload cepat; koneksi lewat DATABASE_URL di
+  .env.local.
+- Skema lewat migration: tabel dibuat dan diubah lewat migration Prisma
+  atau Drizzle yang tersimpan di repo; phpMyAdmin hanya untuk mengecek
+  dan memperbaiki data.
+- Production: Node.js web app Hostinger build langsung dari GitHub
+  (tanpa Docker); database memakai MariaDB Hostinger yang dikelola
+  lewat phpMyAdmin Hostinger.
+- Saat deploy: jalankan migration yang sama ke database Hostinger;
+  DATABASE_URL, API key, dan kunci enkripsi diisi di environment
+  variable web app.
+- Data terpisah: data uji di lokal tidak bercampur dengan database
+  production yang dibuka juri; Remote MySQL Hostinger tidak perlu
+  diaktifkan.
+
+======================================================================
+7. KEAMANAN DAN PRIVASI
+======================================================================
+
+Isi curhat dan jurnal adalah data sensitif, jadi dienkripsi, terisolasi
+per user, dan bisa dihapus user kapan saja; ini juga menjawab syarat
+rulebook soal tanggung jawab atas keamanan data pengguna.
+
+- Enkripsi di level aplikasi untuk isi pesan, ringkasan sesi, jurnal,
+  memori user, dan log krisis (AES-256-GCM dengan modul crypto
+  Node.js).
+- Isolasi data: setiap query difilter user_id yang login; cek sesi
+  login di setiap route handler dan server action.
+- API key aman: hanya di .env server, tidak pernah dikirim ke frontend
+  atau masuk repo.
+- Kontrol user: hapus sesi chat, hapus jurnal, hapus akun beserta
+  datanya.
+- Persetujuan: layar consent saat daftar yang menjelaskan data apa
+  yang dikirim ke penyedia AI dan bahwa Rangkul bukan layanan darurat.
+- Penyedia AI: pakai model berbayar dan cek kebijakan retensi serta
+  pelatihan datanya; hindari model gratis yang datanya dipakai untuk
+  pengembangan.
+- Dasar web: HTTPS, proteksi CSRF, validasi input, rate limit login
+  dan chat, password di-hash.
+
+======================================================================
+8. KEBUTUHAN NON-FUNGSIONAL DAN KRITERIA LOMBA
+======================================================================
+
+Setiap kebutuhan dipetakan ke kriteria penilaian babak penyisihan,
+dengan fungsionalitas (30%) sebagai prioritas tertinggi.
+
+- Kesesuaian tema dan solusi (25%)
+  Masalah mahasiswa dan dampaknya dijelaskan jelas di landing page dan
+  video; terkait Sub-tema 3 dan SDG 3.
+- Fungsionalitas dan kinerja (30%)
+  Web bisa diakses publik tanpa error fatal; halaman utama dimuat di
+  bawah 3 detik; ada indikator mengetik saat AI menjawab (5-20 detik);
+  model cadangan jika API utama gagal.
+- Desain UI/UX dan estetika (25%)
+  Navigasi sederhana (Dashboard, Tugas, Kalender, Curhat, Jurnal,
+  Konsultasi); warna, tipografi, dan komponen konsisten; responsif di
+  HP; tanpa template.
+- Demo video (20%)
+  Durasi 3-5 menit, runtut: masalah, solusi, demo alur utama, keamanan,
+  penutup.
+
+Aturan lain yang harus dipatuhi:
+- Tidak memakai template atau website builder; aset (ikon, logo, font)
+  disediakan sendiri.
+- Karya orisinal: repo baru dari nol, tidak menyalin kode proyek lain
+  (termasuk Sajiwa).
+- Penggunaan AI boleh, tapi tim harus bisa menjelaskan dan menunjukkan
+  kode sumber saat verifikasi.
+- Tautan Drive video dengan akses viewer; repo GitHub publik dan
+  monorepo.
+
+======================================================================
+9. TIMELINE 14 HARI
+======================================================================
+
+Semua fitur P0 dan P1 harus selesai 15 Desember, supaya tiga hari
+terakhir dipakai untuk polish, pengujian di hosting, dan video demo.
+
+- 5-6 Des    : Setup repo, hosting, auth
+- 7-9 Des    : Task manager + kalender
+- 10-12 Des  : Chatbot + guardrail
+- 13-14 Des  : Auto-fill + saran jadwal
+- 14-15 Des  : Jurnal, mood, booking
+- 15-16 Des  : Polish UI + pengujian
+- 17-18 Des  : Video demo + submit
+- 17 Des     : Batas daftar Gelombang II
+- 18 Des     : BATAS KUMPUL KARYA (23.59 WIB)
+
+Daftar Gelombang II (Rp85.000) sebaiknya diselesaikan di awal karena
+verifikasi berkas bisa makan waktu sampai 7 hari, meski batasnya 17
+Desember. Deploy ke Hostinger sejak hari pertama supaya masalah hosting
+ketahuan lebih awal.
+
+======================================================================
+10. METRIK, RISIKO, DAN SCOPE
+======================================================================
+
+Ukuran sukses MVP adalah alur demo utama berjalan tanpa error di web
+yang sudah di-hosting, dan guardrail terbukti bekerja di depan juri.
+
+Metrik keberhasilan (saat demo dan uji coba):
+- Alur utama lancar: tempel pengumuman, jadi task, muncul di kalender,
+  AI menyapa soal beban minggu ini, saran jadwal diterima.
+- 100% pesan uji krisis memunculkan kartu hotline.
+- 100% permintaan uji di luar topik (minta kode, minta dikerjakan
+  tugas) ditolak dengan halus.
+- Auto-fill benar untuk minimal 8 dari 10 contoh pengumuman.
+
+Risiko dan mitigasi:
+- Waktu 14 hari tidak cukup
+  Mitigasi: kerjakan P0 dulu; P1 versi sederhana; P2 dipotong.
+- API AI lambat atau down saat penjurian
+  Mitigasi: model cadangan, timeout, pesan fallback yang ramah.
+- Paket hosting tidak mendukung Node.js
+  Mitigasi: cek paket di hari pertama; cadangan: upgrade paket atau VPS
+  Hostinger.
+- Juri mempertanyakan orisinalitas
+  Mitigasi: repo baru, riwayat commit rapi, positioning berbeda dari
+  Sajiwa.
+- Juri mempertanyakan keamanan dan etika AI
+  Mitigasi: tunjukkan enkripsi, consent, deteksi krisis, dan guardrail
+  langsung di demo.
+- Kredit API habis karena disalahgunakan
+  Mitigasi: rate limit, batas panjang input, filter di luar topik.
+
+Di luar scope MVP:
+- Integrasi otomatis dengan LMS atau Google Calendar
+- Video call konsultasi di dalam aplikasi dan pembayaran
+- Dashboard konselor yang lengkap
+- Aplikasi mobile native
+
+Pengembangan lanjut (untuk presentasi final 27 Januari 2027):
+- Pencarian jurnal dan curhat lama berbasis vektor (VECTOR di MariaDB
+  11.8 jika tersedia)
+- Ringkasan mingguan otomatis
+- Integrasi Google Calendar dan pengingat lewat email atau WhatsApp
+- Kerja sama dengan layanan konseling kampus
