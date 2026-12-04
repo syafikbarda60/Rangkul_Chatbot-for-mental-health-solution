@@ -2,9 +2,11 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Icon } from "@/components/Icon";
-import { btn, Field, input, PageHeader, panel } from "@/components/ui";
+import { Field, PageHeader, panel } from "@/components/kit";
 import { fmtDayLong } from "@/lib/format";
 import { act, resetAll, useRangkul } from "@/lib/store";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 export default function Profil() {
   const router = useRouter();
@@ -37,17 +39,17 @@ export default function Profil() {
 
   return (
     <>
-      <PageHeader title="Profil dan privasi" actions={<button onClick={logout} className={btn.ghost}><Icon name="logout" size={18} /> Keluar</button>} />
+      <PageHeader title="Profil dan privasi" actions={<Button variant="outline" onClick={logout}><Icon name="logout" size={18} /> Keluar</Button>} />
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-5 lg:grid-cols-2">
         <section className={`${panel} p-6`}>
-          <h2 className="text-xl font-bold">Data diri</h2>
+          <h2 className="text-base font-medium">Data diri</h2>
           <form onSubmit={save} onChange={() => setSaved(false)} className="mt-4 space-y-4">
-            <Field label="Nama panggilan"><input name="name" required defaultValue={user?.name} className={input} /></Field>
-            <Field label="Email"><input value={user?.email ?? ""} disabled className={`${input} bg-paper text-ink-soft`} /></Field>
-            <Field label="Kampus"><input name="campus" defaultValue={user?.campus} className={input} /></Field>
+            <Field label="Nama panggilan"><Input name="name" required defaultValue={user?.name} /></Field>
+            <Field label="Email"><Input value={user?.email ?? ""} disabled /></Field>
+            <Field label="Kampus"><Input name="campus" defaultValue={user?.campus} /></Field>
             <div className="flex items-center gap-3">
-              <button className={btn.primary}>Simpan</button>
+              <Button>Simpan</Button>
               {saved && <span role="status" className="text-sm font-semibold text-mint-deep">Tersimpan.</span>}
             </div>
           </form>
@@ -55,7 +57,7 @@ export default function Profil() {
         </section>
 
         <section className={`${panel} p-6`}>
-          <h2 className="text-xl font-bold">Mata kuliah</h2>
+          <h2 className="text-base font-medium">Mata kuliah</h2>
           <p className="mt-1 text-sm text-ink-soft">Mata kuliah baru otomatis dibuat saat kamu mengetik namanya di form tugas.</p>
           <ul className="mt-4 divide-y divide-line">
             {courses.map((c) => (
@@ -70,23 +72,23 @@ export default function Profil() {
         </section>
 
         <section className={`${panel} p-6 lg:col-span-2`}>
-          <h2 className="text-xl font-bold">Kendali data</h2>
+          <h2 className="text-base font-medium">Kendali data</h2>
           <p className="mt-1 max-w-2xl text-ink-soft">Isi curhat dan jurnal dienkripsi dan hanya bisa dibaca dari akunmu. Kamu bisa menghapusnya kapan saja.</p>
           <div className="mt-5 grid gap-3 md:grid-cols-3">
-            <div className="rounded-2xl bg-paper p-4">
+            <div className="rounded-2xl neu-inset-sm p-4">
               <p className="font-semibold">Percakapan curhat</p>
               <p className="text-sm text-ink-soft">{sessions.length} sesi tersimpan</p>
-              <button onClick={() => wipe("sessions")} disabled={!sessions.length} className={`${btn.ghost} mt-3 py-2`}>Hapus semua</button>
+              <Button onClick={() => wipe("sessions")} disabled={!sessions.length} variant="outline" className="mt-3">Hapus semua</Button>
             </div>
-            <div className="rounded-2xl bg-paper p-4">
+            <div className="rounded-2xl neu-inset-sm p-4">
               <p className="font-semibold">Jurnal</p>
               <p className="text-sm text-ink-soft">{journals.length} catatan tersimpan</p>
-              <button onClick={() => wipe("journals")} disabled={!journals.length} className={`${btn.ghost} mt-3 py-2`}>Hapus semua</button>
+              <Button onClick={() => wipe("journals")} disabled={!journals.length} variant="outline" className="mt-3">Hapus semua</Button>
             </div>
             <div className="rounded-2xl bg-redink-wash p-4">
               <p className="font-semibold text-redink">Hapus akun</p>
               <p className="text-sm text-ink/75">Akun, tugas, jurnal, dan curhat dihapus permanen.</p>
-              <button onClick={deleteAccount} className={`${btn.danger} mt-3 py-2`}>Hapus akun</button>
+              <Button variant="destructive" onClick={deleteAccount} className="mt-3 py-2">Hapus akun</Button>
             </div>
           </div>
         </section>
