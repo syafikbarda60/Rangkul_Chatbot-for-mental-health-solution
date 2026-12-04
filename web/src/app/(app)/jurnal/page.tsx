@@ -2,11 +2,13 @@
 import { useState } from "react";
 import { Icon } from "@/components/Icon";
 import { MoodChart } from "@/components/MoodChart";
-import { btn, Empty, input, PageHeader, panel } from "@/components/ui";
+import { Empty, input, PageHeader, panel } from "@/components/kit";
 import { MOODS, moodOf, todayPrompt } from "@/lib/data";
 import { fmtDayLong, fmtTime } from "@/lib/format";
 import { act, uid, useRangkul } from "@/lib/store";
 import type { Journal, Mood } from "@/lib/types";
+import { Button } from "@/components/ui/button";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
 export default function JurnalPage() {
   const { journals } = useRangkul();
@@ -46,23 +48,17 @@ export default function JurnalPage() {
     <>
       <PageHeader title="Jurnal" lead="Ruang menulis yang hanya bisa kamu baca. Pilih mood, lalu tulis sebanyak atau sesedikit yang kamu mau." />
 
-      <div className="grid gap-6 lg:grid-cols-[1.25fr_1fr]">
-        <section className={`${panel} p-5 sm:p-6`} aria-label="Tulis jurnal">
-          <p className="font-display text-xl font-bold">{editing ? `Mengubah catatan ${fmtDayLong(editing.createdAt)}` : todayPrompt()}</p>
-          <div className="mt-4 flex flex-wrap gap-2" role="radiogroup" aria-label="Mood">
+      <div className="grid gap-5 lg:grid-cols-[1.25fr_1fr]">
+        <section className={`${panel} p-4 sm:p-5`} aria-label="Tulis jurnal">
+          <p className="font-display text-base font-medium">{editing ? `Mengubah catatan ${fmtDayLong(editing.createdAt)}` : todayPrompt()}</p>
+          <ToggleGroup type="single" size="sm" spacing={3} className="mt-5" aria-label="Mood" value={mood ?? ""} onValueChange={(v) => v && setMood(v as Mood)}>
             {MOODS.map((m) => (
-              <button
-                key={m.key}
-                role="radio"
-                aria-checked={mood === m.key}
-                onClick={() => setMood(m.key)}
-                className={`rounded-full border px-3.5 py-1.5 text-sm font-semibold ${mood === m.key ? "border-ink" : "border-line text-ink-soft hover:border-ink/30"}`}
-                style={mood === m.key ? { background: m.color } : undefined}
-              >
+              <ToggleGroupItem key={m.key} value={m.key} className="gap-2">
+                <span className="size-2.5 rounded-full" style={{ background: m.color }} />
                 {m.label}
-              </button>
+              </ToggleGroupItem>
             ))}
-          </div>
+          </ToggleGroup>
           <textarea
             value={content}
             onChange={(e) => setContent(e.target.value)}
@@ -75,22 +71,22 @@ export default function JurnalPage() {
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
             <span className="text-sm text-ink-soft">{words} kata{!mood && content ? ". Pilih mood dulu sebelum menyimpan." : ""}</span>
             <div className="flex gap-2">
-              {editing && <button onClick={reset} className={btn.ghost}>Batal</button>}
-              <button onClick={save} disabled={!mood || !content.trim()} className={btn.primary}>{editing ? "Simpan perubahan" : "Simpan jurnal"}</button>
+              {editing && <Button variant="outline" onClick={reset}>Batal</Button>}
+              <Button onClick={save} disabled={!mood || !content.trim()}>{editing ? "Simpan perubahan" : "Simpan jurnal"}</Button>
             </div>
           </div>
           {saved && <p role="status" className="mt-3 rounded-2xl bg-mint/60 px-4 py-2.5 text-sm font-semibold text-mint-deep">{saved}</p>}
         </section>
 
-        <section className={`${panel} p-5 sm:p-6`} aria-label="Mood 7 hari">
-          <h2 className="text-xl font-bold">Mood 7 hari terakhir</h2>
+        <section className={`${panel} p-4 sm:p-5`} aria-label="Mood 7 hari">
+          <h2 className="text-base font-medium">Mood 7 hari terakhir</h2>
           <div className="mt-4"><MoodChart journals={journals} /></div>
         </section>
       </div>
 
-      <section className="mt-8" aria-label="Riwayat jurnal">
+      <section className="mt-6" aria-label="Riwayat jurnal">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-2xl font-bold">Riwayat</h2>
+          <h2 className="text-lg font-medium">Riwayat</h2>
           <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Cari di jurnalmu" aria-label="Cari jurnal" className={`${input} max-w-xs`} />
         </div>
         {shown.length === 0 ? (
@@ -107,8 +103,8 @@ export default function JurnalPage() {
                   </div>
                   <p className="mt-3 line-clamp-4 flex-1 whitespace-pre-wrap leading-relaxed">{j.content || <span className="text-ink-soft">Check-in mood tanpa catatan.</span>}</p>
                   <div className="mt-3 flex justify-end gap-1">
-                    <button onClick={() => startEdit(j)} className={btn.quiet}><Icon name="edit" size={16} /> Ubah</button>
-                    <button onClick={() => remove(j)} className={`${btn.quiet} hover:bg-redink-wash hover:text-redink`}><Icon name="trash" size={16} /> Hapus</button>
+                    <Button onClick={() => startEdit(j)} variant="ghost" size="sm"><Icon name="edit" size={16} /> Ubah</Button>
+                    <Button onClick={() => remove(j)} variant="ghost" size="sm" className="text-redink hover:text-redink"><Icon name="trash" size={16} /> Hapus</Button>
                   </div>
                 </li>
               );
