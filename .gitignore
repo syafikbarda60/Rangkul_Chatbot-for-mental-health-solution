@@ -1,0 +1,15 @@
+# AI assistant config, skills and agent notes (local only)
+.claude/
+.agents/
+skills-lock.json
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+
+# dependencies and build output
+node_modules/
+.next/
+
+# secrets
+.env*
+!.env.example
