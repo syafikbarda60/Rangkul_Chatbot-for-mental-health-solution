@@ -24,14 +24,19 @@ export interface ModelProps {
   /** Full-stage framing in place of fitting the bounds: model y 0 sits at 80% of the height and y `top`
    *  at 38%; `onAnchor` gets that top point in px inside the host (the opener puts its logo there). */
   stage?: { top: number; onAnchor?: (x: number, y: number) => void };
+  /** The slime's face, over whatever its clip does: eyes shut, or one eye peeking. */
+  eyes?: "open" | "closed" | "peek";
+  look?: boolean; // the irises follow the pointer
   className?: string;
 }
 
 const FADE = 0.35;
 
-export function ModelView({ src, label, fallback, loop = [], mood, intro, tap, every, tilt = 0.2, lift = 0, zoom = 1, hold = false, stage, className = "size-full" }: ModelProps) {
+export function ModelView({ src, label, fallback, loop = [], mood, intro, tap, every, tilt = 0.2, lift = 0, zoom = 1, hold = false, stage, eyes = "open", look = false, className = "size-full" }: ModelProps) {
   const host = useRef<HTMLDivElement>(null);
-  const api = useRef<{ tap: () => void; mood: (m: string) => void; release: () => void } | null>(null);
+  const api = useRef<{ tap: () => void; mood: (m: string) => void; release: () => void; face: () => void } | null>(null);
+  const eyesRef = useRef(eyes);
+  const lookRef = useRef(look);
   const moodRef = useRef(mood);
   const holdRef = useRef(hold);
   const anchorRef = useRef(stage?.onAnchor);
@@ -47,6 +52,12 @@ export function ModelView({ src, label, fallback, loop = [], mood, intro, tap, e
   }, [mood]);
 
   useEffect(() => {
+    eyesRef.current = eyes;
+    lookRef.current = look;
+    api.current?.face();
+  }, [eyes, look]);
+
+  useEffect(() => {
     holdRef.current = hold;
     if (!hold) api.current?.release();
   }, [hold]);
@@ -58,6 +69,8 @@ export function ModelView({ src, label, fallback, loop = [], mood, intro, tap, e
     let onScreen = false, raf = 0, last = 0;
     let render: ((now: number) => void) | null = null;
     let unmount: (() => void) | null = null;
+    let face: ((dt?: number) => void) | null = null;
+    const offs: (() => void)[] = [];
     const visible = () => onScreen && !document.hidden;
     const kick = () => { if (!raf && !reduced && visible() && render) raf = requestAnimationFrame(render); };
 
@@ -111,6 +124,7 @@ export function ModelView({ src, label, fallback, loop = [], mood, intro, tap, e
         last = now;
         tick(dt);
         mixer?.update(dt);
+        face?.(dt);
         draw();
         if (visible() && !reduced) raf = requestAnimationFrame(render!);
         else last = 0;
@@ -122,6 +136,47 @@ export function ModelView({ src, label, fallback, loop = [], mood, intro, tap, e
         const model = gltf.scene;
         model.traverse((o) => { if (o instanceof THREE.Mesh) o.castShadow = o.receiveShadow = true; });
         scene.add(model);
+
+        // The slime's eyes (rangkul-slime.glb): each has Open / Closed / Happy... shapes its clips switch by
+        // scale, and an iris mesh no clip moves. After the mixer runs, `eyes` overrides the shapes and
+        // `look` slides the irises toward the pointer, eased.
+        const part = (n: string) => model.getObjectByName(n);
+        const sides = (["L", "R"] as const).map((k) => ({
+          open: part(`Eye_${k}_Open`), closed: part(`Eye_${k}_Closed`),
+          rest: ["Happy", "Heart", "Star"].map((v) => part(`Eye_${k}_${v}`)).filter(Boolean) as THREE.Object3D[],
+          iris: part(`Eye_${k}_Iris`), home: part(`Eye_${k}_Iris`)?.position.clone(),
+        }));
+        const ball = part("Eye_L_Ball") as THREE.Mesh | undefined;
+        if (ball && sides[0].iris) {
+          ball.geometry.computeBoundingBox();
+          const reach = ball.geometry.boundingBox!.getSize(new THREE.Vector3()).x * ball.scale.x * 0.2;
+          const gaze = new THREE.Vector2(), aim = new THREE.Vector2();
+          const onMove = (e: PointerEvent) => {
+            const r = el!.getBoundingClientRect();
+            aim.set(
+              THREE.MathUtils.clamp((e.clientX - (r.left + r.width / 2)) / (innerWidth / 2), -1, 1),
+              THREE.MathUtils.clamp(-(e.clientY - (r.top + r.height * 0.45)) / (innerHeight / 2), -1, 1),
+            );
+          };
+          addEventListener("pointermove", onMove, { passive: true });
+          offs.push(() => removeEventListener("pointermove", onMove));
+          const shut = (s: (typeof sides)[number], closed: boolean) => {
+            s.open?.scale.setScalar(closed ? 1e-4 : 1);
+            s.closed?.scale.setScalar(closed ? 1 : 1e-4);
+            s.rest.forEach((o) => o.scale.setScalar(1e-4));
+          };
+          let blink = 0;
+          face = (dt = 1) => {
+            const m = eyesRef.current;
+            blink = (blink + dt) % 4.2;
+            // Following the pointer needs open eyes (a clip's happy ^^ hides the irises), with a blink now and then.
+            if (m === "open" && lookRef.current) sides.forEach((s) => shut(s, blink < 0.13));
+            if (m === "closed") sides.forEach((s) => shut(s, true));
+            if (m === "peek") { shut(sides[0], true); shut(sides[1], false); }
+            gaze.lerp(lookRef.current ? aim : new THREE.Vector2(), 1 - Math.exp(-dt * 9));
+            for (const s of sides) if (s.iris && s.home) s.iris.position.set(s.home.x + gaze.x * reach, s.home.y + gaze.y * reach * 0.75, s.home.z);
+          };
+        }
 
         // Frame the object whatever its size, with room for its animation.
         const box = new THREE.Box3().setFromObject(model);
@@ -198,6 +253,7 @@ export function ModelView({ src, label, fallback, loop = [], mood, intro, tap, e
         if (every) tick = (dt) => { since += dt; if (since > every[1] && !current) { since = 0; once(every[0]); } };
         let held = !!intro && !reduced && holdRef.current;
         api.current = {
+          face: () => { if (reduced) { face?.(); draw(); } else kick(); },
           release: () => { if (held) { held = false; model.visible = true; once(intro!); kick(); } },
           tap: () => { if (tap && !reduced) { once(tap); kick(); } },
           mood: (m) => {
@@ -218,6 +274,8 @@ export function ModelView({ src, label, fallback, loop = [], mood, intro, tap, e
 
       unmount = () => {
         alive = false;
+        offs.splice(0).forEach((off) => off());
+        face = null;
         cancelAnimationFrame(raf);
         raf = 0;
         last = 0;

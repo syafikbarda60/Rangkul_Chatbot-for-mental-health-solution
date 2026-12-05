@@ -7,8 +7,8 @@ import type { ModelProps } from "./ModelView";
 
 const ModelView = dynamic(() => import("./ModelView").then((m) => m.ModelView), { ssr: false });
 
-export function Slime({ mood = "Idle", greet = true, intro, hold, stage, tap = "Shy", label = "Rangkul, maskot teman curhat", zoom = 1.25, lift = 0.15, className }: {
-  mood?: SlimeMood; greet?: boolean; intro?: string; hold?: boolean; stage?: ModelProps["stage"]; tap?: string;
+export function Slime({ mood = "Idle", greet = true, intro, hold, stage, eyes, look, tap = "Shy", label = "Rangkul, maskot teman curhat", zoom = 1.25, lift = 0.15, className }: {
+  mood?: SlimeMood; greet?: boolean; intro?: string; hold?: boolean; stage?: ModelProps["stage"]; eyes?: ModelProps["eyes"]; look?: boolean; tap?: string;
   label?: string; zoom?: number; lift?: number; className?: string;
 }) {
   return (
@@ -19,6 +19,8 @@ export function Slime({ mood = "Idle", greet = true, intro, hold, stage, tap = "
       intro={intro ?? (greet ? "Greet" : undefined)}
       hold={hold}
       stage={stage}
+      eyes={eyes}
+      look={look}
       tap={tap || undefined}
       tilt={0.12}
       zoom={zoom}
