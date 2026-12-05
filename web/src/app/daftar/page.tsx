@@ -56,7 +56,7 @@ export default function Daftar() {
           </label>
           <label className="flex gap-3 text-sm">
             <input type="checkbox" className="mt-0.5 size-4 accent-pen" checked={agree.emergency} onChange={(e) => setAgree({ ...agree, emergency: e.target.checked })} />
-            Aku paham Rangkul bukan layanan darurat dan bukan pengganti psikolog atau dokter.
+            Aku paham Rangkul bukan layanan darurat dan bukan aplikasi tenaga profesional, melainkan jembatan penghubung ke psikolog, konselor, atau dokter.
           </label>
         </div>
         <div className="mt-6 flex gap-3">

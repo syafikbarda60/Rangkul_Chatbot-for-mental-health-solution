@@ -1,6 +1,6 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Icon } from "@/components/Icon";
 import { Field, PageHeader, panel } from "@/components/kit";
 import { fmtDayLong } from "@/lib/format";
@@ -10,8 +10,13 @@ import { Input } from "@/components/ui/input";
 
 export default function Profil() {
   const router = useRouter();
-  const { user, sessions, journals, tasks, courses } = useRangkul();
+  const { user, sessions, journals, tasks, courses, autoPlan } = useRangkul();
   const [saved, setSaved] = useState(false);
+  const [perm, setPerm] = useState<NotificationPermission | "none">("default");
+  // Read once on mount: the browser's permission lives outside React.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => setPerm(typeof Notification === "undefined" ? "none" : Notification.permission), []);
+  const askNotify = async () => setPerm(await Notification.requestPermission());
 
   function save(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -69,6 +74,27 @@ export default function Profil() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section className={`${panel} p-6 lg:col-span-2`}>
+          <h2 className="text-base font-medium">Pengingat dan otomatisasi</h2>
+          <div className="mt-4 grid gap-3 md:grid-cols-2">
+            <div className="rounded-2xl neu-inset-sm p-4">
+              <p className="font-semibold">Notifikasi perangkat</p>
+              <p className="text-sm text-ink-soft">Check-in kondisi, tenggat, dan jadwal muncul sebagai notifikasi selama Rangkul terbuka.</p>
+              {perm === "granted" ? <p className="mt-3 text-sm font-semibold text-mint-deep">Aktif.</p>
+                : perm === "denied" ? <p className="mt-3 text-sm text-ink-soft">Diblokir browser. Izinkan dari pengaturan situs.</p>
+                : perm === "none" ? <p className="mt-3 text-sm text-ink-soft">Browser ini tidak mendukung notifikasi.</p>
+                : <Button onClick={askNotify} variant="outline" className="mt-3">Aktifkan notifikasi</Button>}
+            </div>
+            <div className="rounded-2xl neu-inset-sm p-4">
+              <p className="font-semibold">Penjadwalan otomatis</p>
+              <p className="text-sm text-ink-soft">Rangkul menaruh blok belajar 90 menit untuk tugas terbuka, dan menjadwalkan ulang yang terlewat.</p>
+              <Button onClick={() => act((s) => { s.autoPlan = !s.autoPlan; })} aria-pressed={autoPlan} variant={autoPlan ? "default" : "outline"} className="mt-3">
+                {autoPlan ? "Aktif" : "Nonaktif"}
+              </Button>
+            </div>
+          </div>
         </section>
 
         <section className={`${panel} p-6 lg:col-span-2`}>

@@ -2,8 +2,9 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { autoBlocks } from "@/lib/mock-ai";
 import { notifications } from "@/lib/notifications";
-import { useRangkul } from "@/lib/store";
+import { act, uid, useRangkul } from "@/lib/store";
 import { Icon, type IconName } from "./Icon";
 import { Logo } from "./Logo";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "./ui/sheet";
@@ -21,8 +22,10 @@ export const NAV: { href: string; label: string; icon: IconName }[] = [
 const MORE: { href: string; label: string; icon: IconName }[] = [
   { href: "/asesmen", label: "Asesmen", icon: "check" },
   { href: "/ringkasan", label: "Ringkasan mingguan", icon: "spark" },
-  { href: "/notifikasi", label: "Notifikasi", icon: "clock" },
+  { href: "/notifikasi", label: "Notifikasi", icon: "bell" },
 ];
+
+const SEEN = "rangkul:notified";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
@@ -37,6 +40,33 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (ready && !user) router.replace(`/masuk?lanjut=${encodeURIComponent(path)}`);
   }, [ready, user, path, router]);
+
+  // Penjadwalan otomatis: with it on, open tasks get study blocks without being asked (lib/mock-ai).
+  // Safe to rerun: a task with a block ahead is skipped, so the second pass adds nothing.
+  useEffect(() => {
+    if (!ready || !store.autoPlan) return;
+    const add = autoBlocks(store.tasks, store.blocks);
+    if (add.length) act((s) => { add.forEach((b) => s.blocks.push({ ...b, id: uid() })); });
+  }, [ready, store.autoPlan, store.tasks, store.blocks]);
+
+  // System notifications for new check-ins and reminders while Rangkul is open (permission asked in Profil).
+  // ponytail: no service worker or push server yet, so nothing arrives while every tab is closed.
+  useEffect(() => {
+    if (!ready || typeof Notification === "undefined" || Notification.permission !== "granted") return;
+    const tick = () => {
+      const seen = new Set<string>(JSON.parse(localStorage.getItem(SEEN) ?? "[]"));
+      const done = new Set(store.readNotifs);
+      const fresh = notifications(store).filter((n) => !done.has(n.id) && !seen.has(n.id));
+      for (const n of fresh) {
+        const sys = new Notification(n.title, { body: n.body, icon: "/icon-192.png", tag: n.id });
+        sys.onclick = () => { window.focus(); router.push(n.href); };
+      }
+      if (fresh.length) localStorage.setItem(SEEN, JSON.stringify([...seen, ...fresh.map((n) => n.id)].slice(-300)));
+    };
+    tick();
+    const timer = setInterval(tick, 15 * 60e3);
+    return () => clearInterval(timer);
+  }, [ready, store, router]);
 
   const active = (href: string) => path === href || path.startsWith(`${href}/`);
   // Neumorphic nav: the current page sits pressed into the surface, the rest lift on hover.

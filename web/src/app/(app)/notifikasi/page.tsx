@@ -18,7 +18,7 @@ export default function Notifikasi() {
     <>
       <PageHeader
         title="Notifikasi"
-        lead="Pengingat tenggat, minggu yang padat, dan sesi konsultasi."
+        lead="Check-in kabarmu, pengingat tenggat, jadwal otomatis, dan sesi konsultasi."
         actions={unread.length > 0 && <Button onClick={() => markRead(unread.map((n) => n.id))} variant="outline">Tandai semua dibaca</Button>}
       />
       {list.length === 0 ? (

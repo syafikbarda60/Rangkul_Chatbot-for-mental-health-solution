@@ -23,7 +23,7 @@ function monday(d: Date) {
 }
 
 export default function Kalender() {
-  const { tasks, blocks, bookings, courses } = useRangkul();
+  const { tasks, blocks, bookings, courses, autoPlan } = useRangkul();
   const [mode, setMode] = useState<"minggu" | "bulan">("minggu");
   const [cursor, setCursor] = useState(() => new Date());
   const [adding, setAdding] = useState(false);
@@ -68,7 +68,12 @@ export default function Kalender() {
       <PageHeader
         title="Kalender"
         lead="Tenggat tugas, blok belajar dari saran AI, dan sesi konsultasi."
-        actions={<Button onClick={() => setAdding(true)}><Icon name="plus" size={18} /> Blok belajar</Button>}
+        actions={<>
+          <Button variant={autoPlan ? "default" : "outline"} aria-pressed={autoPlan} onClick={() => act((s) => { s.autoPlan = !s.autoPlan; })}>
+            <Icon name="spark" size={18} /> Atur otomatis{autoPlan ? ": aktif" : ""}
+          </Button>
+          <Button onClick={() => setAdding(true)}><Icon name="plus" size={18} /> Blok belajar</Button>
+        </>}
       />
 
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">

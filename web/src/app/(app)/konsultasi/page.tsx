@@ -2,6 +2,7 @@
 import { useMemo, useState } from "react";
 import { Icon } from "@/components/Icon";
 import { Field, Modal, PageHeader, panel } from "@/components/kit";
+import { NearbyHelp } from "@/components/NearbyHelp";
 import { COUNSELORS } from "@/lib/data";
 import { dayKey, fmtDate, fmtDayLong, fmtDayShort, fmtTime } from "@/lib/format";
 import { act, uid, useRangkul } from "@/lib/store";
@@ -10,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 
 export default function Konsultasi() {
-  const { slots, bookings } = useRangkul();
+  const { slots, bookings, user } = useRangkul();
   const [counselorId, setCounselorId] = useState(COUNSELORS[0].id);
   const [day, setDay] = useState<string | null>(null);
   const [slot, setSlot] = useState<Slot | null>(null);
@@ -136,6 +137,8 @@ export default function Konsultasi() {
           )}
         </section>
       </div>
+
+      <section className="mt-6" aria-label="Bantuan terdekat"><NearbyHelp campus={user?.campus} /></section>
 
       <Modal open={slot !== null} onClose={() => setSlot(null)} title={done ? "Permintaan terkirim" : "Konfirmasi sesi"}>
         {slot && (done ? (
