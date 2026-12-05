@@ -1,0 +1,13 @@
+Rangkul landing page: asset credits
+
+All paintings, textures, icons, 3D models and slime stills in /landing and /models
+were generated in-house from code for this project (procedural brush-stroke painter
+and glbkit). No stock images, museum images or AI image-generator output are used.
+
+Font
+  Mona Sans, Copyright 2022 The Mona Sans Project Authors
+  (https://github.com/github/mona-sans), SIL Open Font License 1.1.
+  Used, outlined, in brand/wordmark*.svg and in the share images.
+
+Suggested footer line:
+  Ilustrasi dan model 3D dibuat khusus untuk Rangkul.
