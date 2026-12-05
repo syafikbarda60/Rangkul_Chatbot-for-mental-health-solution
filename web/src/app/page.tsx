@@ -3,7 +3,7 @@ import Link from "next/link";
 import { CrisisCard } from "@/components/CrisisCard";
 import { Icon, type IconName } from "@/components/Icon";
 import { Logo } from "@/components/Logo";
-import { FlowVideo, Reveal, ScrollProgress, SmoothScroll } from "@/components/landing/Motion";
+import { FlowVideo, ModelView, Reveal, ScrollProgress, SmoothScroll } from "@/components/landing/Motion";
 import { DISCLAIMER } from "@/lib/data";
 import { ChapterRail, OpeningScene, SlimeDemo, type Chapter } from "@/components/landing/Scene";
 import { buttonVariants } from "@/components/ui/button";
@@ -33,11 +33,14 @@ const WEEK: ChartDay[] = [
   ["Jum", "12 Des", [C.basdat]], ["Sab", "13 Des", []], ["Min", "14 Des", []],
 ].map(([label, date, blocks], i) => ({ key: label as string, label: label as string, date: date as string, today: i === 0, items: (blocks as string[]).map((color) => ({ title: "Tugas", color })) }));
 
-const FACTS = [
-  { k: "7 halaman", d: "Tugas, kalender, curhat, jurnal, asesmen, konsultasi, ringkasan" },
-  { k: "1 tempel", d: "Pengumuman dosen langsung jadi tugas dengan tenggat" },
-  { k: "19 ekspresi", d: "Rangkul membaca perasaan dari kata-katamu" },
-  { k: "Gratis", d: "Untuk semua mahasiswa, tanpa iklan" },
+const M = (n: string) => `/models/${n}.glb`;
+type Obj = { src: string; loop?: string[]; intro?: string; tap?: string; every?: [string, number]; tilt?: number; zoom?: number };
+
+const FACTS: { k: string; d: string; o: Obj }[] = [
+  { k: "7 halaman", d: "Tugas, kalender, curhat, jurnal, asesmen, konsultasi, ringkasan", o: { src: M("backpack"), loop: ["Idle"], tap: "Bounce", zoom: 1.2 } },
+  { k: "1 tempel", d: "Pengumuman dosen langsung jadi tugas dengan tenggat", o: { src: M("pencil"), loop: ["Write"], tap: "Spin", zoom: 1.2 } },
+  { k: "20+ ekspresi", d: "Rangkul membaca perasaan dari kata-katamu", o: { src: M("phone"), loop: ["Idle"], every: ["Notify", 5], tap: "Reply", zoom: 1.2 } },
+  { k: "Gratis", d: "Untuk semua mahasiswa, tanpa iklan", o: { src: M("mug"), loop: ["Steam"], tap: "Cheers", zoom: 1.2 } },
 ];
 
 const SAFETY: { i: IconName; t: string; d: string }[] = [
@@ -48,12 +51,15 @@ const SAFETY: { i: IconName; t: string; d: string }[] = [
   { i: "trash", t: "Kamu yang pegang kendali", d: "Hapus sesi, jurnal, atau seluruh akun kapan saja." },
 ];
 
-/** The slime beside a chapter title, one of its painted stills (public/landing/slime/stills). */
-function Pose({ name }: { name: string }) {
-  // eslint-disable-next-line @next/next/no-img-element -- small painted still, lazy below the fold
-  return <img src={`/landing/slime/stills/${name}.webp`} alt="" width={96} height={96} loading="lazy" className="mb-2 size-20 sm:size-24" />;
-}
 
+/** One of Rangkul's 3D objects with its own clips: the intro plays when it scrolls into view, a tap plays one more. */
+function Thing({ o, className }: { o: Obj; className: string }) {
+  return (
+    <div className={className}>
+      <ModelView src={o.src} label="" loop={o.loop} intro={o.intro} tap={o.tap} every={o.every} tilt={o.tilt ?? 0.2} zoom={o.zoom ?? 1.1} fallback={null} />
+    </div>
+  );
+}
 const arrow = <Icon name="arrow" size={16} className="transition-transform duration-150 group-hover/button:translate-x-0.5" />;
 
 /** A chapter heading: numeral and label, then a headline whose first letter is a serif swash. */
@@ -75,11 +81,11 @@ function Tile({ name, children }: { name: string; children: React.ReactNode }) {
 }
 
 /** A chapter: words on the left, the app's own screen on the right with its object floating over it. */
-function ObjectChapter({ id, title, lead, href, pose, children }: { id: string; title: string; lead: string; href: string; pose: string; children: React.ReactNode }) {
+function ObjectChapter({ id, title, lead, href, obj, children }: { id: string; title: string; lead: string; href: string; obj: Obj; children: React.ReactNode }) {
   return (
     <section id={id} tabIndex={-1} aria-labelledby={`${id}-h`} className="wrap grid scroll-mt-24 items-center gap-12 py-20 outline-none lg:grid-cols-12 lg:py-28">
       <div className="lg:col-span-5">
-        <Pose name={pose} />
+        <Thing o={obj} className="-ml-3 mb-1 size-36 sm:size-40" />
         <Head id={id} title={title} lead={lead} />
         <Link href={href} className={`${buttonVariants({ variant: "outline", size: "sm" })} mt-6`}>Buka {CHAPTERS.find((c) => c.id === id)!.label.toLowerCase()} {arrow}</Link>
       </div>
@@ -95,7 +101,7 @@ export default function Landing() {
     <>
       <ScrollProgress />
       <SmoothScroll />
-      <header className="fixed inset-x-0 top-3 z-40">
+      <header className="site-head fixed inset-x-0 top-3 z-40">
         <div className="wrap">
           <div className="neu-raised -mx-2 flex items-center justify-between gap-3 rounded-2xl px-2 py-1.5">
             <Logo />
@@ -121,9 +127,12 @@ export default function Landing() {
           <section aria-label="Rangkul dalam angka" className="wrap pb-6 pt-4">
             <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
               {FACTS.map((f) => (
-                <div key={f.k} className="neu-inset-sm rounded-2xl px-4 py-3.5">
-                  <dt className="font-serif text-2xl text-pen">{f.k}</dt>
-                  <dd className="mt-1 text-sm leading-snug text-ink-soft">{f.d}</dd>
+                <div key={f.k} className="neu-inset-sm flex items-center gap-2 rounded-2xl py-2 pl-4 pr-2">
+                  <div className="min-w-0 flex-1">
+                    <dt className="font-serif text-2xl text-pen">{f.k}</dt>
+                    <dd className="mt-1 text-sm leading-snug text-ink-soft">{f.d}</dd>
+                  </div>
+                  <Thing o={f.o} className="size-20 shrink-0 max-sm:hidden" />
                 </div>
               ))}
             </dl>
@@ -132,13 +141,14 @@ export default function Landing() {
           {/* I. The slime reads a feeling as it is typed: the same reading the curhat page uses */}
           <section id="curhat" tabIndex={-1} aria-labelledby="curhat-h" className="wrap grid scroll-mt-24 items-center gap-12 py-20 outline-none lg:grid-cols-12 lg:py-28">
             <div className="lg:col-span-5">
+              <Thing o={{ src: M("heart"), loop: ["Float", "Breathe_4_4"], tap: "Love_Burst", tilt: 0.1 }} className="-ml-3 mb-1 size-36 sm:size-40" />
               <Head id="curhat" title="Teman curhat yang ikut merasakan" lead="Rangkul membaca perasaan dari kata-katamu dan menjawab dengan wajahnya: ikut bernapas saat kamu cemas, menemani saat sedih, merayakan kabar baikmu." />
               <p className="mt-4 max-w-lg text-sm text-ink-soft">Asisten AI, bukan psikolog. Pesan berisiko selalu dijawab hotline terverifikasi.</p>
             </div>
             <div className="lg:col-span-6 lg:col-start-7"><Reveal><SlimeDemo /></Reveal></div>
           </section>
 
-          <ObjectChapter id="tugas" title="Semua tenggat di satu board" lead="Board dan tabel per mata kuliah. Tempel pengumuman dosen, Rangkul mengubahnya jadi tugas." href="/daftar" pose="thinking">
+          <ObjectChapter id="tugas" title="Semua tenggat di satu board" lead="Board dan tabel per mata kuliah. Tempel pengumuman dosen, Rangkul mengubahnya jadi tugas." href="/daftar" obj={{ src: M("sticky-notes"), intro: "Add_Note", loop: ["Idle"], tap: "Shuffle" }}>
             <div className="neu-raised rounded-2xl p-4">
               <div className="flex items-center justify-between"><p className="font-medium">To do</p><span className="neu-inset-sm rounded-full px-2.5 py-0.5 text-xs">3</span></div>
               <ul className="mt-3 space-y-2.5">
@@ -153,14 +163,14 @@ export default function Landing() {
             </div>
           </ObjectChapter>
 
-          <ObjectChapter id="kalender" title="Hari yang padat terlihat duluan" lead="Tenggat, blok belajar yang bisa dijadwalkan otomatis, dan sesi konsultasi. Kamis yang menumpuk langsung kelihatan." href="/daftar" pose="nod">
+          <ObjectChapter id="kalender" title="Hari yang padat terlihat duluan" lead="Tenggat, blok belajar yang bisa dijadwalkan otomatis, dan sesi konsultasi. Kamis yang menumpuk langsung kelihatan." href="/daftar" obj={{ src: M("desk-calendar"), loop: ["Idle"], every: ["Flip", 4], tap: "Highlight", tilt: 0.3 }}>
             <div className="neu-raised rounded-2xl p-4">
               <div className="flex items-center justify-between"><p className="font-medium">Beban 7 hari ke depan</p><span className="rounded-md bg-redink-wash px-2 py-0.5 text-xs font-medium text-redink">Berat</span></div>
               <div className="mt-3"><WeekChart days={WEEK} compact /></div>
             </div>
           </ObjectChapter>
 
-          <ObjectChapter id="jurnal" title="Jurnal yang hanya kamu baca" lead="Pilih mood, tulis sebanyak atau sesedikit yang kamu mau, lalu lihat grafik tujuh hari terakhirmu." href="/daftar" pose="reading">
+          <ObjectChapter id="jurnal" title="Jurnal yang hanya kamu baca" lead="Pilih mood, tulis sebanyak atau sesedikit yang kamu mau, lalu lihat grafik tujuh hari terakhirmu." href="/daftar" obj={{ src: M("book"), intro: "Open", loop: ["Flip"], tilt: 0.45 }}>
             <div className="neu-raised rounded-2xl p-4">
               <p className="font-medium">Mood 7 hari terakhir</p>
               <svg viewBox="0 0 300 90" className="mt-3 w-full" role="img" aria-label="Grafik mood: naik turun, terendah hari Kamis">
@@ -176,7 +186,7 @@ export default function Landing() {
             </div>
           </ObjectChapter>
 
-          <ObjectChapter id="ringkasan" title="Minggumu dalam satu halaman" lead="Tugas selesai, jam belajar, dan mood rata-rata. Kecil, tapi bukti kamu tetap bergerak." href="/daftar" pose="celebrate">
+          <ObjectChapter id="ringkasan" title="Minggumu dalam satu halaman" lead="Tugas selesai, jam belajar, dan mood rata-rata. Kecil, tapi bukti kamu tetap bergerak." href="/daftar" obj={{ src: M("plant-growth"), intro: "Grow_Pop", loop: ["Sway"], every: ["Butterfly_Visit", 9], tap: "Bloom" }}>
             <div className="neu-raised rounded-2xl p-4">
               <p className="font-medium">Ringkasan minggu ini</p>
               <dl className="mt-3 grid grid-cols-3 gap-2.5">
@@ -191,6 +201,7 @@ export default function Landing() {
           {/* VI. How it works: three steps beside the Remotion demo */}
           <section id="cara-kerja" tabIndex={-1} aria-labelledby="cara-kerja-h" className="wrap grid scroll-mt-24 items-center gap-12 py-20 outline-none lg:grid-cols-12 lg:py-28">
             <div className="min-w-0 lg:col-span-5">
+              <Thing o={{ src: M("laptop"), intro: "Open", loop: ["Typing"], tilt: 0.35 }} className="-ml-3 mb-1 size-36 sm:size-40" />
               <Head id="cara-kerja" title="Dari pengumuman ke jadwal belajar" lead="Tempel, lihat, terima. Tiga langkah, dan minggu yang padat jadi punya rencana." />
               <ol className="mt-6 space-y-3">
                 {["Tempel pengumuman dosen, periksa tugasnya", "Lihat hari yang menumpuk di board dan kalender", "Terima blok belajar 90 menit dari Rangkul"].map((s, i) => (
@@ -206,7 +217,7 @@ export default function Landing() {
           {/* VII. Safety: the real crisis card beside three promises */}
           <section id="keamanan" tabIndex={-1} aria-labelledby="keamanan-h" className="wrap grid scroll-mt-24 items-center gap-12 py-20 outline-none lg:grid-cols-12 lg:py-28">
             <div className="min-w-0 lg:col-span-6">
-              <Pose name="hug" />
+              <Thing o={{ src: M("shield"), loop: ["Idle"], every: ["Shine", 6], tap: "Protect" }} className="-ml-3 mb-1 size-36 sm:size-40" />
               <Head id="keamanan" title="Curhat dan jurnalmu tetap milikmu" lead="Isi curhat dan jurnal adalah data sensitif. Rangkul memperlakukannya seperti itu sejak awal." />
               <ul className="mt-6 grid gap-3">
                 {SAFETY.map((x) => (
@@ -229,6 +240,8 @@ export default function Landing() {
                 <source media="(max-width: 767px)" srcSet="/landing/closing/dawn-mobile.webp" />
                 <img src="/landing/closing/dawn.webp" alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
               </picture>
+              <Thing o={{ src: M("campus-bench"), loop: ["Breeze"], every: ["Bird_Visit", 8], tilt: 0.25 }} className="absolute right-[8%] top-[6%] size-56 max-md:hidden" />
+              <Thing o={{ src: M("paper-plane"), intro: "Fold", loop: ["Fly"], tap: "Loop" }} className="absolute left-[5%] top-[6%] size-28 max-sm:right-4 max-sm:left-auto" />
               <div className="relative max-w-md rounded-2xl bg-background/70 p-5 backdrop-blur-sm">
                 <h2 id="tutup-h" className="text-3xl leading-tight sm:text-[2.4rem]">Minggu depan tidak harus <em className="font-serif font-normal">seberat ini</em></h2>
                 <p className="mt-2 text-ink-soft">Buat akun dalam satu menit, lalu tempel pengumuman pertamamu.</p>
