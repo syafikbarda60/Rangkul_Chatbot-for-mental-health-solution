@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { AuthFrame, nextPath } from "@/components/AuthFrame";
-import { Field } from "@/components/kit";
+import { Field, PasswordInput } from "@/components/kit";
 import { act, useRangkul } from "@/lib/store";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -27,6 +27,8 @@ export default function Masuk() {
 
   return (
     <AuthFrame
+      scene="dusk"
+      alert={!!error}
       title="Masuk ke Rangkul"
       lead="Lanjutkan dari tugas dan cerita terakhirmu."
       aside={
@@ -36,9 +38,9 @@ export default function Masuk() {
         </>
       }
     >
-      <form onSubmit={submit} className="space-y-4">
+      <form onSubmit={submit} onChange={() => error && setError("")} className="space-y-4">
         <Field label="Email"><Input name="email" type="email" required autoComplete="email" defaultValue={user?.email} placeholder="nama@kampus.ac.id" /></Field>
-        <Field label="Kata sandi"><Input name="password" type="password" required autoComplete="current-password" /></Field>
+        <Field label="Kata sandi"><PasswordInput name="password" required autoComplete="current-password" /></Field>
         <Link href="/lupa-sandi" className="block text-right text-sm font-semibold text-pen hover:underline">Lupa kata sandi?</Link>
         {error && <p role="alert" className="text-sm font-semibold text-redink">{error}</p>}
         <Button className="w-full">Masuk</Button>

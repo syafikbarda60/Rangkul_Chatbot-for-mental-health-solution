@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { AuthFrame } from "@/components/AuthFrame";
-import { btn, Field, input } from "@/components/kit";
+import { btn, Field, input, PasswordInput } from "@/components/kit";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -22,6 +22,7 @@ export default function LupaSandi() {
 
   return (
     <AuthFrame
+      mood="Thinking"
       title={step === "selesai" ? "Kata sandi diperbarui" : "Lupa kata sandi"}
       lead={step === "email" ? "Kami kirim kode 6 angka ke emailmu." : step === "kode" ? `Kode dikirim ke ${email}. Berlaku 10 menit.` : "Silakan masuk dengan kata sandi baru."}
       aside={<p className="font-display text-3xl font-medium leading-tight">Tenang, tugas dan ceritamu tetap aman.</p>}
@@ -35,7 +36,7 @@ export default function LupaSandi() {
       {step === "kode" && (
         <form onSubmit={reset} className="space-y-4">
           <Field label="Kode verifikasi"><input name="otp" inputMode="numeric" maxLength={6} required className={`${input} tracking-[0.4em]`} autoComplete="one-time-code" /></Field>
-          <Field label="Kata sandi baru"><Input name="password" type="password" required autoComplete="new-password" /></Field>
+          <Field label="Kata sandi baru"><PasswordInput name="password" required autoComplete="new-password" /></Field>
           {error && <p role="alert" className="text-sm font-semibold text-redink">{error}</p>}
           <Button className="w-full">Simpan kata sandi</Button>
           <Button type="button" onClick={() => setStep("email")} variant="ghost" size="sm">Ganti email</Button>
