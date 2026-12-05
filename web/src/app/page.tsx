@@ -2,83 +2,91 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CrisisCard } from "@/components/CrisisCard";
 import { Icon, type IconName } from "@/components/Icon";
-import { Logo, LogoMark } from "@/components/Logo";
-import { FlowVideo, ModelView, Reveal, ScrollProgress, SmoothScroll } from "@/components/landing/Motion";
+import { Logo } from "@/components/Logo";
+import { FlowVideo, Reveal, ScrollProgress, SmoothScroll } from "@/components/landing/Motion";
+import { DISCLAIMER } from "@/lib/data";
+import { ChapterRail, OpeningScene, SlimeDemo, type Chapter } from "@/components/landing/Scene";
 import { buttonVariants } from "@/components/ui/button";
+import { WeekChart, type ChartDay } from "@/components/WeekChart";
 
 export const metadata: Metadata = {
   other: { "page-type": "software", "site-kind": "software" },
 };
 
+const CHAPTERS: Chapter[] = [
+  { id: "curhat", label: "Curhat" },
+  { id: "tugas", label: "Tugas" },
+  { id: "kalender", label: "Kalender" },
+  { id: "jurnal", label: "Jurnal" },
+  { id: "ringkasan", label: "Ringkasan" },
+  { id: "cara-kerja", label: "Cara kerja" },
+  { id: "keamanan", label: "Keamanan" },
+];
+// Kept here too: a server page cannot read a plain value exported from a "use client" module.
+const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII"];
+const no = (id: string) => ROMAN[CHAPTERS.findIndex((c) => c.id === id)];
+
+// The demo week: Thursday piles up, which is exactly what Rangkul notices.
+const C = { basdat: "#3346d3", stat: "#1f6e4c", web: "#b0548a", org: "#c77a12" };
+const WEEK: ChartDay[] = [
+  ["Sen", "8 Des", [C.stat]], ["Sel", "9 Des", []], ["Rab", "10 Des", [C.org]], ["Kam", "11 Des", [C.basdat, C.stat, C.web, C.org]],
+  ["Jum", "12 Des", [C.basdat]], ["Sab", "13 Des", []], ["Min", "14 Des", []],
+].map(([label, date, blocks], i) => ({ key: label as string, label: label as string, date: date as string, today: i === 0, items: (blocks as string[]).map((color) => ({ title: "Tugas", color })) }));
+
 const FACTS = [
-  { k: "6 fitur", d: "Tugas, kalender, curhat, jurnal, konsultasi, dan ringkasan mingguan" },
-  { k: "1 tempel", d: "Pengumuman dosen langsung jadi tugas lengkap dengan tenggat" },
-  { k: "119 ext 8", d: "Hotline SEJIWA selalu satu ketuk dari setiap halaman" },
+  { k: "7 halaman", d: "Tugas, kalender, curhat, jurnal, asesmen, konsultasi, ringkasan" },
+  { k: "1 tempel", d: "Pengumuman dosen langsung jadi tugas dengan tenggat" },
+  { k: "19 ekspresi", d: "Rangkul membaca perasaan dari kata-katamu" },
   { k: "Gratis", d: "Untuk semua mahasiswa, tanpa iklan" },
 ];
 
-// Rangkul's own 3D objects (public/models), one per page of the app they stand for.
-const OBJECTS: { src: string; t: string; d: string; icon: IconName; loop?: string[]; intro?: string; tap: string; every?: [string, number]; tilt?: number }[] = [
-  { src: "/models/hourglass.glb", t: "Tugas dan tenggat", d: "Board dan tabel untuk semua tenggat, dikelompokkan per mata kuliah.", icon: "tasks", loop: ["Flow"], tap: "Flip", tilt: 0.3 },
-  { src: "/models/desk-calendar.glb", t: "Kalender", d: "Tampilan minggu dan bulan untuk tenggat, blok belajar, dan sesi konsultasi.", icon: "calendar", every: ["Flip", 3.2], tap: "Flip", tilt: 0.15 },
-  { src: "/models/heart.glb", t: "Jurnal dan mood", d: "Catatan harian dengan pilihan mood dan grafik tujuh hari terakhir.", icon: "heart", loop: ["Float", "Breathe_4_4"], tap: "Beat", tilt: 0.1 },
-  { src: "/models/plant-growth.glb", t: "Ringkasan mingguan", d: "Tugas selesai, jam belajar, dan mood minggu ini dalam satu halaman.", icon: "spark", intro: "Grow_Pop", loop: ["Sway"], tap: "Grow_Pop", tilt: 0.3 },
-];
-const MORE: { i: IconName; t: string; d: string }[] = [
-  { i: "paste", t: "Tempel pengumuman", d: "Teks dari dosen atau grup kelas dibaca jadi tugas." },
-  { i: "chat", t: "Curhat", d: "Teman curhat AI yang tahu bebanmu minggu ini." },
-  { i: "consult", t: "Konsultasi", d: "Pesan sesi daring dengan psikolog atau konselor kampus." },
-];
-
-const STEPS = [
-  { t: "Tempel pengumuman", d: "Rangkul mengubah teks tugas jadi daftar dengan tenggat. Kamu memeriksa sebelum menyimpan." },
-  { t: "Lihat hari yang padat", d: "Tenggat masuk ke board dan kalender. Hari yang menumpuk langsung kelihatan." },
-  { t: "Terima jadwal belajar", d: "Rangkul menawarkan blok 90 menit di malam hari sebelum tenggat." },
-];
-
 const SAFETY: { i: IconName; t: string; d: string }[] = [
-  { i: "shield", t: "Deteksi krisis tanpa AI", d: "Pesan berisiko langsung dijawab kartu hotline terverifikasi." },
+  { i: "shield", t: "Chat dijeda saat ada tanda bahaya", d: "Pesan tentang menyakiti diri tidak dijawab AI. Kamu langsung diarahkan ke hotline terverifikasi." },
+  { i: "pin", t: "Terhubung ke bantuan terdekat", d: "Psikolog, puskesmas, dan rumah sakit di sekitarmu, satu ketukan dari halaman Bantuan." },
+  { i: "bell", t: "Check-in yang peduli", d: "Notifikasi menanyakan kabarmu, terutama setelah hari-hari yang berat." },
   { i: "lock", t: "Data terpisah per akun", d: "Curhat dan jurnal hanya bisa dibaca dari akunmu sendiri." },
   { i: "trash", t: "Kamu yang pegang kendali", d: "Hapus sesi, jurnal, atau seluruh akun kapan saja." },
 ];
 
-const arrow = <Icon name="arrow" size={16} className="transition-transform duration-150 group-hover/button:translate-x-0.5" />;
-const sectionHead = (id: string, label: string, title: string, lead?: string) => (
-  <div className="max-w-2xl">
-    <p className="text-sm font-medium text-pen">{label}</p>
-    <h2 id={id} className="mt-1.5 text-2xl leading-tight sm:text-[2rem]">{title}</h2>
-    {lead && <p className="mt-2 text-ink-soft">{lead}</p>}
-  </div>
-);
+/** The slime beside a chapter title, one of its painted stills (public/landing/slime/stills). */
+function Pose({ name }: { name: string }) {
+  // eslint-disable-next-line @next/next/no-img-element -- small painted still, lazy below the fold
+  return <img src={`/landing/slime/stills/${name}.webp`} alt="" width={96} height={96} loading="lazy" className="mb-2 size-20 sm:size-24" />;
+}
 
-/** The hero stage: Rangkul's mascot, the face of the curhat companion, with its first message. */
-function MascotStage() {
+const arrow = <Icon name="arrow" size={16} className="transition-transform duration-150 group-hover/button:translate-x-0.5" />;
+
+/** A chapter heading: numeral and label, then a headline whose first letter is a serif swash. */
+function Head({ id, title, lead }: { id: string; title: string; lead: string }) {
   return (
-    <div className="neu-raised rounded-2xl p-3">
-      <div className="neu-inset relative aspect-[4/5] overflow-hidden rounded-xl sm:aspect-[4/3]">
-        <ModelView
-          src="/models/rangkul-slime.glb"
-          label="Rangkul, maskot teman curhat, melambai menyapa"
-          intro="Greet"
-          loop={["Idle"]}
-          tap="Happy"
-          tilt={0.12}
-          lift={0.22}
-          zoom={1.3}
-          fallback={<div className="grid size-full place-items-center"><LogoMark size={120} /></div>}
-        />
-        <p className="neu-raised-sm pointer-events-none absolute left-3 top-3 flex items-center gap-2 rounded-full bg-background px-3 py-1 text-xs font-medium">
-          <span className="size-1.5 rounded-full bg-mint-deep" /> Rangkul, teman curhatmu
-        </p>
-        <div className="neu-raised-sm absolute inset-x-3 bottom-3 rounded-xl rounded-bl-sm bg-background p-3 sm:right-auto sm:max-w-sm">
-          <p className="text-sm leading-snug">Hai, Dina. Kamis ada empat tenggat sekaligus. Mau aku bantu cicil mulai malam ini?</p>
-          <div className="mt-2.5 flex flex-wrap gap-1.5">
-            <span className="rounded-full bg-pen px-3 py-1 text-xs font-medium text-white">Bagi waktunya</span>
-            <span className="neu-raised-sm rounded-full px-3 py-1 text-xs font-medium">Cerita dulu</span>
-          </div>
-        </div>
+    <>
+      <p className="flex items-baseline gap-2 text-sm font-medium text-pen"><span className="font-serif text-base">{no(id)}</span> {CHAPTERS.find((c) => c.id === id)!.label}</p>
+      <h2 id={`${id}-h`} className="mt-3 text-[2.3rem] leading-[1.02] sm:text-5xl">
+        <em className="font-serif text-[1.3em] font-normal leading-none">{title[0]}</em>{title.slice(1)}
+      </h2>
+      <p className="mt-5 max-w-lg font-serif text-[1.45rem] leading-snug text-ink">{lead}</p>
+    </>
+  );
+}
+
+/** The chapter's painted tile (public/landing/chapters) as a frame round the app's own screen. */
+function Tile({ name, children }: { name: string; children: React.ReactNode }) {
+  return <div className="rounded-3xl bg-cover bg-center p-4 sm:p-7" style={{ backgroundImage: `url(/landing/chapters/tile-${name}.webp)` }}>{children}</div>;
+}
+
+/** A chapter: words on the left, the app's own screen on the right with its object floating over it. */
+function ObjectChapter({ id, title, lead, href, pose, children }: { id: string; title: string; lead: string; href: string; pose: string; children: React.ReactNode }) {
+  return (
+    <section id={id} tabIndex={-1} aria-labelledby={`${id}-h`} className="wrap grid scroll-mt-24 items-center gap-12 py-20 outline-none lg:grid-cols-12 lg:py-28">
+      <div className="lg:col-span-5">
+        <Pose name={pose} />
+        <Head id={id} title={title} lead={lead} />
+        <Link href={href} className={`${buttonVariants({ variant: "outline", size: "sm" })} mt-6`}>Buka {CHAPTERS.find((c) => c.id === id)!.label.toLowerCase()} {arrow}</Link>
       </div>
-    </div>
+      <div className="relative lg:col-span-6 lg:col-start-7">
+        <Reveal><Tile name={id}>{children}</Tile></Reveal>
+      </div>
+    </section>
   );
 }
 
@@ -87,186 +95,172 @@ export default function Landing() {
     <>
       <ScrollProgress />
       <SmoothScroll />
-      <header className="wrap sticky top-3 z-40 pt-3">
-        <div className="neu-raised -mx-2 flex items-center justify-between gap-3 rounded-2xl px-2 py-1.5">
-          <Logo />
-          <nav aria-label="Halaman" className="hidden items-center gap-1 text-sm font-medium text-ink-soft lg:flex">
-            {[["#fitur", "Fitur"], ["#cara-kerja", "Cara kerja"], ["#keamanan", "Keamanan"]].map(([h, l]) => (
-              <a key={h} href={h} className="rounded-lg px-3 py-1.5 transition-shadow hover:neu-raised-sm hover:text-ink">{l}</a>
-            ))}
-            <Link href="/bantuan" className="rounded-lg px-3 py-1.5 text-redink transition-shadow hover:neu-raised-sm">Bantuan darurat</Link>
-          </nav>
-          <div className="flex shrink-0 gap-2">
-            <Link href="/masuk" className={`${buttonVariants({ variant: "ghost", size: "sm" })} max-sm:hidden`}>Masuk</Link>
-            <Link href="/daftar" className={buttonVariants({ size: "sm" })}>Daftar gratis</Link>
+      <header className="fixed inset-x-0 top-3 z-40">
+        <div className="wrap">
+          <div className="neu-raised -mx-2 flex items-center justify-between gap-3 rounded-2xl px-2 py-1.5">
+            <Logo />
+            <nav aria-label="Halaman" className="hidden items-center gap-1 text-sm font-medium text-ink-soft lg:flex">
+              {[["#curhat", "Curhat"], ["#tugas", "Fitur"], ["#cara-kerja", "Cara kerja"], ["#keamanan", "Keamanan"]].map(([h, l]) => (
+                <a key={h} href={h} className="rounded-lg px-3 py-1.5 transition-shadow hover:neu-raised-sm hover:text-ink">{l}</a>
+              ))}
+              <Link href="/bantuan" className="rounded-lg px-3 py-1.5 text-redink transition-shadow hover:neu-raised-sm">Bantuan darurat</Link>
+            </nav>
+            <div className="flex shrink-0 gap-2">
+              <Link href="/masuk" className={`${buttonVariants({ variant: "ghost", size: "sm" })} max-sm:hidden`}>Masuk</Link>
+              <Link href="/daftar" className={buttonVariants({ size: "sm" })}>Daftar gratis</Link>
+            </div>
           </div>
         </div>
       </header>
 
       <main id="isi">
-        {/* Hero: what it is and who it is for on the left, the real dashboard on the right */}
-        <section className="hero" data-enter aria-labelledby="hero-h">
-          <div className="wrap grid items-center gap-10 py-12 lg:grid-cols-12 lg:py-16">
-            <div className="enter lg:col-span-5">
-              <p className="neu-inset-sm inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium text-ink-soft">
-                <span className="size-1.5 rounded-full bg-mint-deep" /> Web app untuk mahasiswa
-              </p>
-              <h1 id="hero-h" className="mt-4 text-[2.25rem] leading-[1.08] sm:text-[2.75rem] lg:text-[3rem]">
-                Planner tugas dan teman curhat untuk mahasiswa
-              </h1>
-              <p className="mt-4 max-w-md leading-relaxed text-ink">
-                Rangkul menyatukan tugas, kalender, jurnal, dan teman curhat AI. Saat satu hari mulai menumpuk, Rangkul menyapa duluan dan menawarkan pembagian waktu.
-              </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Link href="/daftar" className={buttonVariants({ size: "lg" })}>Buat akun gratis {arrow}</Link>
-                <a href="#fitur" className={buttonVariants({ variant: "outline", size: "lg" })}>Lihat fitur</a>
-              </div>
-              <ul className="mt-6 grid gap-2 text-sm text-ink-soft sm:grid-cols-2">
-                {["Gratis untuk mahasiswa", "Deteksi krisis tanpa AI", "Data terpisah per akun", "Bisa dipakai di HP"].map((x) => (
-                  <li key={x} className="flex items-center gap-2"><Icon name="check" size={16} className="text-mint-deep" /> {x}</li>
+        <OpeningScene chapters={CHAPTERS} />
+        <ChapterRail chapters={CHAPTERS} />
+
+        <div id="isi-bab" className="paper lg:pl-52">
+          <section aria-label="Rangkul dalam angka" className="wrap pb-6 pt-4">
+            <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+              {FACTS.map((f) => (
+                <div key={f.k} className="neu-inset-sm rounded-2xl px-4 py-3.5">
+                  <dt className="font-serif text-2xl text-pen">{f.k}</dt>
+                  <dd className="mt-1 text-sm leading-snug text-ink-soft">{f.d}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
+          {/* I. The slime reads a feeling as it is typed: the same reading the curhat page uses */}
+          <section id="curhat" tabIndex={-1} aria-labelledby="curhat-h" className="wrap grid scroll-mt-24 items-center gap-12 py-20 outline-none lg:grid-cols-12 lg:py-28">
+            <div className="lg:col-span-5">
+              <Head id="curhat" title="Teman curhat yang ikut merasakan" lead="Rangkul membaca perasaan dari kata-katamu dan menjawab dengan wajahnya: ikut bernapas saat kamu cemas, menemani saat sedih, merayakan kabar baikmu." />
+              <p className="mt-4 max-w-lg text-sm text-ink-soft">Asisten AI, bukan psikolog. Pesan berisiko selalu dijawab hotline terverifikasi.</p>
+            </div>
+            <div className="lg:col-span-6 lg:col-start-7"><Reveal><SlimeDemo /></Reveal></div>
+          </section>
+
+          <ObjectChapter id="tugas" title="Semua tenggat di satu board" lead="Board dan tabel per mata kuliah. Tempel pengumuman dosen, Rangkul mengubahnya jadi tugas." href="/daftar" pose="thinking">
+            <div className="neu-raised rounded-2xl p-4">
+              <div className="flex items-center justify-between"><p className="font-medium">To do</p><span className="neu-inset-sm rounded-full px-2.5 py-0.5 text-xs">3</span></div>
+              <ul className="mt-3 space-y-2.5">
+                {[["Normalisasi tabel 3NF", "Basis Data", C.basdat, "lewat 1 hari"], ["Laporan praktikum uji-t", "Statistika", C.stat, "2 hari lagi"], ["Landing page responsif", "Pemrograman Web", C.web, "2 hari lagi"]].map(([t, c, col, due]) => (
+                  <li key={t} className="neu-raised-sm flex items-center gap-3 rounded-xl px-3.5 py-3">
+                    <span className="h-9 w-1 rounded-full" style={{ background: col }} />
+                    <div className="min-w-0 flex-1"><p className="truncate text-sm font-medium">{t}</p><p className="text-xs text-ink-soft">{c}</p></div>
+                    <span className={`text-xs font-medium ${due.startsWith("lewat") ? "text-redink" : "text-ink-soft"}`}>{due}</span>
+                  </li>
                 ))}
               </ul>
             </div>
-            <div className="enter-media lg:col-span-7">
-              <MascotStage />
+          </ObjectChapter>
+
+          <ObjectChapter id="kalender" title="Hari yang padat terlihat duluan" lead="Tenggat, blok belajar yang bisa dijadwalkan otomatis, dan sesi konsultasi. Kamis yang menumpuk langsung kelihatan." href="/daftar" pose="nod">
+            <div className="neu-raised rounded-2xl p-4">
+              <div className="flex items-center justify-between"><p className="font-medium">Beban 7 hari ke depan</p><span className="rounded-md bg-redink-wash px-2 py-0.5 text-xs font-medium text-redink">Berat</span></div>
+              <div className="mt-3"><WeekChart days={WEEK} compact /></div>
             </div>
-          </div>
-        </section>
+          </ObjectChapter>
 
-        {/* Facts at a glance */}
-        <section aria-label="Rangkul dalam angka" className="wrap pb-14">
-          <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            {FACTS.map((f) => (
-              <div key={f.k} className="neu-inset-sm rounded-2xl px-4 py-3.5">
-                <dt className="text-xl font-medium text-pen">{f.k}</dt>
-                <dd className="mt-1 text-sm leading-snug text-ink-soft">{f.d}</dd>
+          <ObjectChapter id="jurnal" title="Jurnal yang hanya kamu baca" lead="Pilih mood, tulis sebanyak atau sesedikit yang kamu mau, lalu lihat grafik tujuh hari terakhirmu." href="/daftar" pose="reading">
+            <div className="neu-raised rounded-2xl p-4">
+              <p className="font-medium">Mood 7 hari terakhir</p>
+              <svg viewBox="0 0 300 90" className="mt-3 w-full" role="img" aria-label="Grafik mood: naik turun, terendah hari Kamis">
+                {[15, 35, 55, 75].map((y) => <line key={y} x1="0" x2="300" y1={y} y2={y} stroke="var(--color-line)" />)}
+                <polyline fill="none" stroke="var(--pen)" strokeWidth="2.5" strokeLinejoin="round" points="10,35 58,30 106,55 154,45 202,78 250,50 290,32" />
+                {[[10, 35], [58, 30], [106, 55], [154, 45], [202, 78], [250, 50], [290, 32]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="4.5" fill="var(--neu-bg)" stroke="var(--pen)" strokeWidth="2" />)}
+              </svg>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {[["Cerah", "#f5e663"], ["Tenang", "#bfe6d3"], ["Biasa saja", "#d6dcee"], ["Lelah", "#c9cff0"], ["Berat", "#efb8a8"]].map(([m, c], i) => (
+                  <span key={m} className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ${i === 1 ? "neu-inset-sm text-pen" : "neu-raised-sm"}`}><span className="size-2 rounded-full" style={{ background: c }} />{m}</span>
+                ))}
               </div>
-            ))}
-          </dl>
-        </section>
+            </div>
+          </ObjectChapter>
 
-        {/* Features: the six destinations of the app, one card each */}
-        <section id="fitur" tabIndex={-1} className="wrap py-14 outline-none" aria-labelledby="fitur-h">
-          {sectionHead("fitur-h", "Fitur", "Semua yang kamu butuhkan dalam satu minggu kuliah", "Halaman yang saling terhubung: tenggat di Tugas muncul di Kalender, dan teman curhat ikut membacanya. Ketuk objeknya untuk menggerakkan.")}
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {OBJECTS.map((o, i) => (
-              <li key={o.t}>
-                <Reveal delay={i * 0.05} className="neu-raised flex h-full flex-col rounded-2xl p-3">
-                  <div className="neu-inset-sm h-44 overflow-hidden rounded-xl">
-                    <ModelView
-                      src={o.src}
-                      label={o.t}
-                      loop={o.loop}
-                      intro={o.intro}
-                      tap={o.tap}
-                      every={o.every}
-                      tilt={o.tilt}
-                      zoom={1.3}
-                      fallback={<div className="grid size-full place-items-center text-pen"><Icon name={o.icon} size={40} /></div>}
-                    />
-                  </div>
-                  <div className="px-1.5 pb-1 pt-3">
-                    <h3 className="font-medium">{o.t}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-ink-soft">{o.d}</p>
-                  </div>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-          <ul className="mt-4 grid gap-4 sm:grid-cols-3">
-            {MORE.map((f) => (
-              <li key={f.t} className="neu-raised-sm flex items-start gap-3 rounded-2xl p-3.5">
-                <span className="neu-inset-sm grid size-9 shrink-0 place-items-center rounded-xl text-pen"><Icon name={f.i} size={17} /></span>
-                <div>
-                  <h3 className="text-[0.95rem] font-medium">{f.t}</h3>
-                  <p className="text-sm text-ink-soft">{f.d}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
+          <ObjectChapter id="ringkasan" title="Minggumu dalam satu halaman" lead="Tugas selesai, jam belajar, dan mood rata-rata. Kecil, tapi bukti kamu tetap bergerak." href="/daftar" pose="celebrate">
+            <div className="neu-raised rounded-2xl p-4">
+              <p className="font-medium">Ringkasan minggu ini</p>
+              <dl className="mt-3 grid grid-cols-3 gap-2.5">
+                {[["Tugas selesai", "5", "dari 7"], ["Jam belajar", "9,5", "jam"], ["Mood", "Tenang", "rata-rata"]].map(([l, v, u]) => (
+                  <div key={l} className="neu-inset-sm rounded-xl px-3 py-2.5"><dt className="text-xs text-ink-soft">{l}</dt><dd className="mt-0.5 text-xl font-medium tabular-nums">{v}</dd><dd className="text-xs text-ink-soft">{u}</dd></div>
+                ))}
+              </dl>
+              <div className="neu-inset-sm mt-3 h-3 overflow-hidden rounded-full p-0.5"><div className="h-full w-[71%] rounded-full bg-mint-deep" /></div>
+            </div>
+          </ObjectChapter>
 
-        {/* How it works: three steps beside the Remotion demo */}
-        <section id="cara-kerja" tabIndex={-1} className="wrap py-14 outline-none" aria-labelledby="cara-h">
-          <div className="grid items-center gap-8 lg:grid-cols-12">
+          {/* VI. How it works: three steps beside the Remotion demo */}
+          <section id="cara-kerja" tabIndex={-1} aria-labelledby="cara-kerja-h" className="wrap grid scroll-mt-24 items-center gap-12 py-20 outline-none lg:grid-cols-12 lg:py-28">
             <div className="min-w-0 lg:col-span-5">
-              {sectionHead("cara-h", "Cara kerja", "Dari pengumuman dosen ke jadwal belajar")}
+              <Head id="cara-kerja" title="Dari pengumuman ke jadwal belajar" lead="Tempel, lihat, terima. Tiga langkah, dan minggu yang padat jadi punya rencana." />
               <ol className="mt-6 space-y-3">
-                {STEPS.map((s, i) => (
-                  <li key={s.t} className="neu-raised-sm flex gap-3 rounded-2xl p-3.5">
-                    <span className="neu-inset-sm grid size-8 shrink-0 place-items-center rounded-full text-sm font-medium text-pen">{i + 1}</span>
-                    <div>
-                      <h3 className="text-[0.95rem] font-medium">{s.t}</h3>
-                      <p className="mt-0.5 text-sm leading-relaxed text-ink-soft">{s.d}</p>
-                    </div>
-                  </li>
+                {["Tempel pengumuman dosen, periksa tugasnya", "Lihat hari yang menumpuk di board dan kalender", "Terima blok belajar 90 menit dari Rangkul"].map((s, i) => (
+                  <li key={s} className="flex items-baseline gap-3 text-[0.95rem]"><span className="font-serif text-lg text-pen">{ROMAN[i]}.</span>{s}</li>
                 ))}
               </ol>
             </div>
             <Reveal className="min-w-0 lg:col-span-7">
-              <div className="neu-raised overflow-hidden rounded-2xl p-2.5">
-                <div className="overflow-hidden rounded-xl"><FlowVideo /></div>
-              </div>
+              <div className="neu-raised overflow-hidden rounded-2xl p-2.5"><div className="overflow-hidden rounded-xl"><FlowVideo /></div></div>
             </Reveal>
-          </div>
-        </section>
+          </section>
 
-        {/* Safety: the real crisis card beside three promises */}
-        <section id="keamanan" tabIndex={-1} className="wrap py-14 outline-none" aria-labelledby="aman-h">
-          <div className="grid items-center gap-8 lg:grid-cols-12">
+          {/* VII. Safety: the real crisis card beside three promises */}
+          <section id="keamanan" tabIndex={-1} aria-labelledby="keamanan-h" className="wrap grid scroll-mt-24 items-center gap-12 py-20 outline-none lg:grid-cols-12 lg:py-28">
             <div className="min-w-0 lg:col-span-6">
-              {sectionHead("aman-h", "Keamanan", "Curhat dan jurnalmu tetap milikmu", "Isi curhat dan jurnal adalah data sensitif. Rangkul memperlakukannya seperti itu sejak awal.")}
+              <Pose name="hug" />
+              <Head id="keamanan" title="Curhat dan jurnalmu tetap milikmu" lead="Isi curhat dan jurnal adalah data sensitif. Rangkul memperlakukannya seperti itu sejak awal." />
               <ul className="mt-6 grid gap-3">
                 {SAFETY.map((x) => (
                   <li key={x.t} className="flex items-start gap-3">
                     <span className="neu-raised-sm grid size-9 shrink-0 place-items-center rounded-xl text-pen"><Icon name={x.i} size={17} /></span>
-                    <div>
-                      <h3 className="text-[0.95rem] font-medium">{x.t}</h3>
-                      <p className="text-sm text-ink-soft">{x.d}</p>
-                    </div>
+                    <div><h3 className="text-[0.95rem] font-medium">{x.t}</h3><p className="text-sm text-ink-soft">{x.d}</p></div>
                   </li>
                 ))}
               </ul>
             </div>
-            <Reveal className="min-w-0 lg:col-span-5 lg:col-start-8">
-              <CrisisCard />
-            </Reveal>
-          </div>
-        </section>
-
-        {/* Close */}
-        <section className="wrap py-14" aria-labelledby="tutup-h">
-          <div className="neu-raised flex flex-col items-start justify-between gap-5 rounded-2xl p-6 sm:flex-row sm:items-center sm:p-8">
-            <div>
-              <h2 id="tutup-h" className="text-2xl leading-tight sm:text-[1.75rem]">Minggu depan tidak harus seberat ini</h2>
-              <p className="mt-1.5 text-ink-soft">Buat akun dalam satu menit, lalu tempel pengumuman pertamamu.</p>
+            <div className="relative min-w-0 lg:col-span-5 lg:col-start-8">
+              <Reveal><Tile name="keamanan"><CrisisCard /></Tile></Reveal>
             </div>
-            <Link href="/daftar" className={`${buttonVariants({ size: "lg" })} shrink-0`}>Buat akun gratis {arrow}</Link>
-          </div>
-        </section>
-      </main>
+          </section>
 
-      <footer className="wrap pb-8 pt-6">
-        <div className="grid gap-8 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="lg:col-span-2">
-            <Logo />
-            <p className="mt-3 max-w-sm text-sm text-ink-soft">Tugas tertata, hati lega. Rangkul bukan pengganti psikolog atau layanan darurat.</p>
-          </div>
-          <nav aria-label="Produk" className="grid content-start gap-2 text-sm">
-            <p className="font-medium">Produk</p>
-            <a href="#fitur" className="text-ink-soft hover:text-ink">Fitur</a>
-            <a href="#cara-kerja" className="text-ink-soft hover:text-ink">Cara kerja</a>
-            <Link href="/masuk" className="text-ink-soft hover:text-ink">Masuk</Link>
-          </nav>
-          <nav aria-label="Bantuan" className="grid content-start gap-2 text-sm">
-            <p className="font-medium">Bantuan</p>
-            <Link href="/bantuan" className="text-redink hover:underline">Layanan darurat</Link>
-            <a href="tel:112" className="text-ink-soft hover:text-ink">Darurat nasional 112</a>
-            <a href="#keamanan" className="text-ink-soft hover:text-ink">Keamanan data</a>
-          </nav>
+          {/* the close: the opener's landscape again, at dawn */}
+          <section className="wrap py-16" aria-labelledby="tutup-h">
+            <div className="relative flex min-h-[26rem] flex-col items-start justify-end gap-5 overflow-hidden rounded-3xl p-6 sm:min-h-[24rem] sm:flex-row sm:items-end sm:justify-between sm:p-10">
+              <picture>
+                <source media="(max-width: 767px)" srcSet="/landing/closing/dawn-mobile.webp" />
+                <img src="/landing/closing/dawn.webp" alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
+              </picture>
+              <div className="relative max-w-md rounded-2xl bg-background/70 p-5 backdrop-blur-sm">
+                <h2 id="tutup-h" className="text-3xl leading-tight sm:text-[2.4rem]">Minggu depan tidak harus <em className="font-serif font-normal">seberat ini</em></h2>
+                <p className="mt-2 text-ink-soft">Buat akun dalam satu menit, lalu tempel pengumuman pertamamu.</p>
+              </div>
+              <Link href="/daftar" className={`${buttonVariants({ size: "lg" })} relative shrink-0`}>Buat akun gratis {arrow}</Link>
+            </div>
+          </section>
+
+          <footer className="wrap pb-8 pt-6">
+            <div className="grid gap-8 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="lg:col-span-2">
+                <Logo />
+                <p className="mt-3 max-w-sm text-sm text-ink-soft">Tugas tertata, hati lega. Rangkul bukan pengganti psikolog atau layanan darurat.</p>
+              </div>
+              <nav aria-label="Produk" className="grid content-start gap-2 text-sm">
+                <p className="font-medium">Produk</p>
+                <a href="#tugas" className="text-ink-soft hover:text-ink">Fitur</a>
+                <a href="#cara-kerja" className="text-ink-soft hover:text-ink">Cara kerja</a>
+                <Link href="/masuk" className="text-ink-soft hover:text-ink">Masuk</Link>
+              </nav>
+              <nav aria-label="Bantuan" className="grid content-start gap-2 text-sm">
+                <p className="font-medium">Bantuan</p>
+                <Link href="/bantuan" className="text-redink hover:underline">Layanan darurat</Link>
+                <a href="tel:112" className="text-ink-soft hover:text-ink">Darurat nasional 112</a>
+                <a href="#keamanan" className="text-ink-soft hover:text-ink">Keamanan data</a>
+              </nav>
+            </div>
+            <p className="mt-8 text-xs text-ink-soft">Mendukung SDG 3: kehidupan sehat dan sejahtera. Dibuat untuk Techcomfest 2027. Ilustrasi dan model 3D dibuat khusus untuk Rangkul.</p>
+            <p className="mt-2 text-xs font-medium text-ink">{DISCLAIMER}</p>
+          </footer>
         </div>
-        <p className="mt-8 text-xs text-ink-soft">Mendukung SDG 3: kehidupan sehat dan sejahtera. Dibuat untuk Techcomfest 2027.</p>
-      </footer>
+      </main>
     </>
   );
 }
