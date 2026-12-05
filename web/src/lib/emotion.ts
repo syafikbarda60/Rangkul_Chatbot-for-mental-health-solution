@@ -6,7 +6,7 @@ import { isCrisis } from "./crisis.ts";
 export type SlimeMood =
   | "Idle" | "Greet" | "Listening" | "Thinking" | "Happy" | "Excited" | "Love" | "Shy" | "Sad"
   | "Empathy" | "Worried" | "Surprised" | "Sleepy" | "Calm_Breathing" | "Celebrate"
-  | "Nod" | "Hug" | "Wave_Bye" | "Reading";
+  | "Nod" | "Hug" | "Wave_Bye" | "Reading" | "Wink" | "Dance" | "Yawn" | "Calm_Box_Breathing";
 
 export interface Feeling { mood: SlimeMood; heard: string; line: string }
 
@@ -15,12 +15,15 @@ const RULES: [RegExp, Feeling][] = [
   [/\b(cemas|takut|panik|deg-?degan|khawatir|overthink\w*|gelisah|was-?was)\b/, { mood: "Calm_Breathing", heard: "cemas", line: "Tarik napas bareng aku, pelan-pelan." }],
   [/\b(peluk|pelukan|dipeluk|butuh teman)\b/, { mood: "Hug", heard: "butuh dipeluk", line: "Sini, aku peluk dulu." }],
   [/\b(sedih|nangis|menangis|kecewa|kesepian|sendirian|hampa|galau|patah hati|putus asa)\b/, { mood: "Empathy", heard: "sedih", line: "Aku di sini, nggak ke mana-mana." }],
-  [/\b(capek|cape|lelah|ngantuk|kurang tidur|begadang|burn ?out|letih|tepar)\b/, { mood: "Sleepy", heard: "lelah", line: "Kamu sudah berusaha. Boleh kok istirahat." }],
+  [/\b(ngantuk|nguap|menguap)\b/, { mood: "Yawn", heard: "mengantuk", line: "Hoahm... tidur dulu, tugasnya nunggu besok." }],
+  [/\b(capek|cape|lelah|kurang tidur|begadang|burn ?out|letih|tepar)\b/, { mood: "Sleepy", heard: "lelah", line: "Kamu sudah berusaha. Boleh kok istirahat." }],
   [/\b(stres|stress|pusing|kesal|kesel|marah|bete|frustrasi|numpuk|menumpuk|keteteran|deadline)\b/, { mood: "Worried", heard: "tertekan", line: "Berat ya. Kita urai satu-satu." }],
   [/\b(makasih|terima ?kasih|thanks|thank you|sayang)\b/, { mood: "Love", heard: "berterima kasih", line: "Sama-sama. Aku senang menemanimu." }],
   [/\b(lucu|gemes|gemas|imut|pinter|pintar)\b/, { mood: "Shy", heard: "memuji", line: "Ih, jadi malu." }],
   [/\b(semangat|gak sabar|nggak sabar|ga sabar|excited|asik|asyik|seru)\b/, { mood: "Excited", heard: "bersemangat", line: "Ayo! Aku ikut semangat." }],
-  [/\b(senang|seneng|bahagia|lega|tenang|lebih baik|berhasil|akhirnya|yay|hore)\b/, { mood: "Happy", heard: "lega", line: "Ikut senang dengarnya." }],
+  [/\b(yay|hore+|joget|wkwk\w*|haha\w*)\b/, { mood: "Dance", heard: "gembira", line: "Ayo joget dulu!" }],
+  [/\b(rahasia|hehe\w*|ssst)\b/, { mood: "Wink", heard: "iseng", line: "Rahasiamu aman sama aku." }],
+  [/\b(senang|seneng|bahagia|lega|tenang|lebih baik|berhasil|akhirnya)\b/, { mood: "Happy", heard: "lega", line: "Ikut senang dengarnya." }],
   [/\b(hah|wow|kaget|astaga|beneran)\b/, { mood: "Surprised", heard: "terkejut", line: "Hah, serius?" }],
   [/^\s*(halo|hai|hi|hello|hey|selamat (?:pagi|siang|sore|malam)|pagi|siang|sore)\b/, { mood: "Greet", heard: "menyapa", line: "Hai! Cerita apa hari ini?" }],
 ];
