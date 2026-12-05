@@ -2,7 +2,8 @@
 import Link from "next/link";
 import { useMemo } from "react";
 import { Icon } from "@/components/Icon";
-import { LogoMark } from "@/components/Logo";
+import { Slime } from "@/components/Slime";
+import { MOOD_REACTION, type SlimeMood } from "@/lib/emotion";
 import { WeekChart } from "@/components/WeekChart";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -35,6 +36,10 @@ export default function Dashboard() {
     .sort((a, b) => +new Date(a.deadline) - +new Date(b.deadline))
     .slice(0, 5);
   const todayMood = journals.find((j) => sameDay(j.createdAt, new Date()))?.mood;
+  // The slime answers today's mood first, otherwise the shape of the week.
+  const react = todayMood ? MOOD_REACTION[todayMood] : null;
+  const slimeMood: SlimeMood = react?.mood ?? (load.level === "berat" || load.overdue.length ? "Worried" : load.level === "ringan" ? "Happy" : "Idle");
+  const say = (todayMood === "berat" || todayMood === "lelah") ? react!.line : checkIn ?? react?.line ?? (load.level === "ringan" ? "Minggu ini cukup ringan. Pakai waktunya buat dirimu juga, ya." : "Minggu ini lumayan terisi. Aku bantu pantau tenggatnya.");
   const now = new Date();
   const agenda = [
     ...blocks.map((b) => ({ id: b.id, title: b.title, start: b.start, end: b.end, kind: b.createdBy === "ai" ? "Blok dari saran AI" : "Blok belajar" })),
@@ -75,16 +80,14 @@ export default function Dashboard() {
         ))}
       </dl>
 
-      {checkIn && (
-        <Card aria-label="Sapaan dari Rangkul" className="mb-5 sm:flex-row sm:items-center">
-          <span className="neu-inset-sm grid size-11 shrink-0 place-items-center rounded-xl"><LogoMark size={28} /></span>
-          <p className="flex-1 text-sm leading-relaxed">{checkIn}</p>
-          <div className="flex shrink-0 flex-wrap gap-2">
-            <Link href="/curhat?mulai=atur" className={buttonVariants({ size: "sm" })}>Bagi waktu tugasku</Link>
-            <Link href="/curhat" className={buttonVariants({ variant: "outline", size: "sm" })}>Ceritakan dulu</Link>
-          </div>
-        </Card>
-      )}
+      <Card aria-label="Sapaan dari Rangkul" className="mb-5 sm:flex-row sm:items-center">
+        <span className="neu-inset-sm size-28 shrink-0 overflow-hidden rounded-2xl"><Slime mood={slimeMood} zoom={1.6} lift={0.12} /></span>
+        <p className="flex-1 text-sm leading-relaxed" aria-live="polite">{say}</p>
+        <div className="flex shrink-0 flex-wrap gap-2">
+          {checkIn && <Link href="/curhat?mulai=atur" className={buttonVariants({ size: "sm" })}>Bagi waktu tugasku</Link>}
+          <Link href="/curhat" className={buttonVariants({ variant: checkIn ? "outline" : "default", size: "sm" })}>{checkIn ? "Ceritakan dulu" : "Curhat ke Rangkul"}</Link>
+        </div>
+      </Card>
 
       <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">
         <div className="space-y-5">

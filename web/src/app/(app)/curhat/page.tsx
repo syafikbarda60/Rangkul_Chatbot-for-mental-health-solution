@@ -1,12 +1,17 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { CrisisCard } from "@/components/CrisisCard";
 import { Icon } from "@/components/Icon";
 import { LogoMark } from "@/components/Logo";
+import { NearbyHelp } from "@/components/NearbyHelp";
+import { Slime } from "@/components/Slime";
+import { feel, NEUTRAL, type SlimeMood } from "@/lib/emotion";
 import { panel } from "@/components/kit";
 import { fmtDate, fmtDayShort, fmtTime } from "@/lib/format";
+import { DISCLAIMER } from "@/lib/data";
 import { greetingFor, QUICK_REPLIES, respond, stressLevel, summarize } from "@/lib/mock-ai";
+import { LOCK_MS, lockedUntil } from "@/lib/safety";
 import { act, uid, useRangkul } from "@/lib/store";
 import type { ChatMessage, ChatSession } from "@/lib/types";
 import { weekLoad } from "@/lib/workload";
@@ -18,7 +23,7 @@ const RESUME_MS = 2 * 36e5; // PRD 5.3: continue a session if its last message i
 const MAX_LEN = 1000;
 
 export default function Curhat() {
-  const { sessions, tasks, blocks, courses, ready } = useRangkul();
+  const { sessions, tasks, blocks, courses, user, chatLockUntil, ready } = useRangkul();
   const [activeId, setActiveId] = useState<string | null>(null);
   const [text, setText] = useState("");
   const [typing, setTyping] = useState(false);
@@ -29,6 +34,33 @@ export default function Curhat() {
   const active = sessions.find((s) => s.id === activeId) ?? null;
   const ordered = useMemo(() => [...sessions].sort((a, b) => +new Date(b.lastMessageAt) - +new Date(a.lastMessageAt)), [sessions]);
   const level = active ? stressLevel(active.messages) : 0;
+
+  // After a self-harm message the chatbot pauses (lib/safety): no AI replies, only people who can help.
+  const lock = lockedUntil({ chatLockUntil });
+  const [, wake] = useState(0);
+  useEffect(() => {
+    if (!chatLockUntil) return;
+    const ms = +new Date(chatLockUntil) - Date.now();
+    if (ms <= 0) return;
+    const t = setTimeout(() => wake((x) => x + 1), ms + 500);
+    return () => clearTimeout(t);
+  }, [chatLockUntil]);
+
+  // The slime reads the draft as it is typed, then holds the feeling of the last message sent.
+  const draft = useDeferredValue(text).trim();
+  const live = feel(draft);
+  const lastUser = active?.messages.findLast((m) => m.role === "user");
+  const felt = lastUser ? feel(lastUser.text) : NEUTRAL;
+  const neutral = (m: SlimeMood) => m === "Listening" || m === "Idle";
+  const mood: SlimeMood = draft
+    ? (live.mood === "Listening" ? "Reading" : live.mood)
+    : typing ? (neutral(felt.mood) ? "Thinking" : felt.mood)
+    : neutral(felt.mood) ? "Idle" : felt.mood;
+  const say = draft
+    ? (live.heard ? live.line : "Aku dengarkan...")
+    : typing ? "Sebentar, aku pikirkan dulu..."
+    : lastUser ? felt.line : "Hai, aku Rangkul. Cerita apa saja boleh.";
+  const heard = draft ? live.heard : felt.heard;
 
   function newSession(): string {
     const id = uid();
@@ -66,8 +98,9 @@ export default function Curhat() {
 
   function send(raw: string, sessionId = activeId) {
     const msg = raw.trim().slice(0, MAX_LEN);
-    if (!msg || !sessionId || typing) return;
+    if (!msg || !sessionId || typing || lockedUntil({ chatLockUntil })) return;
     const now = new Date().toISOString();
+    // ponytail: mock replies on the device; the chat API (backend team) replaces `respond` here.
     const reply = respond(msg, { tasks, blocks, courses });
     act((s) => {
       const ses = s.sessions.find((x) => x.id === sessionId)!;
@@ -82,6 +115,8 @@ export default function Curhat() {
       const at = new Date().toISOString();
       ses.messages.push({ id: uid(), role: "assistant", text: reply.text, category: reply.category, card: reply.card, createdAt: at });
       ses.lastMessageAt = at;
+      // A self-harm message pauses the chatbot (lib/safety) and points to people who can help.
+      if (reply.category === "krisis") { s.chatLockUntil = new Date(Date.now() + LOCK_MS).toISOString(); s.lastCrisisAt = at; }
     });
     // Crisis replies are deterministic and immediate (no model call); others simulate model latency.
     if (reply.category === "krisis") return post();
@@ -99,7 +134,7 @@ export default function Curhat() {
   }
 
   function finish() {
-    if (!active) return;
+    if (!active || lock) return;
     const untouched = !active.messages.some((m) => m.role === "user");
     if (untouched && active.status === "open") return; // already a fresh conversation
     act((s) => { const x = s.sessions.find((y) => y.id === active.id); if (x && x.status === "open") Object.assign(x, { status: "closed" }, summarize(x.messages)); });
@@ -120,7 +155,7 @@ export default function Curhat() {
 
   const sessionList = (
     <div className="flex h-full flex-col">
-      <Button onClick={() => { finish(); setListOpen(false); }} className="w-full"><Icon name="plus" size={18} /> Percakapan baru</Button>
+      <Button onClick={() => { finish(); setListOpen(false); }} disabled={!!lock} className="w-full"><Icon name="plus" size={18} /> Percakapan baru</Button>
       <p className="mb-2 mt-5 px-1 text-sm font-semibold text-ink-soft">Riwayat</p>
       <ul className="-mx-1 flex-1 space-y-1.5 overflow-y-auto px-1 py-1">
         {ordered.map((s) => (
@@ -149,12 +184,13 @@ export default function Curhat() {
       <section className={`${panel} flex min-h-0 flex-col overflow-hidden`} aria-label="Percakapan">
         <header className="flex items-center gap-3 px-4 py-3.5 shadow-[0_6px_10px_-8px_var(--neu-lo)] sm:px-5">
           <Button variant="ghost" size="icon-sm" onClick={() => setListOpen(true)} className="lg:hidden" aria-label="Riwayat percakapan"><Icon name="menu" /></Button>
-          <LogoMark size={34} />
+          <span className="neu-inset-sm size-14 shrink-0 overflow-hidden rounded-xl xl:hidden"><Slime mood={mood} greet={false} zoom={1.4} lift={0.08} /></span>
+          <span className="hidden xl:block"><LogoMark size={34} /></span>
           <div className="min-w-0 flex-1">
             <h1 className="truncate font-display text-base font-medium leading-tight sm:text-lg">{active?.title === "Percakapan baru" || !active ? "Curhat dengan Rangkul" : active.title}</h1>
-            <p className="truncate text-xs text-ink-soft">Asisten AI, bukan psikolog.<span className="hidden sm:inline"> Isi percakapan terenkripsi.</span></p>
+            <p className="truncate text-xs text-ink-soft">Bukan tenaga profesional, jembatan ke bantuan profesional.<span className="hidden sm:inline"> Isi percakapan terenkripsi.</span></p>
           </div>
-          {active?.status === "open" && <Button variant="outline" size="sm" onClick={finish}>Akhiri sesi</Button>}
+          {active?.status === "open" && !lock && <Button variant="outline" size="sm" onClick={finish}>Akhiri sesi</Button>}
         </header>
 
         <div className="flex-1 space-y-4 overflow-y-auto px-4 py-5 sm:px-6" aria-live="polite">
@@ -165,7 +201,7 @@ export default function Curhat() {
                 <div className={`whitespace-pre-wrap rounded-2xl px-4 py-2.5 leading-relaxed ${m.role === "user" ? "rounded-br-md bg-pen text-white neu-tint" : "rounded-tl-md neu-raised-sm"}`}>
                   {m.text}
                 </div>
-                {m.card?.type === "crisis" && <div className="mt-2"><CrisisCard /></div>}
+                {m.card?.type === "crisis" && <div className="mt-2 space-y-3"><CrisisCard /><NearbyHelp campus={user?.campus} /></div>}
                 {m.card?.type === "schedule" && (
                   <div className="neu-raised-sm mt-3 rounded-2xl p-4">
                     <p className="font-display font-medium">Usulan blok belajar</p>
@@ -215,7 +251,21 @@ export default function Curhat() {
           <div ref={endRef} />
         </div>
 
-        {active?.status === "open" && (
+        {lock ? (
+          <div className="px-3 pb-4 pt-3 shadow-[0_-6px_10px_-8px_var(--neu-lo)] sm:px-5" role="status">
+            <div className="rounded-2xl bg-redink-wash p-4">
+              <p className="flex items-center gap-2 font-medium text-redink"><Icon name="lock" size={18} /> Percakapan dijeda demi keamananmu</p>
+              <p className="mt-1 text-sm text-ink/80">
+                Yang kamu rasakan sekarang perlu didampingi manusia, bukan AI. Hubungi layanan di atas atau cari bantuan terdekat.
+                Rangkul bisa dipakai lagi pukul {fmtTime(lock.toISOString())}.
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <Link href="/bantuan" className={buttonVariants({ variant: "destructive", size: "sm" })}>Bantuan terdekat</Link>
+                <Button size="sm" variant="outline" onClick={report} disabled={!!active?.reportedAt}>{active?.reportedAt ? "Konselor sudah dikabari" : "Kabari konselor"}</Button>
+              </div>
+            </div>
+          </div>
+        ) : active?.status === "open" && (
           <div className="px-3 pb-4 pt-3 shadow-[0_-6px_10px_-8px_var(--neu-lo)] sm:px-5">
             {!typing && (
               <div className="-mx-1 mb-3 flex gap-2.5 overflow-x-auto px-1 pb-2 pt-1">
@@ -244,6 +294,12 @@ export default function Curhat() {
       </section>
 
       <aside className="hidden space-y-5 overflow-y-auto p-1 xl:block">
+        <div className={`${panel} p-3`}>
+          <div className="neu-inset-sm h-52 overflow-hidden rounded-xl"><Slime mood={mood} /></div>
+          <p className="mt-3 px-1 font-medium leading-snug" aria-live="polite">{say}</p>
+          <p className="mt-1 px-1 text-xs text-ink-soft">{heard ? `Kamu terdengar ${heard}. ` : ""}Rangkul membaca kata-katamu, bukan menilaimu.</p>
+          <p className="mt-3 rounded-xl bg-stabilo/40 px-3 py-2 text-xs leading-snug">{DISCLAIMER}</p>
+        </div>
         <div className={`${panel} p-5`}>
           <p className="font-display font-medium">Suasana percakapan</p>
           <div className="neu-inset-sm mt-3 h-3 overflow-hidden rounded-full p-0.5" role="meter" aria-valuemin={0} aria-valuemax={10} aria-valuenow={level} aria-label="Tingkat beban dari percakapan">
