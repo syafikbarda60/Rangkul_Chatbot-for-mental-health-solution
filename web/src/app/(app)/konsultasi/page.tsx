@@ -105,7 +105,7 @@ export default function Konsultasi() {
           </ul>
         </section>
 
-        <section className={`${panel} h-fit p-4 sm:p-5`} aria-label="Pilih jadwal">
+        <section className={`${panel} h-fit p-4 sm:p-5 lg:sticky lg:top-8`} aria-label="Pilih jadwal">
           <h2 className="text-base font-medium">Pilih waktu</h2>
           {days.length === 0 ? (
             <p className="mt-4 text-ink-soft">Belum ada jadwal terbuka untuk konselor ini. Coba konselor lain, atau hubungi hotline jika mendesak.</p>

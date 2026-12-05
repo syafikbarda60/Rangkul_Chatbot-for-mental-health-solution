@@ -78,13 +78,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const initials = (user?.name ?? "?").split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase();
 
   return (
-    <div className="min-h-dvh lg:grid lg:grid-cols-[224px_1fr]">
+    <div className="paper min-h-dvh lg:grid lg:grid-cols-[248px_1fr]">
       <a href="#isi" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-pen focus:px-4 focus:py-2 focus:text-white">
         Lewati ke konten
       </a>
 
       {/* Desktop sidebar */}
-      <aside className="sticky top-0 hidden h-dvh flex-col px-3.5 py-5 lg:flex">
+      <aside className="sticky top-0 hidden h-dvh flex-col overflow-y-auto px-4 py-6 lg:flex">
         <div className="px-2"><Logo href="/dashboard" /></div>
         <nav aria-label="Navigasi utama" className="mt-6 flex flex-col gap-1">
           {NAV.map((n) => (
@@ -127,7 +127,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* Mobile top bar */}
-      <header className="sticky top-0 z-30 flex items-center justify-between bg-background/95 px-4 py-3 backdrop-blur lg:hidden">
+      <header className="sticky top-0 z-30 flex items-center justify-between bg-background/90 px-4 py-3 backdrop-blur lg:hidden">
         <Logo href="/dashboard" />
         <div className="flex items-center gap-2.5">
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
@@ -158,7 +158,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
-      <main id="isi" className="mx-auto w-full max-w-6xl px-4 pb-28 pt-5 sm:px-6 lg:px-8 lg:pb-10 lg:pt-7">
+      <main id="isi" className="mx-auto w-full max-w-6xl px-4 pb-28 pt-6 sm:px-6 lg:px-10 lg:pb-12 lg:pt-9">
         {/* Page always renders (keeps the segment in the server render); shown once the store has loaded. */}
         {!(ready && user) && <div className="neu-inset h-64 animate-pulse rounded-2xl" aria-label="Memuat" />}
         <div hidden={!(ready && user)}>{children}</div>

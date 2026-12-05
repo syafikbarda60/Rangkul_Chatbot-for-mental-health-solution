@@ -7,10 +7,11 @@ export { btn, input, panel } from "./styles";
 
 export function PageHeader({ title, lead, actions }: { title: string; lead?: string; actions?: React.ReactNode }) {
   return (
-    <header className="mb-6 flex flex-wrap items-end justify-between gap-3">
+    <header className="mb-7 flex flex-wrap items-end justify-between gap-4">
       <div className="max-w-2xl">
-        <h1 className="text-2xl md:text-[1.75rem] md:leading-tight">{title}</h1>
-        {lead && <p className="mt-1 text-sm text-muted-foreground">{lead}</p>}
+        {/* the landing's heading voice: a serif initial, a serif lead (DESIGN.md, Typography) */}
+        <h1 className="text-[2rem] leading-[1.05] md:text-[2.5rem]"><em className="font-serif text-[1.25em] font-normal leading-none">{title[0]}</em>{title.slice(1)}</h1>
+        {lead && <p className="mt-2 font-serif text-lg leading-snug text-ink-soft md:text-xl">{lead}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-3">{actions}</div>}
     </header>
