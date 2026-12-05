@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Mona_Sans } from "next/font/google";
-import { LogoMark } from "@/components/Logo";
 import { DISCLAIMER } from "@/lib/data";
 import "./globals.css";
 
@@ -26,7 +25,9 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#e9e5de" };
 
-const SPLASH_ONCE = `try{if(sessionStorage.getItem("rk-splash"))document.documentElement.dataset.splashed="";else sessionStorage.setItem("rk-splash","1")}catch(e){}`;
+// Once per browser session: the landing plays its own linked intro (data-intro, components/landing/Scene);
+// any other first page gets the CSS splash below. Reduced motion skips both.
+const SPLASH_ONCE = `try{var d=document.documentElement;if(sessionStorage.getItem("rk-splash")||matchMedia("(prefers-reduced-motion: reduce)").matches)d.dataset.splashed="";else if(location.pathname==="/")d.dataset.intro="";else sessionStorage.setItem("rk-splash","1")}catch(e){}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -40,7 +41,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <div className="splash-in grid justify-items-center text-center">
             {/* eslint-disable-next-line @next/next/no-img-element -- painted still, shown before the app hydrates */}
             <img src="/landing/slime/stills/greet.webp" alt="" width={176} height={176} fetchPriority="high" className="splash-slime size-44" />
-            <p className="mt-2 flex items-center gap-2 text-2xl font-medium tracking-tight"><LogoMark size={30} /> Rangkul</p>
+            {/* eslint-disable-next-line @next/next/no-img-element -- self-drawing logo, the same one that opens the landing */}
+            <img src="/landing/splash/logo-intro.svg" alt="" width={56} height={56} className="mt-2 size-14" />
+            <p className="mt-2 text-2xl font-medium tracking-tight">Rangkul</p>
             <p className="mt-1 font-serif text-lg italic text-ink-soft">Tugas tertata, hati lega.</p>
           </div>
           <p className="absolute inset-x-6 bottom-8 mx-auto max-w-sm text-center text-xs text-ink-soft">{DISCLAIMER}</p>

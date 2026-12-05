@@ -20,15 +20,23 @@ export interface ModelProps {
   tilt?: number; // camera height: 0 is eye level
   lift?: number; // moves the object up in its frame, as a share of its size
   zoom?: number; // above 1 frames it tighter
+  hold?: boolean; // keeps `intro` waiting until this turns false
+  /** Full-stage framing in place of fitting the bounds: model y 0 sits at 80% of the height and y `top`
+   *  at 38%; `onAnchor` gets that top point in px inside the host (the opener puts its logo there). */
+  stage?: { top: number; onAnchor?: (x: number, y: number) => void };
   className?: string;
 }
 
 const FADE = 0.35;
 
-export function ModelView({ src, label, fallback, loop = [], mood, intro, tap, every, tilt = 0.2, lift = 0, zoom = 1, className = "size-full" }: ModelProps) {
+export function ModelView({ src, label, fallback, loop = [], mood, intro, tap, every, tilt = 0.2, lift = 0, zoom = 1, hold = false, stage, className = "size-full" }: ModelProps) {
   const host = useRef<HTMLDivElement>(null);
-  const api = useRef<{ tap: () => void; mood: (m: string) => void } | null>(null);
+  const api = useRef<{ tap: () => void; mood: (m: string) => void; release: () => void } | null>(null);
   const moodRef = useRef(mood);
+  const holdRef = useRef(hold);
+  const anchorRef = useRef(stage?.onAnchor);
+  const stageTop = stage?.top;
+  useEffect(() => { anchorRef.current = stage?.onAnchor; });
   const [failed, setFailed] = useState(false);
   const loopKey = loop.join();
   const everyKey = every?.join();
@@ -37,6 +45,11 @@ export function ModelView({ src, label, fallback, loop = [], mood, intro, tap, e
     moodRef.current = mood;
     if (mood) api.current?.mood(mood);
   }, [mood]);
+
+  useEffect(() => {
+    holdRef.current = hold;
+    if (!hold) api.current?.release();
+  }, [hold]);
 
   useEffect(() => {
     const el = host.current;
@@ -124,7 +137,17 @@ export function ModelView({ src, label, fallback, loop = [], mood, intro, tap, e
         Object.assign(sun.shadow.camera, { left: -r * 2, right: r * 2, top: r * 2, bottom: -r * 2, near: r, far: r * 14 });
         sun.shadow.camera.updateProjectionMatrix();
         const aim = c.clone().setY(c.y - r * lift);
-        fit = () => {
+        fit = stageTop ? () => {
+          const h = stageTop / 0.42, yc = 0.3 * h;
+          const d = h / 2 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+          camera.position.set(0, yc + 0.27, d);
+          camera.lookAt(0, yc, 0);
+          camera.near = d / 50;
+          camera.far = d * 10;
+          camera.updateProjectionMatrix();
+          const p = new THREE.Vector3(0, stageTop, 0).project(camera);
+          anchorRef.current?.((p.x + 1) / 2 * el!.clientWidth, (1 - p.y) / 2 * el!.clientHeight);
+        } : () => {
           const d = (r * 1.2) / zoom / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) / Math.min(1, camera.aspect);
           camera.position.copy(aim).addScaledVector(new THREE.Vector3(0, tilt, 1).normalize(), d);
           camera.lookAt(aim);
@@ -173,7 +196,9 @@ export function ModelView({ src, label, fallback, loop = [], mood, intro, tap, e
         });
         let since = 0;
         if (every) tick = (dt) => { since += dt; if (since > every[1] && !current) { since = 0; once(every[0]); } };
+        let held = !!intro && !reduced && holdRef.current;
         api.current = {
+          release: () => { if (held) { held = false; model.visible = true; once(intro!); kick(); } },
           tap: () => { if (tap && !reduced) { once(tap); kick(); } },
           mood: (m) => {
             wanted = [m];
@@ -182,7 +207,8 @@ export function ModelView({ src, label, fallback, loop = [], mood, intro, tap, e
           },
         };
 
-        if (intro && !reduced) once(intro);
+        if (held) model.visible = false; // nothing to show until the intro starts
+        else if (intro && !reduced) once(intro);
         else playLoops(wanted, 0);
         size();
         mixer.update(reduced ? 1 : 0);
@@ -229,7 +255,7 @@ export function ModelView({ src, label, fallback, loop = [], mood, intro, tap, e
       unmount?.();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- loop and every are compared by value; mood is live via api
-  }, [src, intro, tap, tilt, lift, zoom, loopKey, everyKey]);
+  }, [src, intro, tap, tilt, lift, zoom, stageTop, loopKey, everyKey]);
 
   if (failed) return <>{fallback}</>;
   if (tap) {

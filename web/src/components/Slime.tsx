@@ -3,19 +3,23 @@
 // from lib/emotion; tapping makes it shy. Falls back to a rendered still where WebGL is missing.
 import dynamic from "next/dynamic";
 import type { SlimeMood } from "@/lib/emotion";
+import type { ModelProps } from "./ModelView";
 
 const ModelView = dynamic(() => import("./ModelView").then((m) => m.ModelView), { ssr: false });
 
-export function Slime({ mood = "Idle", greet = true, label = "Rangkul, maskot teman curhat", zoom = 1.25, lift = 0.15, className }: {
-  mood?: SlimeMood; greet?: boolean; label?: string; zoom?: number; lift?: number; className?: string;
+export function Slime({ mood = "Idle", greet = true, intro, hold, stage, tap = "Shy", label = "Rangkul, maskot teman curhat", zoom = 1.25, lift = 0.15, className }: {
+  mood?: SlimeMood; greet?: boolean; intro?: string; hold?: boolean; stage?: ModelProps["stage"]; tap?: string;
+  label?: string; zoom?: number; lift?: number; className?: string;
 }) {
   return (
     <ModelView
       src="/models/rangkul-slime.glb"
       label={label}
       mood={mood}
-      intro={greet ? "Greet" : undefined}
-      tap="Shy"
+      intro={intro ?? (greet ? "Greet" : undefined)}
+      hold={hold}
+      stage={stage}
+      tap={tap || undefined}
       tilt={0.12}
       zoom={zoom}
       lift={lift}

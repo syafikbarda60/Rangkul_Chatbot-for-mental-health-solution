@@ -215,3 +215,35 @@ html[data-splashed] .splash { display: none; }
   .splash { animation-duration: 0.01s; animation-delay: 0.6s; }
   .splash-in, .splash-slime { animation: none; }
 }
+
+/* The landing's linked splash (components/landing/Scene). html[data-intro] marks a load that plays it;
+   the phase rides on the opener's data-phase. Without the mark every layer is simply in place, so a
+   repeat visit never flashes. */
+html[data-intro] .splash { display: none; }
+.op-splash { display: none; }
+html[data-intro] .op-splash { display: block; }
+.site-head { transition: opacity 0.6s ease; }
+html[data-intro] .site-head { opacity: 0; pointer-events: none; }
+.op-blue { opacity: 0; transition: opacity 1.3s ease; }
+html[data-intro] .op-blue { animation: op-zoom 6s ease-out both; }
+.op-mid, .op-front, .op-title { transition: opacity 1.1s ease 0.1s, transform 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s; }
+.op-front { transition-delay: 0.25s; }
+.op-title { transition-duration: 0.9s; }
+html[data-intro] .opener:is([data-phase="logo"], [data-phase="word"], [data-phase="drop"]) .op-blue { opacity: 1; }
+html[data-intro] .opener:is([data-phase="logo"], [data-phase="word"], [data-phase="drop"]) .op-mid { opacity: 0; transform: scale(1.14); }
+html[data-intro] .opener:is([data-phase="logo"], [data-phase="word"], [data-phase="drop"]) .op-front { opacity: 0; transform: translateY(10%); }
+html[data-intro] .opener:is([data-phase="logo"], [data-phase="word"], [data-phase="drop"], [data-phase="reveal"]) .op-title { opacity: 0; transform: translateY(16px); }
+.op-logo { display: block; width: clamp(96px, 11vw, 148px); overflow: visible; }
+.op-tile { transform-box: fill-box; transform-origin: center; animation: op-tile 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+.op-line, .op-arc { stroke-dasharray: 1; stroke-dashoffset: 1; animation: op-draw 0.6s cubic-bezier(0.3, 0.7, 0.2, 1) 0.35s forwards; }
+.op-line-r { animation-delay: 0.45s; }
+.op-arc { animation-duration: 0.45s; animation-delay: 1.05s; }
+.op-dot { transform-box: fill-box; transform-origin: center; animation: op-pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) 0.85s both; }
+.op-frame { transform-box: view-box; transform-origin: center; transition: transform 0.45s cubic-bezier(0.5, 0, 0.75, 0), opacity 0.35s ease; }
+.op-logo-drop .op-frame { transform: scale(0.4); opacity: 0; }
+.op-logo-drop .op-dot { animation: none; opacity: 0; transition: opacity 0.12s linear 0.05s; } /* the 3D droplet takes over */
+.op-word { transition: opacity 0.6s ease; }
+@keyframes op-zoom { from { transform: scale(1.06); } to { transform: scale(1); } }
+@keyframes op-tile { 0% { transform: scale(0) rotate(-12deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: none; } }
+@keyframes op-draw { to { stroke-dashoffset: 0; } }
+@keyframes op-pop { from { transform: scale(0); } }

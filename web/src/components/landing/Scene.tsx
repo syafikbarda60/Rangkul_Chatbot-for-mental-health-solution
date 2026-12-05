@@ -1,8 +1,8 @@
 "use client";
 // The landing opener as a pinned scroll scene, after the motion of Shopify Editions' winter page but
-// told with Rangkul's own objects: a framed title card on a painted landscape where night falls. Scrolling lets night fall,
-// folds the card away, brings the slime forward to wave, then tears the night open onto the
-// paper page, where a chapter index docks on the left rail. Under reduced motion it is a still hero.
+// told with Rangkul's own painting and slime. It starts as the splash (logo, droplet, blue hour into
+// day), then scrolling lets night fall, folds the title card away, brings the slime forward to talk,
+// and tears the night open onto the paper page, where a chapter index docks on the left rail.
 import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import Link from "next/link";
 import { useDeferredValue, useEffect, useRef, useState } from "react";
@@ -39,8 +39,29 @@ function Depth({ day, night, y, scale, night$, className = "", eager }: {
   );
 }
 
-const SPARKS = ["left-[12%] top-[30%] size-7", "right-[14%] top-[22%] size-9", "right-[22%] top-[58%] size-5"];
+const SPARKS = ["left-[38%] top-[52%] size-7", "right-[37%] top-[47%] size-9", "right-[41%] top-[66%] size-5"];
 
+// The splash is the opener's first act (once per browser session, see SPLASH_ONCE in app/layout):
+// the logo draws itself where the slime's Intro droplet starts, its dot becomes the droplet, the
+// blue-hour light fades into the day garden as the trees and leaves slide in, then the title card.
+type Phase = "logo" | "word" | "drop" | "reveal" | "title" | "done";
+const T: [number, Phase][] = [[900, "word"], [1500, "drop"], [2100, "reveal"], [3000, "title"], [5200, "done"]];
+const ORDER: Phase[] = ["logo", "word", "drop", "reveal", "title", "done"];
+const DROP_TOP = 3.43; // model units: where the Intro droplet starts (asset notes: 3.2 plus margin)
+
+function LogoDraw({ drop }: { drop: boolean }) {
+  return (
+    <svg viewBox="0 0 64 64" className={`op-logo ${drop ? "op-logo-drop" : ""}`} aria-hidden="true">
+      <g className="op-frame">
+        <rect className="op-tile" width="64" height="64" rx="16" fill="#3346d3" />
+        <path className="op-line" pathLength={1} d="M23 19C14.5 25 14.5 39 23 45" fill="none" stroke="#fff" strokeWidth={5.2} strokeLinecap="round" />
+        <path className="op-line op-line-r" pathLength={1} d="M41 19C49.5 25 49.5 39 41 45" fill="none" stroke="#fff" strokeWidth={5.2} strokeLinecap="round" />
+        <path className="op-arc" pathLength={1} d="M25.5 15.5C29.5 12.6 34.5 12.6 38.5 15.5" fill="none" stroke="#f5e663" strokeWidth={4.42} strokeLinecap="round" />
+      </g>
+      <circle className="op-dot" cx="32" cy="32" r="5.4" fill="#fff" />
+    </svg>
+  );
+}
 
 export function OpeningScene({ chapters }: { chapters: Chapter[] }) {
   const track = useRef<HTMLElement>(null);
@@ -52,9 +73,9 @@ export function OpeningScene({ chapters }: { chapters: Chapter[] }) {
   const cardScale = useTransform(p, [0, 0.34], [1, 0.9]);
   const cardY = useTransform(p, [0, 0.34], [0, -70]);
   const cardEvents = useTransform(cardOpacity, (v) => (v < 0.2 ? "none" : "auto"));
-  const slimeOpacity = useTransform(p, [0.28, 0.46], [0, 1]);
-  const slimeScale = useTransform(p, [0.28, 0.6], [0.6, 1]);
-  const slimeY = useTransform(p, [0.6, 1], ["0vh", "-8vh"]);
+  const slimeScale = useTransform(p, [0.25, 0.6], [1, 1.35]);
+  const slimeY = useTransform(p, [0.25, 0.6, 1], ["0vh", "-12vh", "-16vh"]);
+  const talk = useTransform(p, [0.3, 0.44], [0, 1]);
   const tearY = useTransform(p, [0.64, 1], ["100%", "0%"]);
   const night = useTransform(p, [0.12, 0.42], [0, 1]);
   const skyY = useTransform(p, [0, 1], ["0vh", "-4vh"]);
@@ -63,56 +84,112 @@ export function OpeningScene({ chapters }: { chapters: Chapter[] }) {
   const frontY = useTransform(p, [0, 1], ["0vh", "22vh"]);
   const frontScale = useTransform(p, [0, 1], [1, 1.16]);
   const hint = useTransform(p, [0, 0.08], [1, 0]);
-  const [slimeOn, setSlimeOn] = useState(false);
-  useMotionValueEvent(p, "change", (v) => { if (v > 0.2) setSlimeOn(true); });
+  const [happy, setHappy] = useState(false);
+  useMotionValueEvent(p, "change", (v) => setHappy(v > 0.3));
+
+  // "intro" only when the head script marked this load for it (first visit this session, motion allowed).
+  const [mode, setMode] = useState<"intro" | "plain" | null>(null);
+  const [phase, setPhase] = useState<Phase>("logo");
+  const [anchor, setAnchor] = useState<{ x: number; y: number } | null>(null);
+  const skipRef = useRef(() => {});
+  useEffect(() => {
+    const html = document.documentElement;
+    const intro = "intro" in html.dataset;
+    // One-time read of the head script's mark, an external flag, so setState here is intended.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMode(intro ? "intro" : "plain");
+    if (!intro) { setPhase("done"); return; }
+    try { sessionStorage.setItem("rk-splash", "1"); } catch { /* storage off: it simply plays again */ }
+    const timers = T.map(([ms, ph]) => setTimeout(() => setPhase(ph), ms));
+    const skip = () => { timers.forEach(clearTimeout); setPhase("done"); };
+    const keys = (e: KeyboardEvent) => { if (["ArrowDown", "PageDown", " ", "End"].includes(e.key)) skip(); };
+    addEventListener("wheel", skip, { passive: true });
+    addEventListener("touchmove", skip, { passive: true });
+    addEventListener("keydown", keys);
+    skipRef.current = skip;
+    return () => {
+      timers.forEach(clearTimeout);
+      removeEventListener("wheel", skip);
+      removeEventListener("touchmove", skip);
+      removeEventListener("keydown", keys);
+    };
+  }, []);
+  useEffect(() => { if (phase === "done") delete document.documentElement.dataset.intro; }, [phase]);
+  const at = (q: Phase) => ORDER.indexOf(phase) >= ORDER.indexOf(q);
+  const splash = mode !== "plain" && !at("reveal"); // server-rendered too; CSS shows it only on an intro load
 
   return (
-    <section ref={track} id="pembuka" aria-labelledby="hero-h" className={reduced ? "relative" : "relative h-[260vh]"}>
+    <section ref={track} id="pembuka" aria-labelledby="hero-h" data-phase={phase} className={`opener ${reduced ? "relative" : "relative h-[260vh]"}`}>
       <div className="sticky top-0 h-svh overflow-hidden bg-[#151b2b] text-white">
         {/* the painting in three depths; night falls as you scroll, the front leaves pass the camera */}
         <Depth eager day={[`${L}sky-day.webp`, `${L}sky-day-mobile.webp`]} night={[`${L}sky-night.webp`, `${L}sky-night-mobile.webp`]} y={skyY} night$={night} />
-        <Depth day={[`${L}mid.webp`]} night={[`${L}mid-night.webp`]} y={midY} scale={midScale} night$={night} className="max-md:hidden" />
-        <Depth eager day={[`${L}front.webp`, `${L}front-mobile.webp`]} night={[`${L}front-night.webp`, `${L}front-mobile.webp`, nightTint]} y={frontY} scale={frontScale} night$={night} className="z-[5] origin-bottom" />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[6] bg-[url(/landing/shared/grain.webp)] bg-[length:256px] opacity-[0.07] mix-blend-overlay" />
+        {/* the splash's blue hour, painted with the day sky's strokes, so only the light changes */}
+        <div aria-hidden="true" className="op-blue absolute inset-0 z-[1]">
+          <Pic eager src="/landing/splash/splash-bg.webp" mobile="/landing/splash/splash-bg-mobile.webp" />
+        </div>
+        <div className="op-mid absolute inset-0 z-[2]">
+          <Depth day={[`${L}mid.webp`]} night={[`${L}mid-night.webp`]} y={midY} scale={midScale} night$={night} className="max-md:hidden" />
+        </div>
 
-        {slimeOn && (
-          <motion.div aria-hidden="true" style={{ opacity: slimeOpacity, scale: slimeScale, y: slimeY }} className="absolute inset-x-4 top-[18%] mx-auto flex h-[60vh] max-w-xl flex-col items-center max-md:top-[22%]">
-            <p className="rounded-2xl rounded-bl-sm bg-background px-4 py-2.5 text-sm font-medium text-ink shadow-lg">Hai, aku Rangkul. Aku menemanimu sepanjang minggu.</p>
-            <div className="w-full flex-1"><Slime mood="Happy" zoom={1.15} lift={0.05} /></div>
-            {SPARKS.map((c, i) => (
-              <motion.img key={c} src="/landing/shared/sparkle.svg" alt="" className={`absolute ${c}`}
-                initial={{ scale: 0, rotate: 0 }} animate={reduced ? { scale: 1 } : { scale: [0, 1, 0], rotate: [0, 90] }}
-                transition={{ duration: 1.6, delay: 0.4 + i * 0.5, repeat: reduced ? 0 : Infinity, repeatDelay: 1.8 }} />
-            ))}
+        {mode && (
+          <motion.div aria-hidden="true" style={{ scale: slimeScale, y: slimeY }} className="absolute inset-0 z-[3] origin-[50%_80%]">
+            <Slime
+              mood={happy ? "Happy" : "Idle"}
+              intro={mode === "intro" ? "Intro" : "Greet"}
+              hold={mode === "intro" && !at("drop")}
+              stage={{ top: DROP_TOP, onAnchor: (x, y) => setAnchor({ x, y }) }}
+              tap=""
+              label=""
+            />
+            <motion.div style={{ opacity: talk }} className="absolute inset-x-0 top-[54%] flex justify-center px-4">
+              <p className="rounded-2xl rounded-bl-sm bg-background px-4 py-2.5 text-sm font-medium text-ink shadow-lg">Hai, aku Rangkul. Aku menemanimu sepanjang minggu.</p>
+            </motion.div>
+            <motion.div style={{ opacity: talk }}>
+              {SPARKS.map((c, i) => (
+                <motion.img key={c} src="/landing/shared/sparkle.svg" alt="" className={`absolute ${c}`}
+                  initial={{ scale: 0, rotate: 0 }} animate={reduced ? { scale: 1 } : { scale: [0, 1, 0], rotate: [0, 90] }}
+                  transition={{ duration: 1.6, delay: 0.4 + i * 0.5, repeat: reduced ? 0 : Infinity, repeatDelay: 1.8 }} />
+              ))}
+            </motion.div>
           </motion.div>
         )}
 
-        <motion.div style={{ opacity: cardOpacity, scale: cardScale, y: cardY, pointerEvents: cardEvents }} className="absolute inset-0 z-10 grid place-items-center px-5 pt-14">
-          <div className="w-full max-w-[23rem] border border-white/30 bg-[#151b2b]/55 p-6 backdrop-blur-[3px]">
+        <div className="op-front absolute inset-0 z-[5]">
+          <Depth eager day={[`${L}front.webp`, `${L}front-mobile.webp`]} night={[`${L}front-night.webp`, `${L}front-mobile.webp`, nightTint]} y={frontY} scale={frontScale} night$={night} className="origin-bottom" />
+        </div>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[6] bg-[url(/landing/shared/grain.webp)] bg-[length:256px] opacity-[0.07] mix-blend-overlay" />
+
+        <motion.div style={{ opacity: cardOpacity, scale: cardScale, y: cardY, pointerEvents: cardEvents }} className="absolute inset-x-0 top-[12vh] z-10 flex justify-center px-5 sm:top-[13vh]">
+          <div className="op-title w-full max-w-2xl border border-white/30 bg-[#151b2b]/55 p-6 text-center backdrop-blur-[3px] sm:p-7">
             <p className="text-xs font-medium text-white/70">Rangkul · web app untuk mahasiswa</p>
-            <h1 id="hero-h" className="mt-4 text-[2.6rem] font-medium leading-[0.98]">
+            <h1 id="hero-h" className="mt-3 text-[2.4rem] font-medium leading-[0.98] sm:text-[3.2rem]">
               Planner tugas dan teman <em className="font-serif text-[1.12em] font-normal">curhat</em>
             </h1>
-            <p className="mt-5 font-serif text-xl leading-tight text-white/85">Tugas, kalender, jurnal, dan teman curhat AI. Gratis untuk mahasiswa.</p>
-            <ol className="mt-6 space-y-0.5 text-[0.95rem]">
-              {chapters.map((c, i) => (
-                <li key={c.id}>
-                  <a href={`#${c.id}`} className="group flex items-baseline gap-2 font-medium transition-colors hover:text-stabilo">
-                    {c.label}
-                    <span className="flex-1 border-b border-dotted border-white/25 group-hover:border-stabilo/60" />
-                    <span className="font-serif text-sm text-white/60">{ROMAN[i]}</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-            <div className="mt-6 flex flex-wrap gap-2">
+            <p className="mx-auto mt-4 max-w-md font-serif text-xl leading-tight text-white/85">Tugas, kalender, jurnal, dan teman curhat AI. Gratis untuk mahasiswa.</p>
+            <div className="mt-5 flex flex-wrap justify-center gap-2">
               <Link href="/daftar" className={buttonVariants({ size: "sm" })}>Buat akun gratis</Link>
               <Link href="/masuk" className="inline-flex h-8 items-center rounded-full border border-white/30 px-3 text-[0.8rem] font-medium transition-colors hover:bg-white/10">Masuk</Link>
             </div>
+            <ol className="mt-5 flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm max-sm:hidden">
+              {chapters.map((c, i) => (
+                <li key={c.id}><a href={`#${c.id}`} className="font-medium text-white/80 transition-colors hover:text-stabilo"><span className="font-serif text-white/55">{ROMAN[i]}</span> {c.label}</a></li>
+              ))}
+            </ol>
           </div>
         </motion.div>
 
-        {!reduced && (
+        {splash && (
+          <div className="op-splash absolute inset-0 z-30">
+            <div className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: anchor?.x ?? "50%", top: anchor?.y ?? "38%" }}>
+              <LogoDraw drop={at("drop")} />
+              {/* eslint-disable-next-line @next/next/no-img-element -- the outlined wordmark, part of the splash */}
+              <img src="/landing/brand/wordmark-white.svg" alt="" className={`op-word absolute left-1/2 top-full mt-5 w-[clamp(150px,15vw,210px)] max-w-none -translate-x-1/2 ${at("word") && !at("drop") ? "opacity-100" : "opacity-0"}`} />
+            </div>
+            <button type="button" onClick={() => skipRef.current()} className="absolute right-4 top-4 min-h-11 rounded-full border border-white/35 bg-[#151b2b]/35 px-4 text-sm font-medium backdrop-blur-sm sm:right-8 sm:top-6">Lewati</button>
+          </div>
+        )}
+
+        {!reduced && at("done") && (
           <motion.p aria-hidden="true" style={{ opacity: hint }} className="absolute inset-x-0 bottom-5 z-10 text-center font-serif text-sm text-white/60">gulir pelan-pelan</motion.p>
         )}
 
