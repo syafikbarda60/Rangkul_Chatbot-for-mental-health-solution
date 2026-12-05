@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="160" height="160" role="img" aria-label="Rangkul">
+  <style>
+    .tile  { transform-box: fill-box; transform-origin: center; animation: tile 0.7s cubic-bezier(.2,1.4,.4,1) both; }
+    .ring  { transform-box: fill-box; transform-origin: center; animation: ring 1.2s ease-out 1.35s both; }
+    .paren { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 0.6s cubic-bezier(.3,.7,.2,1) 0.35s forwards; }
+    .paren.r { animation-delay: 0.45s; }
+    .dot   { transform-box: fill-box; transform-origin: center; animation: dot 0.45s cubic-bezier(.2,1.6,.4,1) 0.85s both; }
+    .arc   { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 0.45s ease-out 1.05s forwards; }
+    @keyframes tile { 0% { transform: scale(0) rotate(-12deg); opacity: 0 } 60% { opacity: 1 } 100% { transform: scale(1) rotate(0) } }
+    @keyframes draw { to { stroke-dashoffset: 0 } }
+    @keyframes dot  { 0% { transform: scale(0) } 100% { transform: scale(1) } }
+    @keyframes ring { 0% { transform: scale(1); opacity: .55 } 100% { transform: scale(1.45); opacity: 0 } }
+    @media (prefers-reduced-motion: reduce) {
+      .tile, .ring, .paren, .dot, .arc { animation: none; stroke-dashoffset: 0; }
+      .ring { opacity: 0 }
+    }
+  </style>
+  <rect class="ring" x="0" y="0" width="64" height="64" rx="16" fill="none" stroke="#f5e663" stroke-width="2"/>
+  <rect class="tile" x="0" y="0" width="64" height="64" rx="16" fill="#3346d3"/>
+  <path class="paren"   pathLength="1" d="M23 19 C14.5 25 14.5 39 23 45" fill="none" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round"/>
+  <path class="paren r" pathLength="1" d="M41 19 C49.5 25 49.5 39 41 45" fill="none" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round"/>
+  <circle class="dot" cx="32" cy="32" r="5.4" fill="#ffffff"/>
+  <path class="arc" pathLength="1" d="M25.5 15.5 C29.5 12.6 34.5 12.6 38.5 15.5" fill="none" stroke="#f5e663" stroke-width="4.42" stroke-linecap="round"/>
+</svg>
