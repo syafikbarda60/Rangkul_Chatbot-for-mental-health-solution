@@ -2,6 +2,9 @@
 // Rangkul's page-level pieces, built on the shadcn primitives in ./ui.
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
+import { useState } from "react";
+import { Icon } from "./Icon";
+import { Input } from "./ui/input";
 
 export { btn, input, panel } from "./styles";
 
@@ -48,6 +51,22 @@ export function Empty({ title, children }: { title: string; children?: React.Rea
     <div className="neu-inset rounded-2xl px-5 py-8 text-center">
       <p className="font-medium">{title}</p>
       {children && <div className="mt-2 text-sm text-muted-foreground">{children}</div>}
+    </div>
+  );
+}
+
+/** A password field with a show/hide eye. Marked `data-password`, so the auth frame's slime can tell
+ *  when you type it (eyes shut) and when you show it (one eye peeks). */
+export function PasswordInput(props: Omit<React.ComponentProps<typeof Input>, "type">) {
+  const [show, setShow] = useState(false);
+  return (
+    <div className="relative">
+      <Input {...props} type={show ? "text" : "password"} data-password="" className="pr-12" />
+      <button type="button" data-peek-toggle="" onClick={() => setShow((v) => !v)} aria-pressed={show}
+        aria-label={show ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
+        className="absolute right-1 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full text-ink-soft transition-colors hover:text-pen">
+        <Icon name={show ? "eye-off" : "eye"} size={18} />
+      </button>
     </div>
   );
 }
