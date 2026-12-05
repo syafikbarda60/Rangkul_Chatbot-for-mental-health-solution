@@ -247,3 +247,14 @@ html[data-intro] .opener:is([data-phase="logo"], [data-phase="word"], [data-phas
 @keyframes op-tile { 0% { transform: scale(0) rotate(-12deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: none; } }
 @keyframes op-draw { to { stroke-dashoffset: 0; } }
 @keyframes op-pop { from { transform: scale(0); } }
+/* Scrollbars in the stone palette (DESIGN.md, Surfaces): a thin warm thumb on the paper, never the OS grey. */
+html { scrollbar-width: thin; scrollbar-color: #bdb4a6 transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #c9c0b2; border: 3px solid var(--neu-bg); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #a99f90; }
+/* Scrolls by wheel and touch without showing a bar: the chat thread and its lists. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
