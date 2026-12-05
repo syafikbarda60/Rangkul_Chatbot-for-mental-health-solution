@@ -5,8 +5,7 @@ import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
 import dynamic from "next/dynamic";
 import { useEffect } from "react";
 
-// WebGL and the video player only exist in the browser.
-export const ModelView = dynamic(() => import("./ModelView").then((m) => m.ModelView), { ssr: false });
+// The video player only exists in the browser.
 export const FlowVideo = dynamic(() => import("./FlowVideo").then((m) => m.FlowVideo), { ssr: false });
 
 /**
@@ -97,3 +96,4 @@ export function Reveal({ children, delay = 0, className }: { children: React.Rea
     </motion.div>
   );
 }
+

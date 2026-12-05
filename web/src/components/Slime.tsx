@@ -1,0 +1,27 @@
+"use client";
+// The Rangkul slime: one mascot for the landing page, the dashboard and curhat. `mood` is a clip name
+// from lib/emotion; tapping makes it shy. Falls back to a rendered still where WebGL is missing.
+import dynamic from "next/dynamic";
+import type { SlimeMood } from "@/lib/emotion";
+
+const ModelView = dynamic(() => import("./ModelView").then((m) => m.ModelView), { ssr: false });
+
+export function Slime({ mood = "Idle", greet = true, label = "Rangkul, maskot teman curhat", zoom = 1.25, lift = 0.15, className }: {
+  mood?: SlimeMood; greet?: boolean; label?: string; zoom?: number; lift?: number; className?: string;
+}) {
+  return (
+    <ModelView
+      src="/models/rangkul-slime.glb"
+      label={label}
+      mood={mood}
+      intro={greet ? "Greet" : undefined}
+      tap="Shy"
+      tilt={0.12}
+      zoom={zoom}
+      lift={lift}
+      className={className}
+      // eslint-disable-next-line @next/next/no-img-element -- a rendered still for browsers without WebGL
+      fallback={<img src={`/landing/slime/stills/${mood.toLowerCase().replace("_", "-")}.webp`} alt="" className="size-full object-contain" />}
+    />
+  );
+}
