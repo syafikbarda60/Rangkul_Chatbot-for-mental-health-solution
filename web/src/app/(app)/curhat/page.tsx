@@ -157,7 +157,7 @@ export default function Curhat() {
     <div className="flex h-full flex-col">
       <Button onClick={() => { finish(); setListOpen(false); }} disabled={!!lock} className="w-full"><Icon name="plus" size={18} /> Percakapan baru</Button>
       <p className="mb-2 mt-5 px-1 text-sm font-semibold text-ink-soft">Riwayat</p>
-      <ul className="-mx-1 flex-1 space-y-1.5 overflow-y-auto px-1 py-1">
+      <ul className="no-scrollbar -mx-1 min-h-0 flex-1 space-y-1.5 overflow-y-auto px-1 py-1">
         {ordered.map((s) => (
           <li key={s.id} className="group flex items-center">
             <button
@@ -178,12 +178,12 @@ export default function Curhat() {
   );
 
   return (
-    <div className="-mb-20 grid h-[calc(100dvh-8.5rem)] gap-5 lg:-mb-6 lg:h-[calc(100dvh-5rem)] lg:grid-cols-[250px_1fr] xl:grid-cols-[250px_1fr_260px]">
-      <aside className="hidden p-1 lg:block">{sessionList}</aside>
+    <div className="-mb-8 grid h-[calc(100dvh-10.5rem)] gap-5 lg:-mb-6 lg:h-[calc(100dvh-3.75rem)] xl:grid-cols-[1fr_300px] 2xl:grid-cols-[240px_1fr_300px]">
+      <aside className="hidden min-h-0 p-1 2xl:block">{sessionList}</aside>
 
       <section className={`${panel} flex min-h-0 flex-col overflow-hidden`} aria-label="Percakapan">
         <header className="flex items-center gap-3 px-4 py-3.5 shadow-[0_6px_10px_-8px_var(--neu-lo)] sm:px-5">
-          <Button variant="ghost" size="icon-sm" onClick={() => setListOpen(true)} className="lg:hidden" aria-label="Riwayat percakapan"><Icon name="menu" /></Button>
+          <Button variant="ghost" size="icon-sm" onClick={() => setListOpen(true)} className="2xl:hidden" aria-label="Riwayat percakapan"><Icon name="menu" /></Button>
           <span className="neu-inset-sm size-14 shrink-0 overflow-hidden rounded-xl xl:hidden"><Slime mood={mood} greet={false} zoom={1.4} lift={0.08} /></span>
           <span className="hidden xl:block"><LogoMark size={34} /></span>
           <div className="min-w-0 flex-1">
@@ -193,7 +193,7 @@ export default function Curhat() {
           {active?.status === "open" && !lock && <Button variant="outline" size="sm" onClick={finish}>Akhiri sesi</Button>}
         </header>
 
-        <div className="flex-1 space-y-4 overflow-y-auto px-4 py-5 sm:px-6" aria-live="polite">
+        <div className="no-scrollbar flex-1 space-y-4 overflow-y-auto px-4 py-5 sm:px-6" aria-live="polite">
           {active?.messages.map((m) => (
             <div key={m.id} className={m.role === "user" ? "flex justify-end" : "flex gap-2.5"}>
               {m.role === "assistant" && <span className="mt-1 shrink-0"><LogoMark size={26} /></span>}
@@ -268,9 +268,9 @@ export default function Curhat() {
         ) : active?.status === "open" && (
           <div className="px-3 pb-4 pt-3 shadow-[0_-6px_10px_-8px_var(--neu-lo)] sm:px-5">
             {!typing && (
-              <div className="-mx-1 mb-3 flex gap-2.5 overflow-x-auto px-1 pb-2 pt-1">
+              <div className="mb-3 flex flex-wrap gap-2 pt-1">
                 {replies.map((r) => (
-                  <button key={r} onClick={() => send(r)} className="shrink-0 rounded-full neu-raised-sm px-3.5 py-1.5 text-sm font-medium text-ink-soft transition-transform hover:-translate-y-px hover:text-pen active:neu-pressed">{r}</button>
+                  <button key={r} onClick={() => send(r)} className="rounded-full neu-raised-sm px-3.5 py-1.5 text-sm font-medium text-ink-soft transition-transform hover:-translate-y-px hover:text-pen active:neu-pressed">{r}</button>
                 ))}
               </div>
             )}
@@ -293,42 +293,41 @@ export default function Curhat() {
         )}
       </section>
 
-      <aside className="hidden space-y-5 overflow-y-auto p-1 xl:block">
+      {/* Rangkul beside the chat, condensed to what fits one screen: its face and the mood, a calming idea, the counselor. */}
+      <aside className="hidden min-h-0 flex-col gap-4 p-1 xl:flex">
         <div className={`${panel} p-3`}>
-          <div className="neu-inset-sm h-52 overflow-hidden rounded-xl"><Slime mood={mood} /></div>
-          <p className="mt-3 px-1 font-medium leading-snug" aria-live="polite">{say}</p>
-          <p className="mt-1 px-1 text-xs text-ink-soft">{heard ? `Kamu terdengar ${heard}. ` : ""}Rangkul membaca kata-katamu, bukan menilaimu.</p>
-          <p className="mt-3 rounded-xl bg-stabilo/40 px-3 py-2 text-xs leading-snug">{DISCLAIMER}</p>
-        </div>
-        <div className={`${panel} p-5`}>
-          <p className="font-display font-medium">Suasana percakapan</p>
-          <div className="neu-inset-sm mt-3 h-3 overflow-hidden rounded-full p-0.5" role="meter" aria-valuemin={0} aria-valuemax={10} aria-valuenow={level} aria-label="Tingkat beban dari percakapan">
-            <div className="h-full rounded-full transition-all duration-700" style={{ width: `${level * 10}%`, background: level >= 7 ? "var(--color-redink)" : level >= 4 ? "#e0b31c" : "var(--color-mint-deep)" }} />
+          <div className="neu-inset-sm h-40 overflow-hidden rounded-xl [@media(max-height:760px)]:h-28"><Slime mood={mood} /></div>
+          <p className="mt-3 px-1 font-serif text-lg leading-snug" aria-live="polite">{say}</p>
+          <p className="mt-1 px-1 text-xs text-ink-soft">{heard ? `Kamu terdengar ${heard}. ` : ""}Dibaca dari kata-katamu, bukan diagnosis.</p>
+          <div className="neu-inset-sm mx-1 mt-3 h-2.5 overflow-hidden rounded-full p-0.5" role="meter" aria-valuemin={0} aria-valuemax={10} aria-valuenow={level} aria-label="Tingkat beban dari percakapan">
+            <div className="h-full rounded-full transition-all duration-700" style={{ width: `${Math.max(level, 0.5) * 10}%`, background: level >= 7 ? "var(--color-redink)" : level >= 4 ? "#e0b31c" : "var(--color-mint-deep)" }} />
           </div>
-          <p className="mt-2 text-sm text-ink-soft">
-            {level >= 7 ? "Kedengarannya sangat berat. Pertimbangkan bicara dengan profesional." : level >= 4 ? "Ada beban yang terasa. Pelan-pelan saja." : "Terasa cukup ringan."}
+          <p className="mt-1.5 px-1 text-xs text-ink-soft">
+            {level >= 7 ? "Kedengarannya sangat berat. Pertimbangkan bicara dengan profesional." : level >= 4 ? "Ada beban yang terasa. Pelan-pelan saja." : "Suasana percakapan terasa cukup ringan."}
           </p>
-          <p className="mt-2 text-xs text-ink-soft">Dibaca dari kata-kata di pesanmu, bukan diagnosis.</p>
         </div>
-        <div className={`${panel} p-5`}>
-          <p className="font-display font-medium">Coba sebentar</p>
-          <ul className="mt-2 space-y-2 text-sm text-ink-soft">
-            <li><b className="text-ink">Napas 4-7-8.</b> Tarik 4, tahan 7, buang 8 hitungan.</li>
-            <li><b className="text-ink">Grounding 5-4-3-2-1.</b> Sebutkan yang kamu lihat, sentuh, dengar, cium, rasakan.</li>
+        <div className={`${panel} p-4 [@media(max-height:820px)]:hidden`}>
+          <p className="font-medium">Coba sebentar</p>
+          <ul className="mt-1.5 space-y-1 text-[0.8rem] leading-snug text-ink-soft">
+            <li><Link href="/napas" className="hover:text-pen"><b className="text-ink">Napas 4-7-8.</b> Tarik 4, tahan 7, buang 8. <span className="font-medium text-pen">Latih bersama Rangkul</span></Link></li>
+            <li><b className="text-ink">Grounding 5-4-3-2-1.</b> Lihat, sentuh, dengar, cium, rasakan.</li>
             <li><b className="text-ink">Pomodoro.</b> 25 menit fokus, 5 menit jeda.</li>
           </ul>
         </div>
-        <div className={`${panel} p-5`}>
-          <p className="font-display font-medium text-redink">Ingin ditindaklanjuti konselor?</p>
+        <div className={`${panel} mt-auto p-4`}>
           {active?.reportedAt ? (
-            <p className="mt-2 text-sm">Permintaanmu sudah diteruskan. Konselor akan meninjau dan menghubungimu. Untuk keadaan darurat, tetap hubungi hotline.</p>
+            <p className="text-sm">Permintaanmu sudah diteruskan ke konselor. Untuk keadaan darurat, tetap hubungi hotline.</p>
           ) : (
             <>
-              <p className="mt-2 text-sm text-ink-soft">Kirim tanda ke tim konselor agar mereka menghubungimu. Isi curhat tidak ikut dibagikan.</p>
-              <Button variant="destructive" onClick={report} className="mt-4 w-full">Kabari konselor</Button>
+              <p className="text-sm font-medium text-redink">Ingin ditindaklanjuti konselor?</p>
+              <p className="mt-1 text-xs text-ink-soft">Isi curhat tidak ikut dibagikan.</p>
+              <div className="mt-3 flex items-center gap-3">
+                <Button size="sm" variant="destructive" onClick={report}>Kabari konselor</Button>
+                <Link href="/bantuan" className="text-sm font-medium text-redink underline">Hotline</Link>
+              </div>
             </>
           )}
-          <Link href="/bantuan" className="mt-3 block text-sm font-medium text-redink underline">Lihat hotline darurat</Link>
+          <p className="mt-3 border-t border-line pt-2.5 text-[0.7rem] leading-snug text-ink-soft">{DISCLAIMER}</p>
         </div>
       </aside>
 
