@@ -70,7 +70,7 @@ export function ModelView({ src, label, fallback, loop = [], mood, intro, tap, e
         return;
       }
       let alive = true;
-      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5)); // ponytail: 1.5 is sharp enough for soft toys and halves the fill cost of 2
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFShadowMap;
       renderer.toneMapping = THREE.NeutralToneMapping;
@@ -85,7 +85,7 @@ export function ModelView({ src, label, fallback, loop = [], mood, intro, tap, e
       scene.add(new THREE.HemisphereLight("#ffffff", "#b9b1a4", 0.9));
       const sun = new THREE.DirectionalLight("#fffaf2", 2);
       sun.castShadow = true;
-      sun.shadow.mapSize.set(1024, 1024);
+      sun.shadow.mapSize.set(512, 512);
       sun.shadow.radius = 4;
       scene.add(sun, sun.target);
       const camera = new THREE.PerspectiveCamera(30, 1, 0.01, 100);
@@ -242,7 +242,7 @@ export function ModelView({ src, label, fallback, loop = [], mood, intro, tap, e
     const near = new IntersectionObserver(([e]) => {
       if (e.isIntersecting && !unmount) mount();
       else if (!e.isIntersecting && unmount) { unmount(); unmount = null; }
-    }, { rootMargin: "100% 0px" });
+    }, { rootMargin: "35% 0px" }); // fewer live WebGL contexts at once: only the views about to scroll in
     const seen = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; kick(); });
     near.observe(el);
     seen.observe(el);
