@@ -20,6 +20,7 @@ export const NAV: { href: string; label: string; icon: IconName }[] = [
 ];
 // Carried over from the earlier app; secondary to the six PRD destinations.
 const MORE: { href: string; label: string; icon: IconName }[] = [
+  { href: "/napas", label: "Latihan napas", icon: "heart" },
   { href: "/asesmen", label: "Asesmen", icon: "check" },
   { href: "/ringkasan", label: "Ringkasan mingguan", icon: "spark" },
   { href: "/notifikasi", label: "Notifikasi", icon: "bell" },
