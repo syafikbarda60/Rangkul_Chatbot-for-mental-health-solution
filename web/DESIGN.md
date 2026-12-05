@@ -98,6 +98,10 @@ tiles `rounded-3xl`; paper notes 3px. Don't mix a sharp card into a soft group.
 - The splash is part of the landing: logo draws, its dot becomes the slime's droplet. Once per session.
 - Everything has a reduced-motion still state. Live WebGL is capped by the viewer's near-observer
   (35% margin), pixel ratio 1.5, 512px shadows: a page shows at most a few live 3D views at once.
+- **Lite mode** (`lib/lite.ts`, `html[data-lite]`): on a slow device (4 cores or fewer, 4 GB or less),
+  with data saver, or by the Profil switch, every 3D view is its painted still (three.js never loads),
+  blur and blended grain rest, the demo video holds one frame and the page scrolls natively.
+  Wrap decorative 3D in `.thing` so lite can drop it.
 
 ## Components
 

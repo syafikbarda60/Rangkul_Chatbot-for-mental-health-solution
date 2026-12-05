@@ -26,8 +26,9 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#e9e5de" };
 
 // Once per browser session: the landing plays its own linked intro (data-intro, components/landing/Scene);
-// any other first page gets the CSS splash below. Reduced motion skips both.
-const SPLASH_ONCE = `try{var d=document.documentElement;if(sessionStorage.getItem("rk-splash")||matchMedia("(prefers-reduced-motion: reduce)").matches)d.dataset.splashed="";else if(location.pathname==="/")d.dataset.intro="";else sessionStorage.setItem("rk-splash","1")}catch(e){}`;
+// any other first page gets the CSS splash below. Reduced motion and lite mode (lib/lite) skip both;
+// lite is decided here, before paint, from the device or the student's own switch.
+const SPLASH_ONCE = `try{var d=document.documentElement,n=navigator,f=localStorage.getItem("rk-lite");if(f==="1"||f!=="0"&&((n.hardwareConcurrency||8)<=4||(n.deviceMemory||8)<=4||n.connection&&n.connection.saveData))d.dataset.lite="";if(sessionStorage.getItem("rk-splash")||"lite" in d.dataset||matchMedia("(prefers-reduced-motion: reduce)").matches)d.dataset.splashed="";else if(location.pathname==="/")d.dataset.intro="";else sessionStorage.setItem("rk-splash","1")}catch(e){}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
