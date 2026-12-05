@@ -11,6 +11,9 @@ export const MOODS: { key: Mood; label: string; score: number; color: string }[]
 export const moodOf = (m: Mood) => MOODS.find((x) => x.key === m)!;
 
 // Verified manually (PRD 5.6). The AI may only quote numbers from this list.
+/** The app's standing disclaimer, shown on the splash, in curhat, on sign-up and in the footer. */
+export const DISCLAIMER = "Rangkul bukan aplikasi tenaga profesional. Rangkul adalah jembatan penghubung ke bantuan profesional.";
+
 export const HOTLINES: Hotline[] = [
   { name: "Layanan SEJIWA (Kemenkes RI)", phone: "119 ext 8", description: "Konseling kesehatan jiwa gratis dari pemerintah." },
   { name: "Panggilan darurat nasional", phone: "112", description: "Untuk keadaan darurat yang mengancam nyawa, 24 jam." },

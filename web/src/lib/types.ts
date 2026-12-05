@@ -16,7 +16,7 @@ export interface Task {
   source: "manual" | "ai";
   createdAt: string;
 }
-export interface ScheduleBlock { id: string; taskId: string | null; title: string; start: string; end: string; createdBy: "user" | "ai" }
+export interface ScheduleBlock { id: string; taskId: string | null; title: string; start: string; end: string; createdBy: "user" | "ai"; auto?: boolean }
 export interface Journal { id: string; content: string; mood: Mood; createdAt: string }
 
 export type ChatCard =

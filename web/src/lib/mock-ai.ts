@@ -56,6 +56,13 @@ export function proposeBlocks(tasks: Task[], taken: ScheduleBlock[], now = new D
   return out;
 }
 
+/** Penjadwalan otomatis: blocks for open tasks that have nothing ahead of them on the calendar.
+ *  A block that passed with its task still open counts as missed, so the task is planned again. */
+export function autoBlocks(tasks: Task[], blocks: ScheduleBlock[], now = new Date()): Omit<ScheduleBlock, "id">[] {
+  const planned = new Set(blocks.filter((b) => b.taskId && +new Date(b.end) > +now).map((b) => b.taskId));
+  return proposeBlocks(tasks.filter((t) => !planned.has(t.id)), blocks, now).map((b) => ({ ...b, auto: true }));
+}
+
 export function proactiveGreeting(load: WeekLoad, courses: Course[]): string | null {
   if (load.level !== "berat") return null;
   return `Hai, minggu ini kelihatannya berat.${loadLine(load, courses)} Gimana kabarmu? Kalau mau, aku bisa bantu bagi waktunya supaya tidak menumpuk di satu hari.`;

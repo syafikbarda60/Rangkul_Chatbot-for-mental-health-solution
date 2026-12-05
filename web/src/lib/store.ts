@@ -16,10 +16,15 @@ export interface State {
   slots: Slot[];
   assessments: Assessment[];
   readNotifs: string[];
+  /** Penjadwalan otomatis: Rangkul places study blocks for open tasks without asking each time. */
+  autoPlan: boolean;
+  /** Set when a message reads as self-harm: the chatbot pauses until then (see lib/safety). */
+  chatLockUntil: string | null;
+  lastCrisisAt: string | null;
 }
 
 const KEY = "rangkul:v1";
-const EMPTY: State = { user: null, tasks: [], blocks: [], journals: [], sessions: [], bookings: [], courses: [], slots: [], assessments: [], readNotifs: [] };
+const EMPTY: State = { user: null, tasks: [], blocks: [], journals: [], sessions: [], bookings: [], courses: [], slots: [], assessments: [], readNotifs: [], autoPlan: false, chatLockUntil: null, lastCrisisAt: null };
 let state: State | null = null;
 const listeners = new Set<() => void>();
 

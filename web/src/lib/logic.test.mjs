@@ -4,7 +4,9 @@ import assert from "node:assert/strict";
 import { isCrisis, normalize } from "./crisis.ts";
 import { weekLoad } from "./workload.ts";
 import { parseAnnouncement } from "./autofill.ts";
-import { proposeBlocks, respond } from "./mock-ai.ts";
+import { autoBlocks, proposeBlocks, respond } from "./mock-ai.ts";
+import { checkIns } from "./notifications.ts";
+import { lockedUntil, mapsUrl } from "./safety.ts";
 
 test("crisis: catches plain, slang, leet and stretched phrasing", () => {
   for (const msg of [
@@ -89,4 +91,60 @@ test("chat: crisis gets the hotline card, off-topic gets a refusal", () => {
   assert.equal(respond("tolong buatin kode python buat tugasku", ctx).category, "di_luar_topik");
   assert.equal(respond("kamu psikolog ya?", ctx).category, "di_luar_topik");
   assert.equal(respond("tolong bantu bagi waktu", ctx).category, "atur_tugas");
+});
+
+test("emotion: the slime mirrors what the student wrote", async () => {
+  const { feel } = await import("./emotion.ts");
+  const cases = {
+    "aku cemas banget besok presentasi": "Calm_Breathing",
+    "sedih, nilai uts jelek": "Empathy",
+    "capek begadang terus": "Sleepy",
+    "deadline numpuk bikin pusing": "Worried",
+    "makasih ya rangkul": "Love",
+    "aku lulus sidang!!": "Celebrate",
+    "akhirnya lega": "Happy",
+    "aku tidak senang hari ini": "Empathy",
+    "belum lulus juga": "Empathy",
+    "aku pengen mati aja": "Worried",
+    "halo": "Greet",
+    "aku butuh dipeluk": "Hug",
+    "tadi makan siang nasi goreng": "Listening",
+    "selamat malam rangkul": "Greet",
+    "aku ke perpustakaan": "Listening",
+    "": "Idle",
+  };
+  for (const [text, mood] of Object.entries(cases)) assert.equal(feel(text).mood, mood, text);
+});
+
+test("safety: the chat pause holds until its time, and help links stay on maps", () => {
+  const now = new Date("2027-03-01T10:00:00");
+  assert.ok(lockedUntil({ chatLockUntil: "2027-03-01T10:20:00" }, now));
+  assert.equal(lockedUntil({ chatLockUntil: "2027-03-01T09:59:00" }, now), null);
+  assert.equal(lockedUntil({ chatLockUntil: null }, now), null);
+  assert.equal(mapsUrl("rumah sakit jiwa"), "https://www.google.com/maps/search/rumah%20sakit%20jiwa+terdekat");
+  assert.equal(mapsUrl("psikolog", { lat: -6.200001, lng: 106.816666 }), "https://www.google.com/maps/search/psikolog/@-6.2000,106.8167,14z");
+});
+
+
+test("auto plan: open tasks without a block ahead get one; missed blocks are planned again", () => {
+  const now = new Date("2027-03-01T08:00:00");
+  const task = (id, due) => ({ id, courseId: null, title: id, status: "todo", priority: "sedang", deadline: due, source: "manual", createdAt: "2027-02-20T00:00:00" });
+  const tasks = [task("a", "2027-03-04T23:59:00"), task("b", "2027-03-05T23:59:00")];
+  const missed = { id: "m", taskId: "a", title: "a", start: "2027-02-28T19:00:00", end: "2027-02-28T20:30:00", createdBy: "ai" };
+  const ahead = { id: "x", taskId: "b", title: "b", start: "2027-03-02T19:00:00", end: "2027-03-02T20:30:00", createdBy: "ai" };
+  const out = autoBlocks(tasks, [missed, ahead], now);
+  assert.deepEqual(out.map((b) => b.taskId), ["a"]);
+  assert.equal(out[0].auto, true);
+  assert.deepEqual(autoBlocks(tasks, [missed, ahead, { ...out[0], id: "n" }], now), []);
+});
+
+test("check-ins: aftercare, heavy streak, daily mood and a quiet spell", () => {
+  const now = new Date("2027-03-10T10:00:00");
+  const j = (id, mood, at) => ({ id, content: "", mood, createdAt: at });
+  const ids = (s) => checkIns({ journals: [], sessions: [], lastCrisisAt: null, ...s }, now).map((n) => n.id.split("-")[0]);
+  assert.deepEqual(ids({ lastCrisisAt: "2027-03-09T20:00:00", journals: [j("1", "biasa", "2027-03-10T08:00:00")] }), ["aftercare"]);
+  assert.deepEqual(ids({ lastCrisisAt: "2027-03-10T09:00:00", journals: [j("1", "biasa", "2027-03-10T08:00:00")] }), []);
+  const heavy = [j("1", "berat", "2027-03-10T08:00:00"), j("2", "lelah", "2027-03-09T08:00:00"), j("3", "berat", "2027-03-08T08:00:00")];
+  assert.deepEqual(ids({ journals: heavy }), ["streak"]);
+  assert.deepEqual(ids({ journals: [j("1", "cerah", "2027-03-05T08:00:00")] }), ["checkin", "quiet"]);
 });
