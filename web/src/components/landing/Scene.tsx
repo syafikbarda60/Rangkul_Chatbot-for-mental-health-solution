@@ -8,6 +8,7 @@ import Link from "next/link";
 import { useDeferredValue, useEffect, useRef, useState } from "react";
 import { feel } from "@/lib/emotion";
 import { Slime } from "../Slime";
+import { ModelView } from "./Motion";
 import { buttonVariants } from "../ui/button";
 
 export interface Chapter { id: string; label: string }
@@ -74,6 +75,7 @@ export function OpeningScene({ chapters }: { chapters: Chapter[] }) {
   const cardY = useTransform(p, [0, 0.34], [0, -70]);
   const cardEvents = useTransform(cardOpacity, (v) => (v < 0.2 ? "none" : "auto"));
   const slimeScale = useTransform(p, [0.25, 0.6], [1, 1.35]);
+  const side = useTransform(p, [0.22, 0.45], [1, 0]); // beside the card, then to the middle to talk
   const slimeY = useTransform(p, [0.25, 0.6, 1], ["0vh", "-12vh", "-16vh"]);
   const talk = useTransform(p, [0.3, 0.44], [0, 1]);
   const tearY = useTransform(p, [0.64, 1], ["100%", "0%"]);
@@ -114,7 +116,11 @@ export function OpeningScene({ chapters }: { chapters: Chapter[] }) {
       removeEventListener("keydown", keys);
     };
   }, []);
-  useEffect(() => { if (phase === "done") delete document.documentElement.dataset.intro; }, [phase]);
+  useEffect(() => {
+    if (phase !== "done") return;
+    const d = document.documentElement.dataset;
+    if ("intro" in d) { d.splashed = ""; delete d.intro; } // splashed first, or the CSS splash would replay
+  }, [phase]);
   const at = (q: Phase) => ORDER.indexOf(phase) >= ORDER.indexOf(q);
   const splash = mode !== "plain" && !at("reveal"); // server-rendered too; CSS shows it only on an intro load
 
@@ -132,7 +138,8 @@ export function OpeningScene({ chapters }: { chapters: Chapter[] }) {
         </div>
 
         {mode && (
-          <motion.div aria-hidden="true" style={{ scale: slimeScale, y: slimeY }} className="absolute inset-0 z-[3] origin-[50%_80%]">
+          <motion.div aria-hidden="true" style={{ scale: slimeScale, y: slimeY, "--k": side } as never} className="absolute inset-0 z-[3] origin-[50%_80%]">
+           <div className="op-slime absolute inset-0">
             <Slime
               mood={happy ? "Happy" : "Idle"}
               intro={mode === "intro" ? "Intro" : "Greet"}
@@ -151,6 +158,19 @@ export function OpeningScene({ chapters }: { chapters: Chapter[] }) {
                   transition={{ duration: 1.6, delay: 0.4 + i * 0.5, repeat: reduced ? 0 : Infinity, repeatDelay: 1.8 }} />
               ))}
             </motion.div>
+           </div>
+          </motion.div>
+        )}
+
+        {/* more of the evening: a paper plane crossing the sky, a lantern that lights as night falls */}
+        {mode && !reduced && (
+          <div aria-hidden="true" className="op-plane pointer-events-none absolute left-0 top-[8%] z-[4] size-28 sm:size-32">
+            <ModelView src="/models/paper-plane.glb" label="" loop={["Fly"]} tilt={0.1} fallback={null} />
+          </div>
+        )}
+        {mode && (
+          <motion.div aria-hidden="true" style={{ opacity: night }} className="pointer-events-none absolute bottom-[12%] right-[5%] z-[4] size-36 max-md:hidden">
+            <ModelView src="/models/lantern.glb" label="" loop={["Glow", "Sway"]} tilt={0.15} fallback={null} />
           </motion.div>
         )}
 
@@ -159,22 +179,40 @@ export function OpeningScene({ chapters }: { chapters: Chapter[] }) {
         </div>
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[6] bg-[url(/landing/shared/grain.webp)] bg-[length:256px] opacity-[0.07] mix-blend-overlay" />
 
-        <motion.div style={{ opacity: cardOpacity, scale: cardScale, y: cardY, pointerEvents: cardEvents }} className="absolute inset-x-0 top-[12vh] z-10 flex justify-center px-5 sm:top-[13vh]">
-          <div className="op-title w-full max-w-2xl border border-white/30 bg-[#151b2b]/55 p-6 text-center backdrop-blur-[3px] sm:p-7">
-            <p className="text-xs font-medium text-white/70">Rangkul · web app untuk mahasiswa</p>
-            <h1 id="hero-h" className="mt-3 text-[2.4rem] font-medium leading-[0.98] sm:text-[3.2rem]">
-              Planner tugas dan teman <em className="font-serif text-[1.12em] font-normal">curhat</em>
-            </h1>
-            <p className="mx-auto mt-4 max-w-md font-serif text-xl leading-tight text-white/85">Tugas, kalender, jurnal, dan teman curhat AI. Gratis untuk mahasiswa.</p>
-            <div className="mt-5 flex flex-wrap justify-center gap-2">
-              <Link href="/daftar" className={buttonVariants({ size: "sm" })}>Buat akun gratis</Link>
-              <Link href="/masuk" className="inline-flex h-8 items-center rounded-full border border-white/30 px-3 text-[0.8rem] font-medium transition-colors hover:bg-white/10">Masuk</Link>
+        {/* The title set like a cover across the painting: the slime lands between its two lines. */}
+        <motion.div style={{ opacity: cardOpacity, scale: cardScale, y: cardY, pointerEvents: cardEvents }} className="absolute inset-0 z-10">
+          <div className="op-title relative h-full [text-shadow:0_2px_28px_rgb(21_27_43/0.45)]">
+            <div className="wrap pt-24 sm:pt-28">
+              <p className="text-xs font-medium uppercase tracking-[0.2em] text-white/85">Rangkul · web app untuk mahasiswa</p>
+              <h1 id="hero-h" className="mt-3 text-[clamp(2.8rem,7.2vw,7.4rem)] font-medium leading-[0.92]">
+                <span className="block">Planner tugas</span>
+                <span className="block md:pr-[3vw] md:text-right">dan teman <em className="font-serif text-[1.14em] font-normal text-stabilo">curhat</em></span>
+              </h1>
             </div>
-            <ol className="mt-5 flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm max-sm:hidden">
-              {chapters.map((c, i) => (
-                <li key={c.id}><a href={`#${c.id}`} className="font-medium text-white/80 transition-colors hover:text-stabilo"><span className="font-serif text-white/55">{ROMAN[i]}</span> {c.label}</a></li>
-              ))}
-            </ol>
+            <div className="mt-5 md:absolute md:inset-x-0 md:bottom-[7vh] md:mt-0">
+              <div className="wrap flex items-end justify-between gap-8">
+                <div className="max-w-sm rounded-2xl border border-white/25 bg-[#151b2b]/45 p-5 backdrop-blur-[3px] [text-shadow:none]">
+                  <p className="font-serif text-xl leading-tight text-white/90">Tugas, kalender, jurnal, dan teman curhat AI. Gratis untuk mahasiswa.</p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <Link href="/daftar" className={buttonVariants({ size: "sm" })}>Buat akun gratis</Link>
+                    <Link href="/masuk" className="inline-flex h-8 items-center rounded-full border border-white/35 px-3 text-[0.8rem] font-medium transition-colors hover:bg-white/10">Masuk</Link>
+                  </div>
+                </div>
+                <nav aria-label="Isi halaman" className="hidden w-52 lg:block">
+                  <p className="font-serif text-lg italic text-white/80">Daftar isi</p>
+                  <ol className="mt-2 space-y-0.5 text-sm">
+                    {chapters.map((c, i) => (
+                      <li key={c.id}>
+                        <a href={`#${c.id}`} className="group flex items-baseline gap-2 font-medium transition-colors hover:text-stabilo">
+                          <span className="w-7 font-serif text-white/60">{ROMAN[i]}</span>{c.label}
+                          <span className="flex-1 border-b border-dotted border-white/30 group-hover:border-stabilo/60" />
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              </div>
+            </div>
           </div>
         </motion.div>
 

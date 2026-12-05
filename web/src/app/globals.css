@@ -247,6 +247,19 @@ html[data-intro] .opener:is([data-phase="logo"], [data-phase="word"], [data-phas
 @keyframes op-tile { 0% { transform: scale(0) rotate(-12deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: none; } }
 @keyframes op-draw { to { stroke-dashoffset: 0; } }
 @keyframes op-pop { from { transform: scale(0); } }
+/* After the splash the slime sits beside the title card (desktop), then moves to the middle as you
+   scroll (--k from the opener). During the intro it lands in the middle and slides over. */
+.opener { --side: 0px; }
+.op-slime { transform: translateX(calc(var(--side) * var(--k, 1))); }
+html[data-intro] .op-slime { transition: transform 1.4s cubic-bezier(0.3, 0.7, 0.2, 1); }
+html[data-intro] .opener:is([data-phase="logo"], [data-phase="word"], [data-phase="drop"], [data-phase="reveal"]) .op-slime { transform: none; }
+.op-plane { animation: op-fly 22s linear 3s infinite both; }
+@keyframes op-fly {
+  from { transform: translate(-15vw, 6vh) rotate(-4deg); }
+  50% { transform: translate(50vw, 0) rotate(2deg); }
+  to { transform: translate(110vw, 4vh) rotate(-3deg); }
+}
+
 /* Scrollbars in the stone palette (DESIGN.md, Surfaces): a thin warm thumb on the paper, never the OS grey. */
 html { scrollbar-width: thin; scrollbar-color: #bdb4a6 transparent; }
 ::-webkit-scrollbar { width: 10px; height: 10px; }

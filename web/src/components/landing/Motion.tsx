@@ -1,9 +1,9 @@
 "use client";
 // Motion (motion.dev) on the landing page: eased in-page scrolling, a reading bar and blocks that rise
 // into view once. All of it rests under reduced motion.
-import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import dynamic from "next/dynamic";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 // WebGL and the video player only exist in the browser.
 export const ModelView = dynamic(() => import("../ModelView").then((m) => m.ModelView), { ssr: false });
@@ -70,6 +70,15 @@ export function SmoothScroll() {
     };
   }, [reduced, y]);
   return null;
+}
+
+/** Scroll parallax: the block drifts against the page by `by` px, so the two columns of a chapter move apart. */
+export function Drift({ children, className, by = 40 }: { children: React.ReactNode; className?: string; by?: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], [by, -by]);
+  return <motion.div ref={ref} style={reduced ? undefined : { y }} className={className}>{children}</motion.div>;
 }
 
 const SPRING = { stiffness: 100, damping: 30, restDelta: 0.001 };
