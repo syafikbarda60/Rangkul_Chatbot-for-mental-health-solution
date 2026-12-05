@@ -18,6 +18,10 @@ import type { Mood } from "@/lib/types";
 import { weekLoad } from "@/lib/workload";
 
 // Today is marked by the highlighter column, so labels stay short enough for phones.
+const GHOST = "inline-flex h-8 items-center rounded-full border border-white/35 px-3 text-[0.8rem] font-medium text-white transition-colors hover:bg-white/10";
+/** The landing's sky at this hour: day, the blue hour of the splash, night. */
+const sky = (d: Date) => { const h = d.getHours(); return h < 5 || h >= 19 ? "/landing/hero/sky-night.webp" : h >= 16 ? "/landing/splash/splash-bg.webp" : "/landing/hero/sky-day.webp"; };
+
 const LEVEL = {
   ringan: { label: "Ringan", tone: "bg-mint text-mint-deep" },
   sedang: { label: "Sedang", tone: "bg-stabilo-wash text-[#6b5c00]" },
@@ -60,10 +64,26 @@ export default function Dashboard() {
 
   return (
     <>
-      <header className="mb-6">
-        <h1 className="text-2xl md:text-[1.75rem]">{greeting()}, {user?.name.split(" ")[0]}.</h1>
-        <p className="mt-1 text-sm text-ink-soft capitalize">{fmtDayLong(now)}</p>
-      </header>
+      {/* The mood of the hour: the landing's painted sky, as it looks right now, with Rangkul in it. */}
+      <section aria-label="Sapaan dari Rangkul" className="relative mb-6 overflow-hidden rounded-3xl bg-[#151b2b] text-white">
+        {/* eslint-disable-next-line @next/next/no-img-element -- a painted backdrop chosen by the hour, already sized webp */}
+        <img src={sky(now)} alt="" className="absolute inset-0 size-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#151b2b]/80 via-[#151b2b]/50 to-[#151b2b]/5" />
+        <div className="relative flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:p-8">
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-medium capitalize text-white/75">{fmtDayLong(now)}</p>
+            <h1 className="mt-2 text-[2.2rem] leading-[1.02] md:text-5xl">
+              <em className="font-serif text-[1.25em] font-normal leading-none">{greeting()[0]}</em>{greeting().slice(1)}, {user?.name.split(" ")[0]}.
+            </h1>
+            <p className="mt-4 max-w-2xl font-serif text-lg leading-snug text-white/90 md:text-xl" aria-live="polite">{say}</p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {checkIn && <Link href="/curhat?mulai=atur" className={buttonVariants({ size: "sm" })}>Bagi waktu tugasku</Link>}
+              <Link href="/curhat" className={checkIn ? GHOST : buttonVariants({ size: "sm" })}>{checkIn ? "Ceritakan dulu" : "Curhat ke Rangkul"}</Link>
+            </div>
+          </div>
+          <div className="mx-auto -mb-2 size-28 shrink-0 sm:mb-0 sm:size-48"><Slime mood={slimeMood} zoom={1.3} lift={0.1} /></div>
+        </div>
+      </section>
 
       {/* At a glance: four numbers the student checks first */}
       <dl className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -79,15 +99,6 @@ export default function Dashboard() {
           </Link>
         ))}
       </dl>
-
-      <Card aria-label="Sapaan dari Rangkul" className="mb-5 sm:flex-row sm:items-center">
-        <span className="neu-inset-sm size-28 shrink-0 overflow-hidden rounded-2xl"><Slime mood={slimeMood} zoom={1.6} lift={0.12} /></span>
-        <p className="flex-1 text-sm leading-relaxed" aria-live="polite">{say}</p>
-        <div className="flex shrink-0 flex-wrap gap-2">
-          {checkIn && <Link href="/curhat?mulai=atur" className={buttonVariants({ size: "sm" })}>Bagi waktu tugasku</Link>}
-          <Link href="/curhat" className={buttonVariants({ variant: checkIn ? "outline" : "default", size: "sm" })}>{checkIn ? "Ceritakan dulu" : "Curhat ke Rangkul"}</Link>
-        </div>
-      </Card>
 
       <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">
         <div className="space-y-5">
