@@ -78,7 +78,7 @@ export function Drift({ children, className, by = 40 }: { children: React.ReactN
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [by, -by]);
-  return <motion.div ref={ref} style={reduced ? undefined : { y }} className={className}>{children}</motion.div>;
+  return <motion.div ref={ref} style={reduced ? undefined : { y }} className={`will-change-transform ${className ?? ""}`}>{children}</motion.div>;
 }
 
 const SPRING = { stiffness: 100, damping: 30, restDelta: 0.001 };

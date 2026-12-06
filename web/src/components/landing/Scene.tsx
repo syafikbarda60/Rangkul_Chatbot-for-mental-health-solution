@@ -33,9 +33,9 @@ function Depth({ day, night, y, scale, night$, className = "", eager }: {
   night$: MotionValue<number>; className?: string; eager?: boolean;
 }) {
   return (
-    <motion.div aria-hidden="true" style={{ y, scale }} className={`absolute inset-x-0 -top-[5%] h-[110%] ${className}`}>
+    <motion.div aria-hidden="true" style={{ y, scale }} className={`absolute inset-x-0 -top-[5%] h-[110%] will-change-transform ${className}`}>
       <Pic src={day[0]} mobile={day[1]} eager={eager} />
-      <motion.div style={{ opacity: night$ }} className="absolute inset-0"><Pic src={night[0]} mobile={night[1]} className={night[2]} /></motion.div>
+      <motion.div style={{ opacity: night$ }} className="absolute inset-0 will-change-[opacity]"><Pic src={night[0]} mobile={night[1]} className={night[2]} /></motion.div>
     </motion.div>
   );
 }
@@ -138,7 +138,7 @@ export function OpeningScene({ chapters }: { chapters: Chapter[] }) {
         </div>
 
         {mode && (
-          <motion.div aria-hidden="true" style={{ scale: slimeScale, y: slimeY, "--k": side } as never} className="absolute inset-0 z-[3] origin-[50%_80%]">
+          <motion.div aria-hidden="true" style={{ scale: slimeScale, y: slimeY, "--k": side } as never} className="absolute inset-0 z-[3] origin-[50%_80%] will-change-transform">
            <div className="op-slime absolute inset-0">
             <Slime
               mood={happy ? "Happy" : "Idle"}
@@ -177,10 +177,10 @@ export function OpeningScene({ chapters }: { chapters: Chapter[] }) {
         <div className="op-front absolute inset-0 z-[5]">
           <Depth eager day={[`${L}front.webp`, `${L}front-mobile.webp`]} night={[`${L}front-night.webp`, `${L}front-mobile.webp`, nightTint]} y={frontY} scale={frontScale} night$={night} className="origin-bottom" />
         </div>
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[6] bg-[url(/landing/shared/grain.webp)] bg-[length:256px] opacity-[0.07] mix-blend-overlay" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[6] bg-[url(/landing/shared/grain.webp)] bg-[length:256px] opacity-[0.05]" />
 
         {/* The title set like a cover across the painting: the slime lands between its two lines. */}
-        <motion.div style={{ opacity: cardOpacity, scale: cardScale, y: cardY, pointerEvents: cardEvents }} className="absolute inset-0 z-10">
+        <motion.div style={{ opacity: cardOpacity, scale: cardScale, y: cardY, pointerEvents: cardEvents }} className="absolute inset-0 z-10 will-change-transform">
           <div className="op-title relative h-full [text-shadow:0_2px_28px_rgb(21_27_43/0.45)]">
             <div className="wrap pt-24 sm:pt-28">
               <p className="text-xs font-medium uppercase tracking-[0.2em] text-white/85">Rangkul · web app untuk mahasiswa</p>
@@ -232,7 +232,7 @@ export function OpeningScene({ chapters }: { chapters: Chapter[] }) {
         )}
 
         {/* the night tears open onto the paper page */}
-        <motion.div aria-hidden="true" style={{ y: tearY }} className="absolute inset-x-0 bottom-0 z-20">
+        <motion.div aria-hidden="true" style={{ y: tearY }} className="absolute inset-x-0 bottom-0 z-20 will-change-transform">
           <picture>
             <source media="(max-width: 767px)" srcSet={`${L}torn-edge-mobile.webp`} />
             <img src={`${L}torn-edge.webp`} alt="" loading="lazy" className="block w-full" />
