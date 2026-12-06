@@ -86,7 +86,8 @@ export function ModelView({ src, label, fallback, loop = [], mood, intro, tap, e
       }
       let alive = true;
       // A slow device (lib/lite) draws at 1x and 30fps; any device drops to 1x if frames run long.
-      let ratio = slow ? 1 : Math.min(devicePixelRatio, 1.5), frames = 0, spent = 0;
+      // A full-stage view (the hero slime) covers the whole screen, so it draws at 1.25x at most.
+      let ratio = slow ? 1 : Math.min(devicePixelRatio, stageTop ? 1.25 : 1.5), frames = 0, spent = 0;
       renderer.setPixelRatio(ratio); // ponytail: 1.5 is sharp enough for soft toys and halves the fill cost of 2
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFShadowMap;
