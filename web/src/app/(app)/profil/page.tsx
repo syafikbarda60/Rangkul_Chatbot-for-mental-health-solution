@@ -1,6 +1,5 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { isLite, setLite } from "@/lib/lite";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/Icon";
 import { Field, PageHeader, panel } from "@/components/kit";
@@ -18,9 +17,6 @@ export default function Profil() {
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => setPerm(typeof Notification === "undefined" ? "none" : Notification.permission), []);
   const askNotify = async () => setPerm(await Notification.requestPermission());
-  const [lite, setLiteOn] = useState(false);
-  // eslint-disable-next-line react-hooks/set-state-in-effect -- read once: html[data-lite] is set by the head script
-  useEffect(() => setLiteOn(isLite()), []);
 
   function save(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -96,13 +92,6 @@ export default function Profil() {
               <p className="text-sm text-ink-soft">Rangkul menaruh blok belajar 90 menit untuk tugas terbuka, dan menjadwalkan ulang yang terlewat.</p>
               <Button onClick={() => act((s) => { s.autoPlan = !s.autoPlan; })} aria-pressed={autoPlan} variant={autoPlan ? "default" : "outline"} className="mt-3">
                 {autoPlan ? "Aktif" : "Nonaktif"}
-              </Button>
-            </div>
-            <div className="rounded-2xl neu-inset-sm p-4">
-              <p className="font-semibold">Mode ringan</p>
-              <p className="text-sm text-ink-soft">Untuk HP atau laptop yang lambat: animasi 3D diganti gambar dan efek blur dimatikan. Menyala sendiri di perangkat yang lemah.</p>
-              <Button onClick={() => setLite(!lite)} aria-pressed={lite} variant={lite ? "default" : "outline"} className="mt-3">
-                {lite ? "Aktif" : "Nonaktif"}
               </Button>
             </div>
           </div>

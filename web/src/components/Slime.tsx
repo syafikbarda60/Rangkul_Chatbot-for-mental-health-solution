@@ -3,12 +3,9 @@
 // from lib/emotion; tapping makes it shy. Falls back to a rendered still where WebGL is missing.
 import dynamic from "next/dynamic";
 import type { SlimeMood } from "@/lib/emotion";
-import { isLite } from "@/lib/lite";
 import type { ModelProps } from "./ModelView";
 
-// Lite mode never loads three.js: the view is its still.
-const Still = ({ fallback }: ModelProps) => <>{fallback}</>;
-const ModelView = dynamic(() => (isLite() ? Promise.resolve(Still) : import("./ModelView").then((m) => m.ModelView)), { ssr: false });
+const ModelView = dynamic(() => import("./ModelView").then((m) => m.ModelView), { ssr: false });
 
 export function Slime({ mood = "Idle", greet = true, intro, hold, stage, eyes, look, tap = "Shy", label = "Rangkul, maskot teman curhat", zoom = 1.25, lift = 0.15, className }: {
   mood?: SlimeMood; greet?: boolean; intro?: string; hold?: boolean; stage?: ModelProps["stage"]; eyes?: ModelProps["eyes"]; look?: boolean; tap?: string;

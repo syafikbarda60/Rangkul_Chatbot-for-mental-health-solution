@@ -4,7 +4,6 @@
 // arcs with motion blur, and a logo lockup. Rendered live in the page by @remotion/player.
 import { Player, type PlayerRef } from "@remotion/player";
 import { useEffect, useRef, useState } from "react";
-import { isLite } from "@/lib/lite";
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
 
 const FPS = 30;
@@ -189,7 +188,7 @@ function Flow() {
 export function FlowVideo() {
   const ref = useRef<PlayerRef>(null);
   const box = useRef<HTMLDivElement>(null);
-  const [reduced] = useState(() => matchMedia("(prefers-reduced-motion: reduce)").matches || isLite()); // lite: one finished frame, no playback
+  const [reduced] = useState(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   // Plays only while on screen; under reduced motion it rests on a finished frame of the UI.
   useEffect(() => {

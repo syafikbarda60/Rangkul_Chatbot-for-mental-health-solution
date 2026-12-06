@@ -55,7 +55,7 @@ const SAFETY: { i: IconName; t: string; d: string }[] = [
 /** One of Rangkul's 3D objects with its own clips: the intro plays when it scrolls into view, a tap plays one more. */
 function Thing({ o, className }: { o: Obj; className: string }) {
   return (
-    <div className={`thing ${className}`}>
+    <div className={className}>
       <ModelView src={o.src} label="" loop={o.loop} intro={o.intro} tap={o.tap} every={o.every} tilt={o.tilt ?? 0.2} zoom={o.zoom ?? 1.1} fallback={null} />
     </div>
   );

@@ -4,13 +4,9 @@
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import dynamic from "next/dynamic";
 import { useEffect, useRef } from "react";
-import { isLite } from "@/lib/lite";
-import type { ModelProps } from "../ModelView";
 
 // WebGL and the video player only exist in the browser.
-// In lite mode the 3D view is its still (or nothing), and three.js is never downloaded.
-const Still = ({ fallback }: ModelProps) => <>{fallback}</>;
-export const ModelView = dynamic(() => (isLite() ? Promise.resolve(Still) : import("../ModelView").then((m) => m.ModelView)), { ssr: false });
+export const ModelView = dynamic(() => import("../ModelView").then((m) => m.ModelView), { ssr: false });
 export const FlowVideo = dynamic(() => import("./FlowVideo").then((m) => m.FlowVideo), { ssr: false });
 
 /**
@@ -22,7 +18,7 @@ export function SmoothScroll() {
   const reduced = useReducedMotion();
   const y = useSpring(0, { stiffness: 120, damping: 26, mass: 0.9, restDelta: 0.5 });
   useEffect(() => {
-    const smooth = !reduced && !isLite() && matchMedia("(pointer: fine)").matches;
+    const smooth = !reduced && matchMedia("(pointer: fine)").matches;
     let target = scrollY, driving = false;
     y.jump(scrollY);
     const max = () => document.documentElement.scrollHeight - innerHeight;

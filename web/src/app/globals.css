@@ -274,8 +274,3 @@ html { scrollbar-width: thin; scrollbar-color: #bdb4a6 transparent; }
 /* Latihan napas: the ring fills over one breathing step; the page sets the duration per step. */
 @keyframes breath-fill { from { stroke-dashoffset: 289.03; } to { stroke-dashoffset: 0; } }
 .breath-ring { animation: breath-fill linear forwards; }
-
-/* Lite mode (lib/lite): no 3D objects, no blur or blended grain, for slow devices and data saver. */
-html[data-lite] .thing { display: none; }
-html[data-lite] * { backdrop-filter: none !important; }
-html[data-lite] .mix-blend-overlay { display: none; }

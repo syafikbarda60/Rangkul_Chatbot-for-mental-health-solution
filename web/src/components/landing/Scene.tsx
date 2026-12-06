@@ -164,12 +164,12 @@ export function OpeningScene({ chapters }: { chapters: Chapter[] }) {
 
         {/* more of the evening: a paper plane crossing the sky, a lantern that lights as night falls */}
         {mode && !reduced && (
-          <div aria-hidden="true" className="thing op-plane pointer-events-none absolute left-0 top-[8%] z-[4] size-28 sm:size-32">
+          <div aria-hidden="true" className="op-plane pointer-events-none absolute left-0 top-[8%] z-[4] size-28 sm:size-32">
             <ModelView src="/models/paper-plane.glb" label="" loop={["Fly"]} tilt={0.1} fallback={null} />
           </div>
         )}
         {mode && (
-          <motion.div aria-hidden="true" style={{ opacity: night }} className="thing pointer-events-none absolute bottom-[12%] right-[5%] z-[4] size-36 max-md:hidden">
+          <motion.div aria-hidden="true" style={{ opacity: night }} className="pointer-events-none absolute bottom-[12%] right-[5%] z-[4] size-36 max-md:hidden">
             <ModelView src="/models/lantern.glb" label="" loop={["Glow", "Sway"]} tilt={0.15} fallback={null} />
           </motion.div>
         )}
