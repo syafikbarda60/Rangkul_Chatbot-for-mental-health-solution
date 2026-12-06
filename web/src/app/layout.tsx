@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Mona_Sans } from "next/font/google";
+import { Scrollbar } from "@/components/Scrollbar";
 import { DISCLAIMER } from "@/lib/data";
 import "./globals.css";
 
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <p className="absolute inset-x-6 bottom-8 mx-auto max-w-sm text-center text-xs text-ink-soft">{DISCLAIMER}</p>
         </div>
         {children}
+        <Scrollbar />
       </body>
     </html>
   );

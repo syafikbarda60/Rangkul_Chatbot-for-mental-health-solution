@@ -266,6 +266,29 @@ html { scrollbar-width: thin; scrollbar-color: #bdb4a6 transparent; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: #c9c0b2; border: 3px solid var(--neu-bg); border-radius: 999px; }
 ::-webkit-scrollbar-thumb:hover { background: #a99f90; }
+/* The page's own jelly scrollbar (components/Scrollbar), on mouse and trackpad screens. */
+html[data-scrollbar] { scrollbar-width: none; }
+html[data-scrollbar]::-webkit-scrollbar { display: none; }
+.rk-bar { position: fixed; top: 8px; bottom: 8px; right: 3px; z-index: 90; width: 14px; cursor: pointer; }
+.rk-thumb { position: absolute; inset-inline: 0; top: 0; display: grid; justify-items: center; will-change: transform; cursor: grab; }
+.rk-bar[data-drag] .rk-thumb { cursor: grabbing; }
+.rk-thumb > i {
+  --c: #c9c0b2;
+  width: 6px; height: 100%; border-radius: 999px;
+  background: radial-gradient(circle at 30% 12%, rgb(255 255 255 / 0.85) 0 2px, transparent 3px), var(--c);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.55), 0 2px 6px rgb(27 35 51 / 0.22);
+  /* squash and stretch: wider and shorter the faster you scroll, then a springy settle */
+  transform: scale(calc(1 + var(--squash, 0) * 0.45), calc(1 - var(--squash, 0) * 0.12));
+  transition: width 0.2s ease, background-color 0.2s ease, transform 0.45s cubic-bezier(0.34, 1.8, 0.5, 1);
+}
+.rk-bar:is(:hover, [data-on], [data-drag]) .rk-thumb > i {
+  --c: var(--pen);
+  width: 9px;
+  background: radial-gradient(circle at 32% 10%, rgb(255 255 255 / 0.9) 0 2px, transparent 3px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.28), transparent 45%, rgb(0 0 0 / 0.14)), var(--c);
+}
+@media (prefers-reduced-motion: reduce) { .rk-thumb > i { transform: none; transition: none; } }
+
 /* Scrolls by wheel and touch without showing a bar: the chat thread and its lists. */
 @utility no-scrollbar {
   scrollbar-width: none;

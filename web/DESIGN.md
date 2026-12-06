@@ -101,6 +101,8 @@ tiles `rounded-3xl`; paper notes 3px. Don't mix a sharp card into a soft group.
 - **Light on slow devices**: everything still plays. On a slow device (`lib/lite.ts`, `html[data-lite]`:
   4 cores or fewer, 4 GB or less, data saver) 3D draws at 1x and 30fps; anywhere, a view whose frames
   run long drops to 1x on its own. Never switch an effect off to save weight.
+- Anything moved on scroll by JavaScript gets `will-change` (its own GPU layer) so a scroll frame moves
+  it instead of repainting it; no full-screen blend modes over moving layers.
 
 ## Components
 
@@ -108,7 +110,10 @@ tiles `rounded-3xl`; paper notes 3px. Don't mix a sharp card into a soft group.
 - **Sky band** (dashboard): the painted sky for the hour (day before 16:00, blue hour to 19:00,
   night after), a night gradient from the left, the greeting, Rangkul's message in serif, and the slime.
 - **Buttons**: primary = pen fill; secondary on paper = outline; on a painting = white/35 outline ghost.
-- **Scrollbars**: thin, warm thumb (#c9c0b2) on transparent track, never OS grey.
+- **Page scrollbar** (`components/Scrollbar.tsx`, mouse and trackpad screens): a jelly thumb. Resting, a slim
+  stone pill; while scrolling or hovered, glossy pen blue that squashes with speed and springs back.
+  Scrolling stays native; the thumb is moved by transform only. Inner boxes keep the thin warm native bar
+  (#c9c0b2 on a transparent track) or `no-scrollbar`; never OS grey.
 
 ## Do and don't
 
