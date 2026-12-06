@@ -7,6 +7,7 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
+import { isLite } from "@/lib/lite";
 
 export interface ModelProps {
   src: string;
@@ -66,6 +67,7 @@ export function ModelView({ src, label, fallback, loop = [], mood, intro, tap, e
     const el = host.current;
     if (!el) return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const slow = isLite();
     let onScreen = false, raf = 0, last = 0;
     let render: ((now: number) => void) | null = null;
     let unmount: (() => void) | null = null;
@@ -83,7 +85,9 @@ export function ModelView({ src, label, fallback, loop = [], mood, intro, tap, e
         return;
       }
       let alive = true;
-      renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5)); // ponytail: 1.5 is sharp enough for soft toys and halves the fill cost of 2
+      // A slow device (lib/lite) draws at 1x and 30fps; any device drops to 1x if frames run long.
+      let ratio = slow ? 1 : Math.min(devicePixelRatio, 1.5), frames = 0, spent = 0;
+      renderer.setPixelRatio(ratio); // ponytail: 1.5 is sharp enough for soft toys and halves the fill cost of 2
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFShadowMap;
       renderer.toneMapping = THREE.NeutralToneMapping;
@@ -120,6 +124,11 @@ export function ModelView({ src, label, fallback, loop = [], mood, intro, tap, e
 
       render = (now: number) => {
         raf = 0;
+        if (slow && last && now - last < 30) { raf = requestAnimationFrame(render!); return; } // ponytail: 30fps cap, smooth enough for soft toys
+        if (last && ratio > 1 && ++frames <= 90) {
+          spent += now - last;
+          if (frames === 90 && spent / 90 > 25) renderer.setPixelRatio((ratio = 1));
+        }
         const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
         last = now;
         tick(dt);
