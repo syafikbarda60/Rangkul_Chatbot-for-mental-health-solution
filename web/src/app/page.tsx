@@ -89,7 +89,7 @@ function Numeral({ id, right }: { id: string; right?: boolean }) {
  *  pinned at a slight tilt and drifts against the words as you scroll. The 3D object stays with the words. */
 function ObjectChapter({ id, title, lead, href, obj, flip, children }: { id: string; title: string; lead: string; href: string; obj: Obj; flip?: boolean; children: React.ReactNode }) {
   return (
-    <section id={id} tabIndex={-1} aria-labelledby={`${id}-h`} className="wrap grid scroll-mt-24 items-center gap-12 overflow-x-clip py-20 outline-none lg:grid-cols-12 lg:py-32">
+    <section id={id} tabIndex={-1} aria-labelledby={`${id}-h`} className="offscreen-skip wrap grid scroll-mt-24 items-center gap-12 overflow-x-clip py-20 outline-none lg:grid-cols-12 lg:py-32">
       <div className={`relative isolate lg:row-start-1 lg:col-span-5 ${flip ? "lg:col-start-8 lg:mt-24" : "lg:-mt-16"}`}>
         <Numeral id={id} right={flip} />
         <div className="relative">
@@ -138,7 +138,7 @@ export default function Landing() {
         <ChapterRail chapters={CHAPTERS} />
 
         <div id="isi-bab" className="paper lg:pl-52">
-          <section aria-label="Rangkul dalam angka" className="wrap pb-10 pt-6">
+          <section aria-label="Rangkul dalam angka" className="offscreen-skip wrap pb-10 pt-6">
             <dl className="grid grid-cols-2 gap-x-4 gap-y-6 pt-4 lg:grid-cols-4 lg:gap-x-8">
               {FACTS.map((f, i) => (
                 <div key={f.k} className={`relative rounded-[3px] px-5 pb-5 pt-6 shadow-[2px_8px_18px_rgb(110_95_75/0.22)] transition-transform duration-300 hover:rotate-0 ${NOTE[i]}`}>
@@ -151,7 +151,7 @@ export default function Landing() {
           </section>
 
           {/* I. The slime reads a feeling as it is typed: the same reading the curhat page uses */}
-          <section id="curhat" tabIndex={-1} aria-labelledby="curhat-h" className="wrap grid scroll-mt-24 items-center gap-12 py-20 outline-none lg:grid-cols-12 lg:py-28">
+          <section id="curhat" tabIndex={-1} aria-labelledby="curhat-h" className="offscreen-skip wrap grid scroll-mt-24 items-center gap-12 py-20 outline-none lg:grid-cols-12 lg:py-28">
             <div className="relative isolate lg:col-span-5">
               <Numeral id="curhat" />
               <Thing o={{ src: M("heart"), loop: ["Float", "Breathe_4_4"], tap: "Love_Burst", tilt: 0.1 }} className="-ml-3 mb-1 size-36 sm:size-40" />
@@ -212,7 +212,7 @@ export default function Landing() {
           </ObjectChapter>
 
           {/* VI. How it works: three steps beside the Remotion demo */}
-          <section id="cara-kerja" tabIndex={-1} aria-labelledby="cara-kerja-h" className="wrap grid scroll-mt-24 items-center gap-12 overflow-x-clip py-20 outline-none lg:grid-cols-12 lg:py-28">
+          <section id="cara-kerja" tabIndex={-1} aria-labelledby="cara-kerja-h" className="offscreen-skip wrap grid scroll-mt-24 items-center gap-12 overflow-x-clip py-20 outline-none lg:grid-cols-12 lg:py-28">
             <div className="relative isolate min-w-0 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:mt-20">
               <Numeral id="cara-kerja" right />
               <Thing o={{ src: M("laptop"), intro: "Open", loop: ["Typing"], tilt: 0.35 }} className="-ml-3 mb-1 size-36 sm:size-40 lg:ml-auto lg:-mr-3" />
@@ -231,7 +231,7 @@ export default function Landing() {
           </section>
 
           {/* VII. Safety: the real crisis card beside three promises */}
-          <section id="keamanan" tabIndex={-1} aria-labelledby="keamanan-h" className="wrap grid scroll-mt-24 items-center gap-12 py-20 outline-none lg:grid-cols-12 lg:py-28">
+          <section id="keamanan" tabIndex={-1} aria-labelledby="keamanan-h" className="offscreen-skip wrap grid scroll-mt-24 items-center gap-12 py-20 outline-none lg:grid-cols-12 lg:py-28">
             <div className="relative isolate min-w-0 lg:col-span-6">
               <Numeral id="keamanan" />
               <Thing o={{ src: M("shield"), loop: ["Idle"], every: ["Shine", 6], tap: "Protect" }} className="-ml-3 mb-1 size-36 sm:size-40" />
@@ -251,7 +251,7 @@ export default function Landing() {
           </section>
 
           {/* the close: the opener's landscape again, at dawn */}
-          <section className="wrap py-16" aria-labelledby="tutup-h">
+          <section className="offscreen-skip wrap py-16" aria-labelledby="tutup-h">
             <div className="relative flex min-h-[26rem] flex-col items-start justify-end gap-5 overflow-hidden rounded-3xl p-6 sm:min-h-[24rem] sm:flex-row sm:items-end sm:justify-between sm:p-10">
               <picture>
                 <source media="(max-width: 767px)" srcSet="/landing/closing/dawn-mobile.webp" />

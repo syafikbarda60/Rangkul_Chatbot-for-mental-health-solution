@@ -274,3 +274,7 @@ html { scrollbar-width: thin; scrollbar-color: #bdb4a6 transparent; }
 /* Latihan napas: the ring fills over one breathing step; the page sets the duration per step. */
 @keyframes breath-fill { from { stroke-dashoffset: 289.03; } to { stroke-dashoffset: 0; } }
 .breath-ring { animation: breath-fill linear forwards; }
+
+/* Landing chapters below the fold: the browser skips laying out and painting them (and fetching their
+   background art) until they scroll near; the remembered size keeps the scrollbar steady. */
+@utility offscreen-skip { content-visibility: auto; contain-intrinsic-size: auto 900px; }
