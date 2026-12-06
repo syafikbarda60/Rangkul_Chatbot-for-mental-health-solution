@@ -77,7 +77,14 @@ function Head({ id, title, lead }: { id: string; title: string; lead: string }) 
 
 /** The chapter's painted tile (public/landing/chapters) as a frame round the app's own screen. */
 function Tile({ name, children }: { name: string; children: React.ReactNode }) {
-  return <div className="rounded-3xl bg-cover bg-center p-4 sm:p-7" style={{ backgroundImage: `url(/landing/chapters/tile-${name}.webp)` }}>{children}</div>;
+  // A real <img> so the art loads only as its chapter nears (a CSS background downloads with the page).
+  return (
+    <div className="relative isolate overflow-hidden rounded-3xl p-4 sm:p-7">
+      {/* eslint-disable-next-line @next/next/no-img-element -- static painted tile, already webp */}
+      <img src={`/landing/chapters/tile-${name}.webp`} alt="" loading="lazy" decoding="async" className="absolute inset-0 -z-10 size-full object-cover" />
+      {children}
+    </div>
+  );
 }
 
 /** The chapter's numeral, set huge and faint behind its words: the page reads like a notebook's chapters. */

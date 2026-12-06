@@ -288,7 +288,9 @@ export function SlimeDemo() {
   const mood = draft ? (f.mood === "Listening" ? "Reading" : f.mood) : "Idle";
   return (
     <div className="neu-raised rounded-2xl p-3">
-      <div className="neu-inset relative h-72 overflow-hidden rounded-xl bg-[url(/landing/chapters/curhat-stage.webp)] bg-cover bg-center sm:h-80">
+      <div className="neu-inset relative isolate h-72 overflow-hidden rounded-xl sm:h-80">
+        {/* eslint-disable-next-line @next/next/no-img-element -- static painted stage, loads as the chapter nears */}
+        <img src="/landing/chapters/curhat-stage.webp" alt="" loading="lazy" decoding="async" className="absolute inset-0 -z-10 size-full object-cover" />
         <Slime mood={mood} greet={false} zoom={1.2} lift={0.12} />
         <p aria-live="polite" className="neu-raised-sm absolute left-3 top-3 max-w-[80%] rounded-2xl rounded-bl-sm bg-background px-3.5 py-2 text-sm font-medium">
           {draft ? f.line : "Coba tulis perasaanmu di bawah."}
