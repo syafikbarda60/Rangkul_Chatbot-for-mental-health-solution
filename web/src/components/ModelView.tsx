@@ -28,12 +28,13 @@ export interface ModelProps {
   /** The slime's face, over whatever its clip does: eyes shut, or one eye peeking. */
   eyes?: "open" | "closed" | "peek";
   look?: boolean; // the irises follow the pointer
+  turn?: boolean; // the whole object leans toward the pointer
   className?: string;
 }
 
 const FADE = 0.35;
 
-export function ModelView({ src, label, fallback, loop = [], mood, intro, tap, every, tilt = 0.2, lift = 0, zoom = 1, hold = false, stage, eyes = "open", look = false, className = "size-full" }: ModelProps) {
+export function ModelView({ src, label, fallback, loop = [], mood, intro, tap, every, tilt = 0.2, lift = 0, zoom = 1, hold = false, stage, eyes = "open", look = false, turn = false, className = "size-full" }: ModelProps) {
   const host = useRef<HTMLDivElement>(null);
   const api = useRef<{ tap: () => void; mood: (m: string) => void; release: () => void; face: () => void } | null>(null);
   const eyesRef = useRef(eyes);
@@ -72,6 +73,7 @@ export function ModelView({ src, label, fallback, loop = [], mood, intro, tap, e
     let render: ((now: number) => void) | null = null;
     let unmount: (() => void) | null = null;
     let face: ((dt?: number) => void) | null = null;
+    let sway: ((dt: number) => void) | null = null;
     const offs: (() => void)[] = [];
     const visible = () => onScreen && !document.hidden;
     const kick = () => { if (!raf && !reduced && visible() && render) raf = requestAnimationFrame(render); };
@@ -135,6 +137,7 @@ export function ModelView({ src, label, fallback, loop = [], mood, intro, tap, e
         tick(dt);
         mixer?.update(dt);
         face?.(dt);
+        sway?.(dt);
         draw();
         if (visible() && !reduced) raf = requestAnimationFrame(render!);
         else last = 0;
@@ -146,6 +149,25 @@ export function ModelView({ src, label, fallback, loop = [], mood, intro, tap, e
         const model = gltf.scene;
         model.traverse((o) => { if (o instanceof THREE.Mesh) o.castShadow = o.receiveShadow = true; });
         scene.add(model);
+
+        // `turn`: the object leans toward the pointer, eased, as if it noticed you. The clips move the parts
+        // inside the model, so turning the model itself never fights them.
+        if (turn) {
+          const lean = new THREE.Vector2(), want = new THREE.Vector2();
+          const onLean = (e: PointerEvent) => {
+            const r = el!.getBoundingClientRect();
+            want.set(
+              THREE.MathUtils.clamp((e.clientX - (r.left + r.width / 2)) / (innerWidth / 2), -1, 1),
+              THREE.MathUtils.clamp((e.clientY - (r.top + r.height / 2)) / (innerHeight / 2), -1, 1),
+            );
+          };
+          addEventListener("pointermove", onLean, { passive: true });
+          offs.push(() => removeEventListener("pointermove", onLean));
+          sway = (dt) => {
+            lean.lerp(want, 1 - Math.exp(-dt * 4));
+            model.rotation.set(lean.y * 0.22, lean.x * 0.6, 0);
+          };
+        }
 
         // The slime's eyes (rangkul-slime.glb): each has Open / Closed / Happy... shapes its clips switch by
         // scale, and an iris mesh no clip moves. After the mixer runs, `eyes` overrides the shapes and
@@ -285,7 +307,7 @@ export function ModelView({ src, label, fallback, loop = [], mood, intro, tap, e
       unmount = () => {
         alive = false;
         offs.splice(0).forEach((off) => off());
-        face = null;
+        face = sway = null;
         cancelAnimationFrame(raf);
         raf = 0;
         last = 0;
@@ -323,7 +345,7 @@ export function ModelView({ src, label, fallback, loop = [], mood, intro, tap, e
       unmount?.();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- loop and every are compared by value; mood is live via api
-  }, [src, intro, tap, tilt, lift, zoom, stageTop, loopKey, everyKey]);
+  }, [src, intro, tap, tilt, lift, zoom, stageTop, loopKey, everyKey, turn]);
 
   if (failed) return <>{fallback}</>;
   if (tap) {
