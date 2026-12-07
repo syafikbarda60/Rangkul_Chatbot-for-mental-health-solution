@@ -4,7 +4,7 @@ import { CrisisCard } from "@/components/CrisisCard";
 import { Icon, type IconName } from "@/components/Icon";
 import { Logo } from "@/components/Logo";
 import { Drift, FlowVideo, ModelView, Reveal, ScrollProgress, SmoothScroll } from "@/components/landing/Motion";
-import { FactNotes } from "@/components/landing/Play";
+import { FactNotes, TaskDemo } from "@/components/landing/Play";
 import { DISCLAIMER } from "@/lib/data";
 import { ChapterRail, OpeningScene, SlimeDemo, type Chapter } from "@/components/landing/Scene";
 import { buttonVariants } from "@/components/ui/button";
@@ -163,18 +163,7 @@ export default function Landing() {
           </section>
 
           <ObjectChapter flip id="tugas" title="Semua tenggat di satu board" lead="Board dan tabel per mata kuliah. Tempel pengumuman dosen, Rangkul mengubahnya jadi tugas." href="/daftar" obj={{ src: M("sticky-notes"), intro: "Add_Note", loop: ["Idle"], tap: "Shuffle" }}>
-            <div className="neu-raised rounded-2xl p-4">
-              <div className="flex items-center justify-between"><p className="font-medium">To do</p><span className="neu-inset-sm rounded-full px-2.5 py-0.5 text-xs">3</span></div>
-              <ul className="mt-3 space-y-2.5">
-                {[["Normalisasi tabel 3NF", "Basis Data", C.basdat, "lewat 1 hari"], ["Laporan praktikum uji-t", "Statistika", C.stat, "2 hari lagi"], ["Landing page responsif", "Pemrograman Web", C.web, "2 hari lagi"]].map(([t, c, col, due]) => (
-                  <li key={t} className="neu-raised-sm flex items-center gap-3 rounded-xl px-3.5 py-3">
-                    <span className="h-9 w-1 rounded-full" style={{ background: col }} />
-                    <div className="min-w-0 flex-1"><p className="truncate text-sm font-medium">{t}</p><p className="text-xs text-ink-soft">{c}</p></div>
-                    <span className={`text-xs font-medium ${due.startsWith("lewat") ? "text-redink" : "text-ink-soft"}`}>{due}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <TaskDemo tasks={[["Normalisasi tabel 3NF", "Basis Data", C.basdat, "lewat 1 hari"], ["Laporan praktikum uji-t", "Statistika", C.stat, "2 hari lagi"], ["Landing page responsif", "Pemrograman Web", C.web, "2 hari lagi"]]} />
           </ObjectChapter>
 
           <ObjectChapter id="kalender" title="Hari yang padat terlihat duluan" lead="Tenggat, blok belajar yang bisa dijadwalkan otomatis, dan sesi konsultasi. Kamis yang menumpuk langsung kelihatan." href="/daftar" obj={{ src: M("desk-calendar"), loop: ["Idle"], every: ["Flip", 4], tap: "Highlight", tilt: 0.3 }}>

@@ -3,8 +3,9 @@
 // and moved, tasks tick off with a little burst, the heavy Thursday spreads out when asked, a tapped mood
 // moves today's point on the graph, and fireflies scatter from the pointer at night. Transforms only, so
 // they stay cheap; all of it rests under reduced motion.
-import { motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { Icon } from "@/components/Icon";
 
 const C = { basdat: "#3346d3", stat: "#1f6e4c", web: "#b0548a", org: "#c77a12" };
 const SPRING = { type: "spring", stiffness: 380, damping: 30 } as const;
@@ -45,5 +46,69 @@ export function FactNotes({ facts, looks }: { facts: { k: string; d: string }[];
       </dl>
       {drag && <p className="mt-4 text-right font-serif text-sm text-ink-soft">psst, catatannya bisa digeser</p>}
     </>
+  );
+}
+
+/** A little burst of dots from a ticked checkbox. */
+function Burst() {
+  return (
+    <span aria-hidden="true" className="pointer-events-none absolute inset-0">
+      {Array.from({ length: 8 }, (_, i) => {
+        const a = (i / 8) * Math.PI * 2;
+        return (
+          <motion.span
+            key={i}
+            className="absolute left-1/2 top-1/2 -ml-[3px] -mt-[3px] size-1.5 rounded-full"
+            style={{ background: i % 2 ? "var(--mint-deep)" : "var(--stabilo)" }}
+            initial={{ x: 0, y: 0, opacity: 1, scale: 1 }}
+            animate={{ x: Math.cos(a) * 20, y: Math.sin(a) * 20, opacity: 0, scale: 0.4 }}
+            transition={{ duration: 0.55, ease: [0.2, 0.8, 0.3, 1] }}
+          />
+        );
+      })}
+    </span>
+  );
+}
+
+/** The To do list, live: tap a task to tick it off; the count drops, and an empty list cheers. */
+export function TaskDemo({ tasks }: { tasks: [string, string, string, string][] }) {
+  const [done, setDone] = useState<number[]>([]);
+  const left = tasks.length - done.length;
+  return (
+    <div className="neu-raised rounded-2xl p-4">
+      <div className="flex items-center justify-between">
+        <p className="font-medium">{left ? "To do" : "Beres semua!"}</p>
+        <motion.span key={left} initial={{ scale: 1.5 }} animate={{ scale: 1 }} transition={SPRING} className={`rounded-full px-2.5 py-0.5 text-xs tabular-nums ${left ? "neu-inset-sm" : "bg-mint text-mint-deep"}`}>
+          {left}
+        </motion.span>
+      </div>
+      <ul className="mt-3 space-y-2.5">
+        {tasks.map(([t, c, col, due], i) => {
+          const on = done.includes(i);
+          return (
+            <li key={t}>
+              <button
+                type="button"
+                aria-pressed={on}
+                onClick={() => setDone((d) => (on ? d.filter((x) => x !== i) : [...d, i]))}
+                className="neu-raised-sm flex w-full cursor-pointer items-center gap-3 rounded-xl px-3.5 py-3 text-left transition-transform duration-150 hover:-translate-y-px active:neu-pressed"
+              >
+                <span className={`relative grid size-5 shrink-0 place-items-center rounded-full transition-colors ${on ? "bg-mint-deep text-white" : "neu-inset-sm"}`}>
+                  <AnimatePresence>{on && <motion.span key="c" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={SPRING}><Icon name="check" size={12} /></motion.span>}</AnimatePresence>
+                  {on && <Burst />}
+                </span>
+                <span className="h-9 w-1 rounded-full transition-opacity" style={{ background: col, opacity: on ? 0.35 : 1 }} />
+                <span className="min-w-0 flex-1">
+                  <span className={`block truncate text-sm font-medium transition-colors ${on ? "text-ink-soft line-through" : ""}`}>{t}</span>
+                  <span className="block text-xs text-ink-soft">{c}</span>
+                </span>
+                <span className={`text-xs font-medium ${on ? "text-mint-deep" : due.startsWith("lewat") ? "text-redink" : "text-ink-soft"}`}>{on ? "selesai" : due}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="mt-3 text-xs text-ink-soft">Ketuk tugas untuk mencentangnya.</p>
+    </div>
   );
 }
