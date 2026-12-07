@@ -164,3 +164,44 @@ export function WeekDemo() {
     </div>
   );
 }
+
+// Today's mood sets the last point of the graph; Rangkul answers each one.
+const MOODS: [string, string, number, string][] = [
+  ["Cerah", "#f5e663", 20, "Senang dengarnya! Simpan momen ini di jurnal."],
+  ["Tenang", "#bfe6d3", 32, "Hari yang tenang. Pertahankan ritmenya."],
+  ["Biasa saja", "#d6dcee", 50, "Hari biasa juga layak dicatat."],
+  ["Lelah", "#c9cff0", 64, "Istirahat dulu ya, tugasnya bisa menunggu sebentar."],
+  ["Berat", "#efb8a8", 80, "Mau cerita? Rangkul ada di sini."],
+];
+const PTS = [[10, 35], [58, 30], [106, 55], [154, 45], [202, 78], [250, 50]];
+
+/** The mood graph, live: tap today's mood and the last point moves to it, with Rangkul's reply. */
+export function MoodDemo() {
+  const [pick, setPick] = useState(1);
+  const [name, color, y, reply] = MOODS[pick];
+  return (
+    <div className="neu-raised rounded-2xl p-4">
+      <p className="font-medium">Mood 7 hari terakhir</p>
+      <svg viewBox="0 0 300 90" className="mt-3 w-full overflow-visible" role="img" aria-label={`Grafik mood tujuh hari, hari ini ${name}`}>
+        {[15, 35, 55, 75].map((v) => <line key={v} x1="0" x2="300" y1={v} y2={v} stroke="var(--color-line)" />)}
+        <polyline fill="none" stroke="var(--pen)" strokeWidth="2.5" strokeLinejoin="round" points={PTS.map((p) => p.join(",")).join(" ")} />
+        <motion.line x1={250} y1={50} x2={290} initial={false} animate={{ y2: y }} transition={SPRING} stroke="var(--pen)" strokeWidth="2.5" strokeLinecap="round" />
+        {PTS.map(([x, v]) => <circle key={x} cx={x} cy={v} r="4.5" fill="var(--neu-bg)" stroke="var(--pen)" strokeWidth="2" />)}
+        <motion.circle cx={290} initial={false} animate={{ cy: y, fill: color }} transition={SPRING} r="7" stroke="var(--pen)" strokeWidth="2.5" />
+      </svg>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {MOODS.map(([m, c], i) => (
+          <button key={m} type="button" aria-pressed={i === pick} onClick={() => setPick(i)}
+            className={`flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors ${i === pick ? "neu-inset-sm text-pen" : "neu-raised-sm hover:text-pen"}`}>
+            <span className="size-2 rounded-full" style={{ background: c }} />{m}
+          </button>
+        ))}
+      </div>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.p key={pick} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2 }} className="mt-3 font-serif text-[1.05rem] leading-snug text-ink">
+          {reply}
+        </motion.p>
+      </AnimatePresence>
+    </div>
+  );
+}

@@ -4,7 +4,7 @@ import { CrisisCard } from "@/components/CrisisCard";
 import { Icon, type IconName } from "@/components/Icon";
 import { Logo } from "@/components/Logo";
 import { Drift, FlowVideo, ModelView, Reveal, ScrollProgress, SmoothScroll } from "@/components/landing/Motion";
-import { FactNotes, TaskDemo, WeekDemo } from "@/components/landing/Play";
+import { FactNotes, MoodDemo, TaskDemo, WeekDemo } from "@/components/landing/Play";
 import { DISCLAIMER } from "@/lib/data";
 import { ChapterRail, OpeningScene, SlimeDemo, type Chapter } from "@/components/landing/Scene";
 import { buttonVariants } from "@/components/ui/button";
@@ -166,19 +166,7 @@ export default function Landing() {
           </ObjectChapter>
 
           <ObjectChapter flip id="jurnal" title="Jurnal yang hanya kamu baca" lead="Pilih mood, tulis sebanyak atau sesedikit yang kamu mau, lalu lihat grafik tujuh hari terakhirmu." href="/daftar" obj={{ src: M("book"), intro: "Open", loop: ["Flip"], tilt: 0.45 }}>
-            <div className="neu-raised rounded-2xl p-4">
-              <p className="font-medium">Mood 7 hari terakhir</p>
-              <svg viewBox="0 0 300 90" className="mt-3 w-full" role="img" aria-label="Grafik mood: naik turun, terendah hari Kamis">
-                {[15, 35, 55, 75].map((y) => <line key={y} x1="0" x2="300" y1={y} y2={y} stroke="var(--color-line)" />)}
-                <polyline fill="none" stroke="var(--pen)" strokeWidth="2.5" strokeLinejoin="round" points="10,35 58,30 106,55 154,45 202,78 250,50 290,32" />
-                {[[10, 35], [58, 30], [106, 55], [154, 45], [202, 78], [250, 50], [290, 32]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="4.5" fill="var(--neu-bg)" stroke="var(--pen)" strokeWidth="2" />)}
-              </svg>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {[["Cerah", "#f5e663"], ["Tenang", "#bfe6d3"], ["Biasa saja", "#d6dcee"], ["Lelah", "#c9cff0"], ["Berat", "#efb8a8"]].map(([m, c], i) => (
-                  <span key={m} className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ${i === 1 ? "neu-inset-sm text-pen" : "neu-raised-sm"}`}><span className="size-2 rounded-full" style={{ background: c }} />{m}</span>
-                ))}
-              </div>
-            </div>
+            <MoodDemo />
           </ObjectChapter>
 
           <ObjectChapter id="ringkasan" title="Minggumu dalam satu halaman" lead="Tugas selesai, jam belajar, dan mood rata-rata. Kecil, tapi bukti kamu tetap bergerak." href="/daftar" obj={{ src: M("plant-growth"), intro: "Grow_Pop", loop: ["Sway"], every: ["Butterfly_Visit", 9], tap: "Bloom" }}>
