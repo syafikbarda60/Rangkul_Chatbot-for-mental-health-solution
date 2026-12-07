@@ -52,11 +52,12 @@ const SAFETY: { i: IconName; t: string; d: string }[] = [
 ];
 
 
-/** One of Rangkul's 3D objects with its own clips: the intro plays when it scrolls into view, a tap plays one more. */
+/** One of Rangkul's 3D objects with its own clips: the intro plays when it scrolls into view, a tap plays one more,
+ *  and it leans toward your pointer as if it noticed you. */
 function Thing({ o, className }: { o: Obj; className: string }) {
   return (
     <div className={className}>
-      <ModelView src={o.src} label="" loop={o.loop} intro={o.intro} tap={o.tap} every={o.every} tilt={o.tilt ?? 0.2} zoom={o.zoom ?? 1.1} fallback={null} />
+      <ModelView turn src={o.src} label="" loop={o.loop} intro={o.intro} tap={o.tap} every={o.every} tilt={o.tilt ?? 0.2} zoom={o.zoom ?? 1.1} fallback={null} />
     </div>
   );
 }
