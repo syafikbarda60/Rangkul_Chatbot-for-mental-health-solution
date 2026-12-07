@@ -96,6 +96,12 @@ tiles `rounded-3xl`; paper notes 3px. Don't mix a sharp card into a soft group.
 - Scroll is the storyteller on the landing (night falls, the page tears); in the app, motion is
   limited to the slime and 150-300ms state changes.
 - The splash is part of the landing: logo draws, its dot becomes the slime's droplet. Once per session.
+- **The landing answers the visitor** (`components/landing/Play.tsx`): 3D objects lean toward the pointer;
+  the fact notes can be dragged; the demo screens
+  are live (tick a task, "Ratakan bebanku" spreads the heavy day, a tapped mood moves today's point).
+  The hero painting slides with the mouse, each depth further the nearer it is; fireflies come out as
+  night falls and scatter from the pointer.
+  Transforms only, mouse-only where touch would lose its scroll, and still under reduced motion.
 - Everything has a reduced-motion still state. Live WebGL is capped by the viewer's near-observer
   (35% margin), pixel ratio 1.5, 512px shadows: a page shows at most a few live 3D views at once.
 - **Light on slow devices**: everything still plays. On a slow device (`lib/lite.ts`, `html[data-lite]`:
