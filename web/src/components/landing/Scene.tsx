@@ -3,7 +3,7 @@
 // told with Rangkul's own painting and slime. It starts as the splash (logo, droplet, blue hour into
 // day), then scrolling lets night fall, folds the title card away, brings the slime forward to talk,
 // and tears the night open onto the paper page, where a chapter index docks on the left rail.
-import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
 import Link from "next/link";
 import { useDeferredValue, useEffect, useRef, useState } from "react";
 import { feel } from "@/lib/emotion";
@@ -28,16 +28,25 @@ function Pic({ src, mobile, eager, className = "" }: { src: string; mobile?: str
 }
 
 // One depth of the painting: its day and night versions share brush strokes, so they crossfade in register.
-function Depth({ day, night, y, scale, night$, className = "", eager }: {
+function Depth({ day, night, y, scale, night$, pan, className = "", eager }: {
   day: [string, string?]; night: [string, string?, string?]; y: MotionValue<string>; scale?: MotionValue<number>;
-  night$: MotionValue<number>; className?: string; eager?: boolean;
+  night$: MotionValue<number>; pan: Pan; className?: string; eager?: boolean;
 }) {
   return (
     <motion.div aria-hidden="true" style={{ y, scale }} className={`absolute inset-x-0 -top-[5%] h-[110%] will-change-transform ${className}`}>
-      <Pic src={day[0]} mobile={day[1]} eager={eager} />
-      <motion.div style={{ opacity: night$ }} className="absolute inset-0 will-change-[opacity]"><Pic src={night[0]} mobile={night[1]} className={night[2]} /></motion.div>
+      {/* the mouse layer: a little wider than the screen so its edges never show as it slides */}
+      <motion.div style={pan} className="absolute -inset-x-[5%] inset-y-0 will-change-transform">
+        <Pic src={day[0]} mobile={day[1]} eager={eager} />
+        <motion.div style={{ opacity: night$ }} className="absolute inset-0 will-change-[opacity]"><Pic src={night[0]} mobile={night[1]} className={night[2]} /></motion.div>
+      </motion.div>
     </motion.div>
   );
+}
+
+// The painting answers the mouse like a window: each depth slides against the pointer, the nearer the further.
+type Pan = { x: MotionValue<number>; y: MotionValue<number> };
+function usePan(mx: MotionValue<number>, my: MotionValue<number>, px: number): Pan {
+  return { x: useTransform(mx, (v) => v * -px), y: useTransform(my, (v) => v * -px * 0.5) };
 }
 
 const SPARKS = ["left-[38%] top-[52%] size-7", "right-[37%] top-[47%] size-9", "right-[41%] top-[66%] size-5"];
@@ -70,6 +79,15 @@ export function OpeningScene({ chapters }: { chapters: Chapter[] }) {
   const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end end"] });
   const still = useMotionValue(0);
   const p = reduced ? still : scrollYProgress;
+  // The pointer across the screen, -0.5 to 0.5, eased; still on touch screens and under reduced motion.
+  const mx = useSpring(0, { stiffness: 45, damping: 16 }), my = useSpring(0, { stiffness: 45, damping: 16 });
+  useEffect(() => {
+    if (reduced || !matchMedia("(pointer: fine)").matches) return;
+    const on = (e: PointerEvent) => { mx.set(e.clientX / innerWidth - 0.5); my.set(e.clientY / innerHeight - 0.5); };
+    addEventListener("pointermove", on, { passive: true });
+    return () => removeEventListener("pointermove", on);
+  }, [reduced, mx, my]);
+  const skyPan = usePan(mx, my, 10), midPan = usePan(mx, my, 24), frontPan = usePan(mx, my, 48);
   const cardOpacity = useTransform(p, [0.1, 0.34], [1, 0]);
   const cardScale = useTransform(p, [0, 0.34], [1, 0.9]);
   const cardY = useTransform(p, [0, 0.34], [0, -70]);
@@ -128,13 +146,13 @@ export function OpeningScene({ chapters }: { chapters: Chapter[] }) {
     <section ref={track} id="pembuka" aria-labelledby="hero-h" data-phase={phase} className={`opener ${reduced ? "relative" : "relative h-[260vh]"}`}>
       <div className="sticky top-0 h-svh overflow-hidden bg-[#151b2b] text-white">
         {/* the painting in three depths; night falls as you scroll, the front leaves pass the camera */}
-        <Depth eager day={[`${L}sky-day.webp`, `${L}sky-day-mobile.webp`]} night={[`${L}sky-night.webp`, `${L}sky-night-mobile.webp`]} y={skyY} night$={night} />
+        <Depth eager day={[`${L}sky-day.webp`, `${L}sky-day-mobile.webp`]} night={[`${L}sky-night.webp`, `${L}sky-night-mobile.webp`]} y={skyY} night$={night} pan={skyPan} />
         {/* the splash's blue hour, painted with the day sky's strokes, so only the light changes */}
         <div aria-hidden="true" className="op-blue absolute inset-0 z-[1]">
           <Pic eager src="/landing/splash/splash-bg.webp" mobile="/landing/splash/splash-bg-mobile.webp" />
         </div>
         <div className="op-mid absolute inset-0 z-[2]">
-          <Depth day={[`${L}mid.webp`]} night={[`${L}mid-night.webp`]} y={midY} scale={midScale} night$={night} className="max-md:hidden" />
+          <Depth day={[`${L}mid.webp`]} night={[`${L}mid-night.webp`]} y={midY} scale={midScale} night$={night} pan={midPan} className="max-md:hidden" />
         </div>
 
         {mode && (
@@ -175,7 +193,7 @@ export function OpeningScene({ chapters }: { chapters: Chapter[] }) {
         )}
 
         <div className="op-front absolute inset-0 z-[5]">
-          <Depth eager day={[`${L}front.webp`, `${L}front-mobile.webp`]} night={[`${L}front-night.webp`, `${L}front-mobile.webp`, nightTint]} y={frontY} scale={frontScale} night$={night} className="origin-bottom" />
+          <Depth eager day={[`${L}front.webp`, `${L}front-mobile.webp`]} night={[`${L}front-night.webp`, `${L}front-mobile.webp`, nightTint]} y={frontY} scale={frontScale} night$={night} pan={frontPan} className="origin-bottom" />
         </div>
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[6] bg-[url(/landing/shared/grain.webp)] bg-[length:256px] opacity-[0.05]" />
 
