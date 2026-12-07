@@ -3,7 +3,7 @@
 // and moved, tasks tick off with a little burst, the heavy Thursday spreads out when asked, a tapped mood
 // moves today's point on the graph, and fireflies scatter from the pointer at night. Transforms only, so
 // they stay cheap; all of it rests under reduced motion.
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/Icon";
 
@@ -109,6 +109,58 @@ export function TaskDemo({ tasks }: { tasks: [string, string, string, string][] 
         })}
       </ul>
       <p className="mt-3 text-xs text-ink-soft">Ketuk tugas untuk mencentangnya.</p>
+    </div>
+  );
+}
+
+// The demo week: four deadlines pile on Thursday; spread out, the study blocks move to Monday to Wednesday.
+const DAYS = [["Sen", "8 Des"], ["Sel", "9 Des"], ["Rab", "10 Des"], ["Kam", "11 Des"], ["Jum", "12 Des"], ["Sab", "13 Des"], ["Min", "14 Des"]];
+const B = { s1: C.stat, o1: C.org, b1: C.basdat, s2: C.stat, w1: C.web, o2: C.org, b2: C.basdat };
+type Id = keyof typeof B;
+const PILED: Id[][] = [["s1"], [], ["o1"], ["b1", "s2", "w1", "o2"], ["b2"], [], []];
+const SPREAD: Id[][] = [["s1", "b1"], ["s2"], ["o1", "o2"], ["w1"], ["b2"], [], []];
+const BLOCK = 22;
+
+/** The week chart, live: "Ratakan bebanku" slides Thursday's pile out across the week and the badge eases. */
+export function WeekDemo() {
+  const [flat, setFlat] = useState(false);
+  const week = flat ? SPREAD : PILED;
+  return (
+    <div className="neu-raised rounded-2xl p-4">
+      <div className="flex items-center justify-between">
+        <p className="font-medium">Beban 7 hari ke depan</p>
+        <AnimatePresence mode="popLayout" initial={false}>
+          <motion.span key={String(flat)} initial={{ y: -10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 10, opacity: 0 }} transition={SPRING}
+            className={`rounded-md px-2 py-0.5 text-xs font-medium ${flat ? "bg-mint text-mint-deep" : "bg-redink-wash text-redink"}`}>
+            {flat ? "Ringan" : "Berat"}
+          </motion.span>
+        </AnimatePresence>
+      </div>
+      <LayoutGroup>
+        <div role="img" aria-label={DAYS.map(([l, d], i) => `${l} ${d}: ${week[i].length} tugas`).join(", ")} className="mt-3 grid grid-cols-7 gap-1.5 sm:gap-2.5">
+          {DAYS.map(([label, date], i) => {
+            const heavy = week[i].length >= 3;
+            return (
+              <div key={label} className="neu-inset-sm flex flex-col rounded-2xl px-1 pb-2 pt-2 sm:px-1.5">
+                <div className="flex flex-col-reverse gap-1" style={{ height: 4 * (BLOCK + 4) }}>
+                  {week[i].map((id) => (
+                    <motion.div key={id} layoutId={id} transition={SPRING} className="rounded-lg shadow-[2px_2px_5px_var(--neu-lo),-1px_-1px_3px_var(--neu-hi)]" style={{ height: BLOCK, background: B[id] }} />
+                  ))}
+                </div>
+                <div className="mt-2 text-center leading-tight">
+                  <div className={`mx-auto w-fit rounded-md px-1.5 text-xs font-medium transition-colors sm:text-sm ${heavy ? "text-redink" : ""} ${i === 0 ? "bg-stabilo" : ""}`}>{label}</div>
+                  <div className="text-[0.7rem] text-ink-soft sm:text-xs">{date}</div>
+                  <div className={`mt-0.5 text-[0.65rem] font-medium text-redink transition-opacity sm:text-xs ${heavy ? "" : "opacity-0"}`}>padat</div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </LayoutGroup>
+      <button type="button" onClick={() => setFlat((f) => !f)} aria-pressed={flat}
+        className={`mt-3 inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${flat ? "neu-raised-sm text-ink" : "bg-pen text-white hover:bg-pen-deep"}`}>
+        <Icon name={flat ? "left" : "spark"} size={14} /> {flat ? "Kembalikan" : "Ratakan bebanku"}
+      </button>
     </div>
   );
 }

@@ -4,11 +4,10 @@ import { CrisisCard } from "@/components/CrisisCard";
 import { Icon, type IconName } from "@/components/Icon";
 import { Logo } from "@/components/Logo";
 import { Drift, FlowVideo, ModelView, Reveal, ScrollProgress, SmoothScroll } from "@/components/landing/Motion";
-import { FactNotes, TaskDemo } from "@/components/landing/Play";
+import { FactNotes, TaskDemo, WeekDemo } from "@/components/landing/Play";
 import { DISCLAIMER } from "@/lib/data";
 import { ChapterRail, OpeningScene, SlimeDemo, type Chapter } from "@/components/landing/Scene";
 import { buttonVariants } from "@/components/ui/button";
-import { WeekChart, type ChartDay } from "@/components/WeekChart";
 
 export const metadata: Metadata = {
   other: { "page-type": "software", "site-kind": "software" },
@@ -27,12 +26,8 @@ const CHAPTERS: Chapter[] = [
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII"];
 const no = (id: string) => ROMAN[CHAPTERS.findIndex((c) => c.id === id)];
 
-// The demo week: Thursday piles up, which is exactly what Rangkul notices.
-const C = { basdat: "#3346d3", stat: "#1f6e4c", web: "#b0548a", org: "#c77a12" };
-const WEEK: ChartDay[] = [
-  ["Sen", "8 Des", [C.stat]], ["Sel", "9 Des", []], ["Rab", "10 Des", [C.org]], ["Kam", "11 Des", [C.basdat, C.stat, C.web, C.org]],
-  ["Jum", "12 Des", [C.basdat]], ["Sab", "13 Des", []], ["Min", "14 Des", []],
-].map(([label, date, blocks], i) => ({ key: label as string, label: label as string, date: date as string, today: i === 0, items: (blocks as string[]).map((color) => ({ title: "Tugas", color })) }));
+// Course colours, the same the app uses.
+const C = { basdat: "#3346d3", stat: "#1f6e4c", web: "#b0548a" };
 
 const M = (n: string) => `/models/${n}.glb`;
 type Obj = { src: string; loop?: string[]; intro?: string; tap?: string; every?: [string, number]; tilt?: number; zoom?: number };
@@ -167,10 +162,7 @@ export default function Landing() {
           </ObjectChapter>
 
           <ObjectChapter id="kalender" title="Hari yang padat terlihat duluan" lead="Tenggat, blok belajar yang bisa dijadwalkan otomatis, dan sesi konsultasi. Kamis yang menumpuk langsung kelihatan." href="/daftar" obj={{ src: M("desk-calendar"), loop: ["Idle"], every: ["Flip", 4], tap: "Highlight", tilt: 0.3 }}>
-            <div className="neu-raised rounded-2xl p-4">
-              <div className="flex items-center justify-between"><p className="font-medium">Beban 7 hari ke depan</p><span className="rounded-md bg-redink-wash px-2 py-0.5 text-xs font-medium text-redink">Berat</span></div>
-              <div className="mt-3"><WeekChart days={WEEK} compact /></div>
-            </div>
+            <WeekDemo />
           </ObjectChapter>
 
           <ObjectChapter flip id="jurnal" title="Jurnal yang hanya kamu baca" lead="Pilih mood, tulis sebanyak atau sesedikit yang kamu mau, lalu lihat grafik tujuh hari terakhirmu." href="/daftar" obj={{ src: M("book"), intro: "Open", loop: ["Flip"], tilt: 0.45 }}>
