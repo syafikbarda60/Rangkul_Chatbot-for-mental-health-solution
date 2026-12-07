@@ -9,6 +9,7 @@ import { useDeferredValue, useEffect, useRef, useState } from "react";
 import { feel } from "@/lib/emotion";
 import { Slime } from "../Slime";
 import { ModelView } from "./Motion";
+import { Fireflies } from "./Play";
 import { buttonVariants } from "../ui/button";
 
 export interface Chapter { id: string; label: string }
@@ -154,6 +155,7 @@ export function OpeningScene({ chapters }: { chapters: Chapter[] }) {
         <div className="op-mid absolute inset-0 z-[2]">
           <Depth day={[`${L}mid.webp`]} night={[`${L}mid-night.webp`]} y={midY} scale={midScale} night$={night} pan={midPan} className="max-md:hidden" />
         </div>
+        <Fireflies night={night} />
 
         {mode && (
           <motion.div aria-hidden="true" style={{ scale: slimeScale, y: slimeY, "--k": side } as never} className="absolute inset-0 z-[3] origin-[50%_80%] will-change-transform">

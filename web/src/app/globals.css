@@ -301,3 +301,6 @@ html[data-scrollbar]::-webkit-scrollbar { display: none; }
 /* Landing chapters below the fold: the browser skips laying out and painting them (and fetching their
    background art) until they scroll near; the remembered size keeps the scrollbar steady. */
 @utility offscreen-skip { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+
+/* Fireflies over the evening hero (landing/Play Fireflies). */
+.firefly { position: absolute; left: 0; top: 0; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #fff7b8; box-shadow: 0 0 6px 2px rgb(245 230 99 / 0.8), 0 0 20px 7px rgb(245 230 99 / 0.3); will-change: transform, opacity; }

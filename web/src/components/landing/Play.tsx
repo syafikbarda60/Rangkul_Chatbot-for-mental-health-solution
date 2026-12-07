@@ -3,7 +3,7 @@
 // and moved, tasks tick off with a little burst, the heavy Thursday spreads out when asked, a tapped mood
 // moves today's point on the graph, and fireflies scatter from the pointer at night. Transforms only, so
 // they stay cheap; all of it rests under reduced motion.
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, LayoutGroup, motion, useReducedMotion, type MotionValue } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/Icon";
 
@@ -203,5 +203,46 @@ export function MoodDemo() {
         </motion.p>
       </AnimatePresence>
     </div>
+  );
+}
+
+/** Fireflies over the evening garden: they fade in as night falls, wander, twinkle, and scatter from the
+ *  pointer (or a finger), drifting back once it passes. DOM dots moved by transform, one loop, only while the
+ *  hero is on screen and dark. */
+export function Fireflies({ night, count = 16 }: { night: MotionValue<number>; count?: number }) {
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = box.current;
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const flies = [...el.children] as HTMLElement[];
+    const seeds = flies.map((_, i) => ({ bx: 0.06 + Math.random() * 0.88, by: 0.3 + Math.random() * 0.55, ph: i * 1.7, ox: 0, oy: 0, vx: 0, vy: 0 }));
+    let mx = -1e4, my = -1e4, raf = 0, vis = false;
+    const want = () => vis && night.get() > 0.03;
+    const frame = (t: number) => {
+      if (!want()) { raf = 0; return; }
+      const w = el.clientWidth, h = el.clientHeight;
+      seeds.forEach((s, i) => {
+        const wx = s.bx * w + Math.sin(t / 1900 + s.ph) * 30, wy = s.by * h + Math.cos(t / 2300 + s.ph * 1.3) * 20;
+        const dx = wx + s.ox - mx, dy = wy + s.oy - my, d = Math.hypot(dx, dy);
+        if (d < 160 && d > 0.1) { const f = ((160 - d) / 160) * 2.4; s.vx += (dx / d) * f; s.vy += (dy / d) * f; }
+        s.vx = (s.vx - s.ox * 0.012) * 0.9; s.vy = (s.vy - s.oy * 0.012) * 0.9; // spring home, with drag
+        s.ox += s.vx; s.oy += s.vy;
+        flies[i].style.transform = `translate3d(${(wx + s.ox).toFixed(1)}px, ${(wy + s.oy).toFixed(1)}px, 0)`;
+        flies[i].style.opacity = (0.45 + 0.55 * Math.abs(Math.sin(t / 900 + s.ph * 2))).toFixed(2);
+      });
+      raf = requestAnimationFrame(frame);
+    };
+    const kick = () => { if (!raf && want()) raf = requestAnimationFrame(frame); };
+    const onMove = (e: PointerEvent) => { const r = el.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; };
+    const io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; kick(); });
+    io.observe(el);
+    const off = night.on("change", kick);
+    addEventListener("pointermove", onMove, { passive: true });
+    return () => { io.disconnect(); off(); removeEventListener("pointermove", onMove); cancelAnimationFrame(raf); };
+  }, [night]);
+  return (
+    <motion.div ref={box} aria-hidden="true" style={{ opacity: night }} className="pointer-events-none absolute inset-0 z-[4] overflow-hidden">
+      {Array.from({ length: count }, (_, i) => <span key={i} className="firefly" />)}
+    </motion.div>
   );
 }
