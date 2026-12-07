@@ -4,6 +4,7 @@ import { CrisisCard } from "@/components/CrisisCard";
 import { Icon, type IconName } from "@/components/Icon";
 import { Logo } from "@/components/Logo";
 import { Drift, FlowVideo, ModelView, Reveal, ScrollProgress, SmoothScroll } from "@/components/landing/Motion";
+import { FactNotes } from "@/components/landing/Play";
 import { DISCLAIMER } from "@/lib/data";
 import { ChapterRail, OpeningScene, SlimeDemo, type Chapter } from "@/components/landing/Scene";
 import { buttonVariants } from "@/components/ui/button";
@@ -147,15 +148,7 @@ export default function Landing() {
 
         <div id="isi-bab" className="paper lg:pl-52">
           <section aria-label="Rangkul dalam angka" className="offscreen-skip wrap pb-10 pt-6">
-            <dl className="grid grid-cols-2 gap-x-4 gap-y-6 pt-4 lg:grid-cols-4 lg:gap-x-8">
-              {FACTS.map((f, i) => (
-                <div key={f.k} className={`relative rounded-[3px] px-5 pb-5 pt-6 shadow-[2px_8px_18px_rgb(110_95_75/0.22)] transition-transform duration-300 hover:rotate-0 ${NOTE[i]}`}>
-                  <span aria-hidden="true" className="absolute -top-2.5 left-1/2 h-5 w-16 -translate-x-1/2 -rotate-3 bg-white/55 shadow-sm" />
-                  <dt className="font-serif text-[2.2rem] leading-none text-ink">{f.k}</dt>
-                  <dd className="mt-2 text-sm leading-snug text-ink/75">{f.d}</dd>
-                </div>
-              ))}
-            </dl>
+            <FactNotes facts={FACTS} looks={NOTE} />
           </section>
 
           {/* I. The slime reads a feeling as it is typed: the same reading the curhat page uses */}
