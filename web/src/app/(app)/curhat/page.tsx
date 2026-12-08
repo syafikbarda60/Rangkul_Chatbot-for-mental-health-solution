@@ -20,8 +20,8 @@ import { Textarea } from "@/components/ui/textarea";
 
 const RESUME_MS = 2 * 36e5; // PRD 5.3: continue a session if its last message is under 2 hours old
 const MAX_LEN = 1000;
-// The round buttons of the chat's top bar.
-const round = "neu-raised-sm grid size-10 shrink-0 place-items-center rounded-full transition-transform active:neu-pressed hover:-translate-y-px";
+// The plain icon buttons of the chat's top bar, as in a phone's chat app.
+const plain = "grid size-10 shrink-0 place-items-center rounded-full text-ink-soft transition-colors hover:bg-ink/5 active:bg-ink/10";
 const dayLabel = (d: string) => sameDay(d, new Date()) ? "Hari ini" : sameDay(d, new Date(Date.now() - 864e5)) ? "Kemarin" : fmtDayLong(d);
 
 export default function Curhat() {
@@ -185,20 +185,21 @@ export default function Curhat() {
     <div className="-mb-8 grid h-[calc(100dvh-10.5rem)] gap-5 lg:-mb-6 lg:h-[calc(100dvh-3.75rem)] xl:grid-cols-[1fr_300px] 2xl:grid-cols-[240px_1fr_300px]">
       <aside className="hidden min-h-0 p-1 2xl:block">{sessionList}</aside>
 
-      {/* On a phone the conversation is its own room, like any chat app: full screen over the app's bars. */}
-      <section className={`${panel} flex min-h-0 flex-col overflow-hidden max-lg:bg-background max-lg:paper max-lg:fixed max-lg:inset-0 max-lg:z-40 max-lg:rounded-none max-lg:shadow-none`} aria-label="Percakapan">
-        <header className="flex items-center gap-2 px-3 pb-2.5 pt-[max(0.75rem,env(safe-area-inset-top))] shadow-[0_6px_10px_-8px_var(--neu-lo)] sm:px-4">
-          <Link href="/dashboard" className={`${round} lg:hidden`} aria-label="Kembali ke dashboard"><Icon name="left" size={18} /></Link>
-          <button onClick={() => setListOpen(true)} className={`${round} max-lg:hidden 2xl:hidden`} aria-label="Riwayat percakapan"><Icon name="menu" size={18} /></button>
-          <div className="min-w-0 flex-1 text-center">
-            <h1 className="truncate font-display text-base font-medium leading-tight sm:text-lg">Rangkul</h1>
-            <p className="flex items-center justify-center gap-1.5 truncate text-xs text-ink-soft" aria-live="polite">
-              <span className={`size-1.5 shrink-0 rounded-full ${lock ? "bg-redink" : "bg-mint-deep"}`} />{status}
-            </p>
+      {/* A WhatsApp-like room: on a phone it is full screen over the app's bars, like any chat app. */}
+      <section className={`${panel} flex min-h-0 flex-col overflow-hidden max-lg:fixed max-lg:inset-0 max-lg:z-40 max-lg:rounded-none max-lg:shadow-none`} aria-label="Percakapan">
+        <header className="z-10 flex items-center gap-1 bg-background px-2 pb-2 pt-[max(0.5rem,env(safe-area-inset-top))] shadow-[0_1px_3px_rgb(0_0_0/0.08)] sm:px-3">
+          <Link href="/dashboard" className={`${plain} lg:hidden`} aria-label="Kembali ke dashboard"><Icon name="left" size={22} /></Link>
+          <button onClick={() => setListOpen(true)} className={`${plain} max-lg:hidden 2xl:hidden`} aria-label="Riwayat percakapan"><Icon name="menu" size={20} /></button>
+          {/* the contact photo: Rangkul's face, which changes with how the conversation feels */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- a tiny still that swaps with the mood */}
+          <span className="size-10 shrink-0 overflow-hidden rounded-full bg-pen-wash"><img src={`/landing/slime/stills/${mood.toLowerCase().replaceAll("_", "-")}.webp`} alt="" className="size-full translate-y-[6%] scale-[1.7] object-cover" /></span>
+          <div className="ml-1.5 min-w-0 flex-1">
+            <h1 className="truncate text-base font-semibold leading-tight">Rangkul</h1>
+            <p className={`truncate text-xs ${lock ? "text-redink" : typing || draft ? "text-pen" : "text-ink-soft"}`} aria-live="polite">{status}</p>
           </div>
-          <button onClick={() => setListOpen(true)} className={`${round} lg:hidden`} aria-label="Riwayat percakapan"><Icon name="clock" size={18} /></button>
-          {active?.status === "open" && !lock && <button onClick={finish} className={round} aria-label="Akhiri sesi, mulai percakapan baru" title="Percakapan baru"><Icon name="edit" size={18} /></button>}
-          <Link href="/bantuan" className={`${round} text-redink`} aria-label="Butuh bantuan sekarang"><Icon name="phone" size={18} /></Link>
+          <button onClick={() => setListOpen(true)} className={`${plain} lg:hidden`} aria-label="Riwayat percakapan"><Icon name="clock" size={20} /></button>
+          {active?.status === "open" && !lock && <button onClick={finish} className={plain} aria-label="Akhiri sesi, mulai percakapan baru" title="Percakapan baru"><Icon name="edit" size={20} /></button>}
+          <Link href="/bantuan" className={`${plain} text-redink`} aria-label="Butuh bantuan sekarang"><Icon name="phone" size={20} /></Link>
         </header>
 
         <div className="no-scrollbar flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-4 sm:px-6" aria-live="polite">
