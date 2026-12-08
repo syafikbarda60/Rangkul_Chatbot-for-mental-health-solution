@@ -251,8 +251,8 @@ export default function Curhat() {
             );
           })}
           {typing && (
-            <div className="flex" role="status">
-              <div className="neu-raised-sm flex gap-1 rounded-3xl rounded-bl-lg px-4 py-3.5" aria-label="Rangkul sedang mengetik">
+            <div className="flex pt-3" role="status">
+              <div className="bubble bubble-in flex gap-1 rounded-tl-none bg-white !py-3.5" aria-label="Rangkul sedang mengetik">
                 {[0, 1, 2].map((i) => <span key={i} className="typing-dot size-2 rounded-full bg-ink-soft" style={{ animationDelay: `${i * 0.2}s` }} />)}
               </div>
             </div>
