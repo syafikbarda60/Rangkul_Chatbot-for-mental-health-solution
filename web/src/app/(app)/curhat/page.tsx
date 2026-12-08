@@ -277,15 +277,17 @@ export default function Curhat() {
             </div>
           </div>
         ) : active?.status === "open" && (
-          <div className="px-3 pb-4 pt-3 shadow-[0_-6px_10px_-8px_var(--neu-lo)] sm:px-5">
+          <div className="px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 sm:px-5">
             {!typing && (
-              <div className="mb-3 flex flex-wrap gap-2 pt-1">
+              <div className="no-scrollbar -mx-3 mb-2 flex gap-2 overflow-x-auto px-3 py-1.5 sm:-mx-5 sm:px-5">
                 {replies.map((r) => (
-                  <button key={r} onClick={() => send(r)} className="rounded-full neu-raised-sm px-3.5 py-1.5 text-sm font-medium text-ink-soft transition-transform hover:-translate-y-px hover:text-pen active:neu-pressed">{r}</button>
+                  <button key={r} onClick={() => send(r)} className="shrink-0 rounded-full neu-raised-sm px-3.5 py-1.5 text-sm font-medium text-ink-soft transition-transform hover:-translate-y-px hover:text-pen active:neu-pressed">{r}</button>
                 ))}
               </div>
             )}
-            <form onSubmit={(e) => { e.preventDefault(); send(text); }} className="flex items-end gap-3">
+            <form onSubmit={(e) => { e.preventDefault(); send(text); }} className="flex items-end gap-2">
+              {/* Rangkul sits beside what you write and reads it as you type (beside the chat on wide screens). */}
+              <span className="-mb-1 size-14 shrink-0 xl:hidden" aria-hidden="true"><Slime mood={mood} greet={false} zoom={1.3} lift={0.06} /></span>
               <Textarea
                 value={text}
                 onChange={(e) => setText(e.target.value)}
@@ -294,10 +296,10 @@ export default function Curhat() {
                 maxLength={MAX_LEN}
                 placeholder="Tulis apa yang kamu rasakan..."
                 aria-label="Pesan"
-                className="max-h-36 min-h-12 flex-1 resize-none rounded-2xl"
+                className="field-sizing-content max-h-36 min-h-12 flex-1 resize-none rounded-3xl px-4 py-3"
               />
-              <Button size="icon-lg" disabled={!text.trim() || typing} aria-label="Kirim">
-                <Icon name="send" />
+              <Button size="icon-lg" disabled={!text.trim() || typing} aria-label="Kirim" className="rounded-full">
+                <Icon name="up" />
               </Button>
             </form>
           </div>
