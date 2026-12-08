@@ -3,12 +3,11 @@ import Link from "next/link";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { CrisisCard } from "@/components/CrisisCard";
 import { Icon } from "@/components/Icon";
-import { LogoMark } from "@/components/Logo";
 import { NearbyHelp } from "@/components/NearbyHelp";
 import { Slime } from "@/components/Slime";
 import { feel, NEUTRAL, type SlimeMood } from "@/lib/emotion";
 import { panel } from "@/components/kit";
-import { fmtDate, fmtDayShort, fmtTime } from "@/lib/format";
+import { fmtDate, fmtDayLong, fmtDayShort, fmtTime, sameDay } from "@/lib/format";
 import { DISCLAIMER } from "@/lib/data";
 import { greetingFor, QUICK_REPLIES, respond, stressLevel, summarize } from "@/lib/mock-ai";
 import { LOCK_MS, lockedUntil } from "@/lib/safety";
@@ -23,6 +22,7 @@ const RESUME_MS = 2 * 36e5; // PRD 5.3: continue a session if its last message i
 const MAX_LEN = 1000;
 // The round buttons of the chat's top bar.
 const round = "neu-raised-sm grid size-10 shrink-0 place-items-center rounded-full transition-transform active:neu-pressed hover:-translate-y-px";
+const dayLabel = (d: string) => sameDay(d, new Date()) ? "Hari ini" : sameDay(d, new Date(Date.now() - 864e5)) ? "Kemarin" : fmtDayLong(d);
 
 export default function Curhat() {
   const { sessions, tasks, blocks, courses, user, chatLockUntil, ready } = useRangkul();
@@ -200,12 +200,16 @@ export default function Curhat() {
           <Link href="/bantuan" className={`${round} text-redink`} aria-label="Butuh bantuan sekarang"><Icon name="phone" size={18} /></Link>
         </header>
 
-        <div className="no-scrollbar flex-1 space-y-4 overflow-y-auto px-4 py-5 sm:px-6" aria-live="polite">
-          {active?.messages.map((m) => (
-            <div key={m.id} className={m.role === "user" ? "flex justify-end" : "flex gap-2.5"}>
-              {m.role === "assistant" && <span className="mt-1 shrink-0"><LogoMark size={26} /></span>}
-              <div className={`max-w-[85%] sm:max-w-[75%] ${m.card ? "w-full" : ""}`}>
-                <div className={`whitespace-pre-wrap rounded-2xl px-4 py-2.5 leading-relaxed ${m.role === "user" ? "rounded-br-md bg-pen text-white neu-tint" : "rounded-tl-md neu-raised-sm"}`}>
+        <div className="no-scrollbar flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-4 sm:px-6" aria-live="polite">
+          <p className="mx-auto max-w-xs text-center text-[0.7rem] leading-snug text-ink-soft">Bukan tenaga profesional, jembatan ke bantuan profesional. Isi percakapan terenkripsi.</p>
+          {active?.messages.map((m, i) => (
+            <div key={m.id}>
+              {(i === 0 || !sameDay(m.createdAt, active.messages[i - 1].createdAt)) && (
+                <div className="my-3 flex items-center gap-3 text-xs text-ink-soft"><span className="h-px flex-1 bg-line" />{dayLabel(m.createdAt)}<span className="h-px flex-1 bg-line" /></div>
+              )}
+            <div className={m.role === "user" ? "flex justify-end" : "flex"}>
+              <div className={`max-w-[82%] sm:max-w-[72%] ${m.card ? "w-full" : ""}`}>
+                <div className={`whitespace-pre-wrap rounded-3xl px-4 py-2.5 leading-relaxed ${m.role === "user" ? "rounded-br-lg bg-pen text-white neu-tint" : "rounded-bl-lg neu-raised-sm"}`}>
                   {m.text}
                 </div>
                 {m.card?.type === "crisis" && <div className="mt-2 space-y-3"><CrisisCard /><NearbyHelp campus={user?.campus} /></div>}
@@ -233,11 +237,11 @@ export default function Curhat() {
                 <p className={`mt-1 px-2 text-[0.7rem] text-ink-soft ${m.role === "user" ? "text-right" : ""}`}>{fmtTime(m.createdAt)}</p>
               </div>
             </div>
+            </div>
           ))}
           {typing && (
-            <div className="flex items-center gap-2.5" role="status">
-              <LogoMark size={26} />
-              <div className="neu-raised-sm flex gap-1 rounded-2xl rounded-tl-md px-4 py-3.5" aria-label="Rangkul sedang mengetik">
+            <div className="flex" role="status">
+              <div className="neu-raised-sm flex gap-1 rounded-3xl rounded-bl-lg px-4 py-3.5" aria-label="Rangkul sedang mengetik">
                 {[0, 1, 2].map((i) => <span key={i} className="typing-dot size-2 rounded-full bg-ink-soft" style={{ animationDelay: `${i * 0.2}s` }} />)}
               </div>
             </div>
