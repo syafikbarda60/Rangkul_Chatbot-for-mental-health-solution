@@ -274,8 +274,8 @@ export default function Curhat() {
         </div>
 
         {lock ? (
-          <div className="px-3 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-6px_10px_-8px_var(--neu-lo)] sm:px-5" role="status">
-            <div className="rounded-2xl bg-redink-wash p-4">
+          <div className="px-3 pb-[max(1rem,env(safe-area-inset-bottom))] pt-2 sm:px-5" role="status">
+            <div className="rounded-2xl bg-redink-wash p-4 shadow-sm">
               <p className="flex items-center gap-2 font-medium text-redink"><Icon name="lock" size={18} /> Percakapan dijeda demi keamananmu</p>
               <p className="mt-1 text-sm text-ink/80">
                 Yang kamu rasakan sekarang perlu didampingi manusia, bukan AI. Hubungi layanan di atas atau cari bantuan terdekat.
