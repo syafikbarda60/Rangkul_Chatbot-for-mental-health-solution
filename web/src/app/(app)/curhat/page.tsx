@@ -258,7 +258,7 @@ export default function Curhat() {
             </div>
           )}
           {level >= 7 && active?.status === "open" && !active.reportedAt && (
-            <div className="neu-raised-sm rounded-2xl p-4 xl:hidden">
+            <div className="mt-3 rounded-xl bg-white p-4 shadow-sm xl:hidden">
               <p className="font-medium text-redink">Kedengarannya sangat berat. Mau konselor menghubungimu?</p>
               <div className="mt-2 flex flex-wrap gap-2">
                 <Button size="sm" variant="destructive" onClick={report}>Kabari konselor</Button>
@@ -266,9 +266,9 @@ export default function Curhat() {
               </div>
             </div>
           )}
-          {active?.reportedAt && <p className="neu-inset-sm rounded-2xl px-4 py-2.5 text-center text-sm text-mint-deep xl:hidden">Konselor sudah dikabari dan akan meninjau.</p>}
+          {active?.reportedAt && <p className="mx-auto mt-3 w-fit rounded-lg bg-white/90 px-3 py-1.5 text-center text-xs text-mint-deep shadow-sm xl:hidden">Konselor sudah dikabari dan akan meninjau.</p>}
           {active?.status === "closed" && (
-            <p className="rounded-2xl neu-inset-sm px-4 py-3 text-center text-sm text-ink-soft">Sesi ini sudah selesai. {active.summary}</p>
+            <p className="mx-auto mt-3 max-w-sm rounded-lg bg-white/90 px-3 py-2 text-center text-xs text-ink-soft shadow-sm">Sesi ini sudah selesai. {active.summary}</p>
           )}
           <div ref={endRef} />
         </div>
