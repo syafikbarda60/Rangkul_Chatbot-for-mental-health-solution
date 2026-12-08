@@ -185,7 +185,8 @@ export default function Curhat() {
     <div className="-mb-8 grid h-[calc(100dvh-10.5rem)] gap-5 lg:-mb-6 lg:h-[calc(100dvh-3.75rem)] xl:grid-cols-[1fr_300px] 2xl:grid-cols-[240px_1fr_300px]">
       <aside className="hidden min-h-0 p-1 2xl:block">{sessionList}</aside>
 
-      <section className={`${panel} flex min-h-0 flex-col overflow-hidden`} aria-label="Percakapan">
+      {/* On a phone the conversation is its own room, like any chat app: full screen over the app's bars. */}
+      <section className={`${panel} flex min-h-0 flex-col overflow-hidden max-lg:bg-background max-lg:paper max-lg:fixed max-lg:inset-0 max-lg:z-40 max-lg:rounded-none max-lg:shadow-none`} aria-label="Percakapan">
         <header className="flex items-center gap-2 px-3 pb-2.5 pt-[max(0.75rem,env(safe-area-inset-top))] shadow-[0_6px_10px_-8px_var(--neu-lo)] sm:px-4">
           <Link href="/dashboard" className={`${round} lg:hidden`} aria-label="Kembali ke dashboard"><Icon name="left" size={18} /></Link>
           <button onClick={() => setListOpen(true)} className={`${round} max-lg:hidden 2xl:hidden`} aria-label="Riwayat percakapan"><Icon name="menu" size={18} /></button>
@@ -263,7 +264,7 @@ export default function Curhat() {
         </div>
 
         {lock ? (
-          <div className="px-3 pb-4 pt-3 shadow-[0_-6px_10px_-8px_var(--neu-lo)] sm:px-5" role="status">
+          <div className="px-3 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-6px_10px_-8px_var(--neu-lo)] sm:px-5" role="status">
             <div className="rounded-2xl bg-redink-wash p-4">
               <p className="flex items-center gap-2 font-medium text-redink"><Icon name="lock" size={18} /> Percakapan dijeda demi keamananmu</p>
               <p className="mt-1 text-sm text-ink/80">
