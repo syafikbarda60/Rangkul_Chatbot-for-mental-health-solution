@@ -16,7 +16,6 @@ import type { ChatMessage, ChatSession } from "@/lib/types";
 import { weekLoad } from "@/lib/workload";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
-import { Textarea } from "@/components/ui/textarea";
 
 const RESUME_MS = 2 * 36e5; // PRD 5.3: continue a session if its last message is under 2 hours old
 const MAX_LEN = 1000;
@@ -288,7 +287,7 @@ export default function Curhat() {
             </div>
           </div>
         ) : active?.status === "open" && (
-          <div className="px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 sm:px-5">
+          <div className="px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-3">
             {!typing && (
               <div className="no-scrollbar -mx-2 flex gap-2 overflow-x-auto px-2 pb-2 pt-1 sm:-mx-3 sm:px-3">
                 {replies.map((r) => (
@@ -296,10 +295,8 @@ export default function Curhat() {
                 ))}
               </div>
             )}
-            <form onSubmit={(e) => { e.preventDefault(); send(text); }} className="flex items-end gap-2">
-              {/* Rangkul sits beside what you write and reads it as you type (beside the chat on wide screens). */}
-              <span className="-mb-1 size-14 shrink-0 xl:hidden" aria-hidden="true"><Slime mood={mood} greet={false} zoom={1.3} lift={0.06} /></span>
-              <Textarea
+            <form onSubmit={(e) => { e.preventDefault(); send(text); }} className="flex items-end gap-1.5">
+              <textarea
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(text); } }}
@@ -307,11 +304,11 @@ export default function Curhat() {
                 maxLength={MAX_LEN}
                 placeholder="Tulis apa yang kamu rasakan..."
                 aria-label="Pesan"
-                className="field-sizing-content max-h-36 min-h-12 flex-1 resize-none rounded-3xl px-4 py-3"
+                className="field-sizing-content max-h-36 min-h-12 min-w-0 flex-1 resize-none rounded-3xl bg-white px-4 py-3 text-[0.95rem] leading-snug shadow-[0_1px_1px_rgb(0_0_0/0.12)] outline-none placeholder:text-ink-soft focus-visible:ring-2 focus-visible:ring-pen/40"
               />
-              <Button size="icon-lg" disabled={!text.trim() || typing} aria-label="Kirim" className="rounded-full">
-                <Icon name="up" />
-              </Button>
+              <button disabled={!text.trim() || typing} aria-label="Kirim" className="grid size-12 shrink-0 place-items-center rounded-full bg-pen text-white shadow-[0_1px_2px_rgb(0_0_0/0.2)] transition-[opacity,transform] active:scale-95 disabled:opacity-60">
+                <Icon name="send" size={20} />
+              </button>
             </form>
           </div>
         )}
