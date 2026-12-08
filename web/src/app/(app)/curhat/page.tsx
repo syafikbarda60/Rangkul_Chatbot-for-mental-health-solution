@@ -290,9 +290,9 @@ export default function Curhat() {
         ) : active?.status === "open" && (
           <div className="px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 sm:px-5">
             {!typing && (
-              <div className="no-scrollbar -mx-3 mb-2 flex gap-2 overflow-x-auto px-3 py-1.5 sm:-mx-5 sm:px-5">
+              <div className="no-scrollbar -mx-2 flex gap-2 overflow-x-auto px-2 pb-2 pt-1 sm:-mx-3 sm:px-3">
                 {replies.map((r) => (
-                  <button key={r} onClick={() => send(r)} className="shrink-0 rounded-full neu-raised-sm px-3.5 py-1.5 text-sm font-medium text-ink-soft transition-transform hover:-translate-y-px hover:text-pen active:neu-pressed">{r}</button>
+                  <button key={r} onClick={() => send(r)} className="shrink-0 rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-pen shadow-[0_1px_1px_rgb(0_0_0/0.12)] transition-colors hover:bg-pen-wash">{r}</button>
                 ))}
               </div>
             )}
