@@ -21,6 +21,8 @@ import { Textarea } from "@/components/ui/textarea";
 
 const RESUME_MS = 2 * 36e5; // PRD 5.3: continue a session if its last message is under 2 hours old
 const MAX_LEN = 1000;
+// The round buttons of the chat's top bar.
+const round = "neu-raised-sm grid size-10 shrink-0 place-items-center rounded-full transition-transform active:neu-pressed hover:-translate-y-px";
 
 export default function Curhat() {
   const { sessions, tasks, blocks, courses, user, chatLockUntil, ready } = useRangkul();
@@ -61,6 +63,8 @@ export default function Curhat() {
     : typing ? "Sebentar, aku pikirkan dulu..."
     : lastUser ? felt.line : "Hai, aku Rangkul. Cerita apa saja boleh.";
   const heard = draft ? live.heard : felt.heard;
+  // Under the name in the top bar, like a chat app's "online" line.
+  const status = lock ? "dijeda demi keamananmu" : typing ? "sedang mengetik..." : draft ? "membaca..." : "mendengarkan";
 
   function newSession(): string {
     const id = uid();
@@ -182,15 +186,18 @@ export default function Curhat() {
       <aside className="hidden min-h-0 p-1 2xl:block">{sessionList}</aside>
 
       <section className={`${panel} flex min-h-0 flex-col overflow-hidden`} aria-label="Percakapan">
-        <header className="flex items-center gap-3 px-4 py-3.5 shadow-[0_6px_10px_-8px_var(--neu-lo)] sm:px-5">
-          <Button variant="ghost" size="icon-sm" onClick={() => setListOpen(true)} className="2xl:hidden" aria-label="Riwayat percakapan"><Icon name="menu" /></Button>
-          <span className="neu-inset-sm size-14 shrink-0 overflow-hidden rounded-xl xl:hidden"><Slime mood={mood} greet={false} zoom={1.4} lift={0.08} /></span>
-          <span className="hidden xl:block"><LogoMark size={34} /></span>
-          <div className="min-w-0 flex-1">
-            <h1 className="truncate font-display text-base font-medium leading-tight sm:text-lg">{active?.title === "Percakapan baru" || !active ? "Curhat dengan Rangkul" : active.title}</h1>
-            <p className="truncate text-xs text-ink-soft">Bukan tenaga profesional, jembatan ke bantuan profesional.<span className="hidden sm:inline"> Isi percakapan terenkripsi.</span></p>
+        <header className="flex items-center gap-2 px-3 pb-2.5 pt-[max(0.75rem,env(safe-area-inset-top))] shadow-[0_6px_10px_-8px_var(--neu-lo)] sm:px-4">
+          <Link href="/dashboard" className={`${round} lg:hidden`} aria-label="Kembali ke dashboard"><Icon name="left" size={18} /></Link>
+          <button onClick={() => setListOpen(true)} className={`${round} max-lg:hidden 2xl:hidden`} aria-label="Riwayat percakapan"><Icon name="menu" size={18} /></button>
+          <div className="min-w-0 flex-1 text-center">
+            <h1 className="truncate font-display text-base font-medium leading-tight sm:text-lg">Rangkul</h1>
+            <p className="flex items-center justify-center gap-1.5 truncate text-xs text-ink-soft" aria-live="polite">
+              <span className={`size-1.5 shrink-0 rounded-full ${lock ? "bg-redink" : "bg-mint-deep"}`} />{status}
+            </p>
           </div>
-          {active?.status === "open" && !lock && <Button variant="outline" size="sm" onClick={finish}>Akhiri sesi</Button>}
+          <button onClick={() => setListOpen(true)} className={`${round} lg:hidden`} aria-label="Riwayat percakapan"><Icon name="clock" size={18} /></button>
+          {active?.status === "open" && !lock && <button onClick={finish} className={round} aria-label="Akhiri sesi, mulai percakapan baru" title="Percakapan baru"><Icon name="edit" size={18} /></button>}
+          <Link href="/bantuan" className={`${round} text-redink`} aria-label="Butuh bantuan sekarang"><Icon name="phone" size={18} /></Link>
         </header>
 
         <div className="no-scrollbar flex-1 space-y-4 overflow-y-auto px-4 py-5 sm:px-6" aria-live="polite">
