@@ -202,45 +202,54 @@ export default function Curhat() {
           <Link href="/bantuan" className={`${plain} text-redink`} aria-label="Butuh bantuan sekarang"><Icon name="phone" size={20} /></Link>
         </header>
 
-        <div className="no-scrollbar flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-4 sm:px-6" aria-live="polite">
-          <p className="mx-auto max-w-xs text-center text-[0.7rem] leading-snug text-ink-soft">Bukan tenaga profesional, jembatan ke bantuan profesional. Isi percakapan terenkripsi.</p>
-          {active?.messages.map((m, i) => (
-            <div key={m.id}>
-              {(i === 0 || !sameDay(m.createdAt, active.messages[i - 1].createdAt)) && (
-                <div className="my-3 flex items-center gap-3 text-xs text-ink-soft"><span className="h-px flex-1 bg-line" />{dayLabel(m.createdAt)}<span className="h-px flex-1 bg-line" /></div>
-              )}
-            <div className={m.role === "user" ? "flex justify-end" : "flex"}>
-              <div className={`max-w-[82%] sm:max-w-[72%] ${m.card ? "w-full" : ""}`}>
-                <div className={`whitespace-pre-wrap rounded-3xl px-4 py-2.5 leading-relaxed ${m.role === "user" ? "rounded-br-lg bg-pen text-white neu-tint" : "rounded-bl-lg neu-raised-sm"}`}>
-                  {m.text}
-                </div>
-                {m.card?.type === "crisis" && <div className="mt-2 space-y-3"><CrisisCard /><NearbyHelp campus={user?.campus} /></div>}
-                {m.card?.type === "schedule" && (
-                  <div className="neu-raised-sm mt-3 rounded-2xl p-4">
-                    <p className="font-display font-medium">Usulan blok belajar</p>
-                    <ul className="mt-2 space-y-1.5">
-                      {m.card.blocks.map((b, i) => (
-                        <li key={i} className="neu-inset-sm flex items-center gap-3 rounded-2xl px-3 py-2 text-sm">
-                          <span className="w-24 shrink-0 font-medium capitalize tabular-nums">{fmtDayShort(b.start)} {fmtTime(b.start)}</span>
-                          <span className="truncate">{b.title}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    {m.card.accepted ? (
-                      <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-mint-deep"><Icon name="check" size={18} /> Masuk ke kalender. <Link href="/kalender" className="underline">Lihat</Link></p>
-                    ) : (
-                      <div className="mt-3 flex flex-wrap gap-2">
-                        <Button size="sm" onClick={() => acceptSchedule(m.id)}>Terima jadwal</Button>
-                        <Button size="sm" variant="outline" onClick={() => send("Jadwalnya kurang cocok, bisa diatur ulang?")}>Atur ulang jadwal</Button>
+        <div className="chat-wall flex min-h-0 flex-1 flex-col">
+        <div className="no-scrollbar flex-1 overflow-y-auto overscroll-contain px-3 pb-2 pt-3 sm:px-[6%]" aria-live="polite">
+          <p className="mx-auto mb-1 w-fit max-w-xs rounded-lg bg-[#fdf3c4] px-3 py-1.5 text-center text-[0.72rem] leading-snug text-ink/75 shadow-sm">
+            <Icon name="lock" size={11} className="mr-1 inline -translate-y-px" />Isi percakapan terenkripsi. Rangkul bukan tenaga profesional, tapi jembatan ke bantuan profesional.
+          </p>
+          {active?.messages.map((m, i) => {
+            const prev = active.messages[i - 1];
+            const newDay = !prev || !sameDay(m.createdAt, prev.createdAt);
+            const first = newDay || prev.role !== m.role; // the first of a run gets the bubble's tail
+            const mine = m.role === "user";
+            return (
+              <div key={m.id} className={first ? "pt-3" : "pt-0.5"}>
+                {newDay && <p className="mx-auto mb-3 w-fit rounded-lg bg-white/90 px-3 py-1 text-xs font-medium text-ink-soft shadow-sm">{dayLabel(m.createdAt)}</p>}
+                <div className={mine ? "flex justify-end" : "flex"}>
+                  <div className={`max-w-[85%] sm:max-w-[70%] ${m.card ? "w-full" : ""}`}>
+                    <div className={`bubble ${mine ? "bg-[#dde4ff]" : "bg-white"} ${first ? (mine ? "bubble-out rounded-tr-none" : "bubble-in rounded-tl-none") : ""}`}>
+                      {m.text}
+                      <span className="float-right ml-3 mt-2 flex translate-y-1 items-center gap-0.5 text-[0.68rem] leading-none text-ink-soft">
+                        {fmtTime(m.createdAt)}{mine && <Icon name="seen" size={16} className="text-pen" aria-label="Dibaca" />}
+                      </span>
+                    </div>
+                    {m.card?.type === "crisis" && <div className="mt-2 space-y-3"><CrisisCard /><NearbyHelp campus={user?.campus} /></div>}
+                    {m.card?.type === "schedule" && (
+                      <div className="mt-1 rounded-xl bg-white p-4 shadow-[0_1px_1px_rgb(0_0_0/0.12)]">
+                        <p className="font-display font-medium">Usulan blok belajar</p>
+                        <ul className="mt-2 space-y-1.5">
+                          {m.card.blocks.map((b, i) => (
+                            <li key={i} className="flex items-center gap-3 rounded-lg bg-[#f3f0ea] px-3 py-2 text-sm">
+                              <span className="w-24 shrink-0 font-medium capitalize tabular-nums">{fmtDayShort(b.start)} {fmtTime(b.start)}</span>
+                              <span className="truncate">{b.title}</span>
+                            </li>
+                          ))}
+                        </ul>
+                        {m.card.accepted ? (
+                          <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-mint-deep"><Icon name="check" size={18} /> Masuk ke kalender. <Link href="/kalender" className="underline">Lihat</Link></p>
+                        ) : (
+                          <div className="mt-3 flex flex-wrap gap-2">
+                            <Button size="sm" onClick={() => acceptSchedule(m.id)}>Terima jadwal</Button>
+                            <Button size="sm" variant="outline" onClick={() => send("Jadwalnya kurang cocok, bisa diatur ulang?")}>Atur ulang jadwal</Button>
+                          </div>
+                        )}
                       </div>
                     )}
                   </div>
-                )}
-                <p className={`mt-1 px-2 text-[0.7rem] text-ink-soft ${m.role === "user" ? "text-right" : ""}`}>{fmtTime(m.createdAt)}</p>
+                </div>
               </div>
-            </div>
-            </div>
-          ))}
+            );
+          })}
           {typing && (
             <div className="flex" role="status">
               <div className="neu-raised-sm flex gap-1 rounded-3xl rounded-bl-lg px-4 py-3.5" aria-label="Rangkul sedang mengetik">
@@ -306,6 +315,7 @@ export default function Curhat() {
             </form>
           </div>
         )}
+        </div>
       </section>
 
       {/* Rangkul beside the chat, condensed to what fits one screen: its face and the mood, a calming idea, the counselor. */}
