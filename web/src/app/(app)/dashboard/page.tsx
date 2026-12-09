@@ -5,22 +5,27 @@ import { Icon } from "@/components/Icon";
 import { Slime } from "@/components/Slime";
 import { MOOD_REACTION, type SlimeMood } from "@/lib/emotion";
 import { WeekChart } from "@/components/WeekChart";
+import { MoodChart } from "@/components/MoodChart";
+import { STATUS_LABEL } from "@/components/TaskForm";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { MOODS, moodOf } from "@/lib/data";
-import { dueLabel, fmtDate, fmtDayLong, fmtDayShort, fmtTime, greeting, sameDay } from "@/lib/format";
+import { dueLabel, fmtDate, fmtDayLong, fmtDayShort, fmtTime, greeting, sameDay, startOfDay, streakDays } from "@/lib/format";
 import { proactiveGreeting } from "@/lib/mock-ai";
 import { act, uid, useRangkul } from "@/lib/store";
-import type { Mood } from "@/lib/types";
+import type { Mood, TaskStatus } from "@/lib/types";
 import { weekLoad } from "@/lib/workload";
 
 // Today is marked by the highlighter column, so labels stay short enough for phones.
 const GHOST = "inline-flex h-8 items-center rounded-full border border-white/35 px-3 text-[0.8rem] font-medium text-white transition-colors hover:bg-white/10";
 /** The landing's sky at this hour: day, the blue hour of the splash, night. */
 const sky = (d: Date) => { const h = d.getHours(); return h < 5 || h >= 19 ? "/landing/hero/sky-night.webp" : h >= 16 ? "/landing/splash/splash-bg.webp" : "/landing/hero/sky-day.webp"; };
+
+// Task states are ordered, so they step through one hue: pen-wash (belum) to pen (selesai).
+const STEPS: [TaskStatus, string][] = [["todo", "var(--color-pen-wash)"], ["doing", "#8794e3"], ["done", "var(--color-pen)"]];
 
 const LEVEL = {
   ringan: { label: "Ringan", tone: "bg-mint text-mint-deep" },
@@ -52,6 +57,22 @@ export default function Dashboard() {
     .filter((a) => new Date(a.end) > now)
     .sort((a, b) => +new Date(a.start) - +new Date(b.start))
     .slice(0, 4);
+
+  // Progress, subjects and study time for the cards below.
+  const byStatus = Object.fromEntries(STEPS.map(([k]) => [k, tasks.filter((t) => t.status === k).length])) as Record<TaskStatus, number>;
+  const donePct = tasks.length ? Math.round((byStatus.done / tasks.length) * 100) : 0;
+  const open = tasks.filter((t) => t.status !== "done");
+  const subjects = [...new Set(open.map((t) => t.courseId))]
+    .map((cid) => ({ cid, name: course(cid) ?? "Tanpa pelajaran", n: open.filter((t) => t.courseId === cid).length }))
+    .sort((a, b) => b.n - a.n).slice(0, 5);
+  const study = Array.from({ length: 7 }, (_, i) => {
+    const day = startOfDay(now); day.setDate(day.getDate() + i);
+    const mins = blocks.filter((b) => sameDay(b.start, day)).reduce((m, b) => m + (+new Date(b.end) - +new Date(b.start)) / 6e4, 0);
+    return { day, hours: Math.round((mins / 60) * 10) / 10 };
+  });
+  const studyTotal = Math.round(study.reduce((h, d) => h + d.hours, 0) * 10) / 10;
+  const studyMax = Math.max(1, ...study.map((d) => d.hours));
+  const streak = streakDays(journals.map((j) => j.createdAt));
 
   function checkMood(mood: Mood) {
     act((s) => {
@@ -124,6 +145,44 @@ export default function Dashboard() {
             )}
           </Card>
 
+          <div className="grid gap-5 sm:grid-cols-2">
+            {/* One headline (share done), then the split by state as a stacked bar with direct labels */}
+            <Card>
+              <CardHeader><CardTitle>Progres tugas</CardTitle></CardHeader>
+              <p className="flex items-baseline gap-2"><span className="font-display text-4xl font-medium tabular-nums">{donePct}%</span><span className="text-sm text-ink-soft">selesai dari {tasks.length} tugas</span></p>
+              <div className="flex h-3 gap-0.5 overflow-hidden rounded-full" role="img" aria-label={STEPS.map(([k]) => `${STATUS_LABEL[k]} ${byStatus[k]}`).join(", ")}>
+                {tasks.length ? STEPS.filter(([k]) => byStatus[k]).map(([k, c]) => (
+                  <span key={k} title={`${STATUS_LABEL[k]}: ${byStatus[k]}`} className="h-full first:rounded-l-full last:rounded-r-full" style={{ width: `${(byStatus[k] / tasks.length) * 100}%`, background: c }} />
+                )) : <span className="neu-inset-sm h-full w-full rounded-full" />}
+              </div>
+              <ul className="grid grid-cols-3 gap-2 text-xs">
+                {STEPS.map(([k, c]) => (
+                  <li key={k}>
+                    <span className="flex items-center gap-1.5 text-ink-soft"><span className="size-2.5 rounded-full" style={{ background: c }} />{STATUS_LABEL[k]}</span>
+                    <span className="mt-0.5 block text-lg font-medium tabular-nums">{byStatus[k]}</span>
+                  </li>
+                ))}
+              </ul>
+            </Card>
+
+            {/* Open tasks per subject: each bar wears its subject's colour, named and counted in text */}
+            <Card>
+              <CardHeader><CardTitle>Tugas per pelajaran</CardTitle></CardHeader>
+              {subjects.length === 0 ? <p className="py-4 text-sm text-ink-soft">Tidak ada tugas terbuka.</p> : (
+                <ul className="space-y-3">
+                  {subjects.map((s) => (
+                    <li key={s.cid ?? "none"}>
+                      <div className="flex justify-between gap-2 text-sm"><span className="truncate">{s.name}</span><span className="font-medium tabular-nums">{s.n}</span></div>
+                      <div className="neu-inset-sm mt-1 h-2 rounded-full">
+                        <div className="h-full rounded-full" style={{ width: `${(s.n / subjects[0].n) * 100}%`, background: color(s.cid) }} />
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Card>
+          </div>
+
           <Card>
             <CardHeader>
               <CardTitle>Tenggat terdekat</CardTitle>
@@ -167,6 +226,33 @@ export default function Dashboard() {
               {todayMood ? `Tercatat: ${moodOf(todayMood).label.toLowerCase()}. ` : ""}
               <Link href="/jurnal" className="font-medium text-pen hover:underline">Tulis jurnal hari ini</Link>
             </p>
+            <div className="border-t border-line pt-3">
+              <div className="flex items-center justify-between gap-2 text-sm">
+                <span className="font-medium">Mood 7 hari</span>
+                <span className="text-ink-soft">{streak ? `${streak} hari berturut-turut` : "Mulai catat hari ini"}</span>
+              </div>
+              <MoodChart journals={journals} days={7} width={340} />
+              <Link href="/perasaan" className="text-sm font-medium text-pen hover:underline">Lihat perjalanan perasaan</Link>
+            </div>
+          </Card>
+
+          {/* Planned study time per day for the coming week: one series, so no legend; hover shows the hours */}
+          <Card>
+            <CardHeader>
+              <CardTitle>Waktu belajar terjadwal</CardTitle>
+              <span className="text-sm font-medium tabular-nums">{studyTotal} jam</span>
+            </CardHeader>
+            <div className="flex h-28 items-end gap-2" role="img" aria-label={study.map((d) => `${fmtDayShort(d.day)} ${d.hours} jam`).join(", ")}>
+              {study.map((d, i) => (
+                <div key={i} className="group relative flex h-full flex-1 flex-col justify-end">
+                  <span className="pointer-events-none absolute -top-1 left-1/2 z-10 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-lg bg-ink px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100">{d.hours} jam</span>
+                  <div className={`mx-auto w-full max-w-6 rounded-t ${d.hours ? "bg-pen" : "neu-inset-sm"}`} style={{ height: d.hours ? `${Math.max(8, (d.hours / studyMax) * 100)}%` : "4px" }} />
+                </div>
+              ))}
+            </div>
+            <div className="flex gap-2 text-center text-[0.7rem] capitalize text-ink-soft">
+              {study.map((d, i) => <span key={i} className={`flex-1 ${i === 0 ? "font-semibold text-ink" : ""}`}>{fmtDayShort(d.day)}</span>)}
+            </div>
           </Card>
 
           <Card>

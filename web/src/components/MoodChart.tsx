@@ -3,8 +3,9 @@ import { fmtDayShort, sameDay } from "@/lib/format";
 import type { Journal } from "@/lib/types";
 
 /** Mood over the last N days: latest entry per day, 5 (cerah) at top to 1 (berat) at bottom. */
-export function MoodChart({ journals, days = 7, end = new Date() }: { journals: Journal[]; days?: number; end?: Date }) {
-  const W = 560, H = 180, PAD = { l: 78, r: 16, t: 14, b: 30 };
+/** `width` is the drawing width: a narrower one keeps the labels readable in a small card. */
+export function MoodChart({ journals, days = 7, end = new Date(), width = 560 }: { journals: Journal[]; days?: number; end?: Date; width?: number }) {
+  const W = width, H = 180, PAD = { l: 78, r: 16, t: 14, b: 30 };
   const cols = Array.from({ length: days }, (_, i) => {
     const d = new Date(end);
     d.setDate(d.getDate() - (days - 1 - i));
