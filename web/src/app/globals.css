@@ -391,3 +391,31 @@ html[data-nav=slim] { --nav-w: 92px; }
   .rk-select::picker(select), .rk-select option { transition: none; }
 }
 
+/* Suggestion lists (ui/suggest): the same notebook page as the dropdowns, for any browser. */
+.rk-menu {
+  padding: 0.4rem;
+  border-radius: 1.1rem;
+  background:
+    linear-gradient(to right, transparent 1.85rem, rgb(185 58 39 / 0.28) 1.85rem, rgb(185 58 39 / 0.28) calc(1.85rem + 1px), transparent calc(1.85rem + 1px)),
+    var(--neu-bg);
+  box-shadow: 8px 8px 20px var(--neu-lo), -6px -6px 16px var(--neu-hi);
+  animation: menu-drop 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+@keyframes menu-drop { from { opacity: 0; translate: 0 -0.35rem; } }
+.rk-menu-item {
+  position: relative;
+  padding: 0.55rem 0.9rem 0.55rem 2.35rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+  background: linear-gradient(100deg, var(--color-stabilo-wash) 0 96%, transparent) no-repeat 2.1rem 55% / 0% 62%;
+  transition: background-size 0.28s ease;
+}
+.rk-menu-item:hover, .rk-menu-item[data-active] { background-size: calc(100% - 2.6rem) 62%; }
+.rk-menu-item[aria-selected="true"] {
+  font-weight: 600;
+  color: var(--pen-deep);
+  box-shadow: inset 2px 2px 4px var(--neu-lo), inset -2px -2px 4px var(--neu-hi);
+}
+.rk-menu-item[aria-selected="true"]::before { content: "✓"; position: absolute; left: 0.7rem; font-weight: 700; color: var(--pen); }
+@media (prefers-reduced-motion: reduce) { .rk-menu { animation: none; } .rk-menu-item { transition: none; } }
