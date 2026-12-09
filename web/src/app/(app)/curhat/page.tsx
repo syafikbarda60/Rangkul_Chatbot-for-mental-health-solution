@@ -21,6 +21,9 @@ const RESUME_MS = 2 * 36e5; // PRD 5.3: continue a session if its last message i
 const MAX_LEN = 1000;
 // The plain icon buttons of the chat's top bar, as in a phone's chat app.
 const plain = "grid size-10 shrink-0 place-items-center rounded-full text-ink-soft transition-colors hover:bg-ink/5 active:bg-ink/10";
+const still = (m: SlimeMood) => `/landing/slime/stills/${m.toLowerCase().replaceAll("_", "-")}.webp`;
+// The time beside each chat in the list, as a chat app writes it.
+const listTime = (d: string) => sameDay(d, new Date()) ? fmtTime(d) : sameDay(d, new Date(Date.now() - 864e5)) ? "Kemarin" : Date.now() - +new Date(d) < 6 * 864e5 ? fmtDayShort(d) : fmtDate(d);
 const dayLabel = (d: string) => sameDay(d, new Date()) ? "Hari ini" : sameDay(d, new Date(Date.now() - 864e5)) ? "Kemarin" : fmtDayLong(d);
 
 export default function Curhat() {
@@ -29,6 +32,8 @@ export default function Curhat() {
   const [text, setText] = useState("");
   const [typing, setTyping] = useState(false);
   const [listOpen, setListOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [show, setShow] = useState<"all" | "open" | "closed">("all");
   const endRef = useRef<HTMLDivElement>(null);
   const booted = useRef(false);
 
@@ -156,39 +161,76 @@ export default function Curhat() {
   const lastUserCount = active?.messages.filter((m) => m.role === "user").length ?? 0;
   const replies = lastUserCount >= 2 ? QUICK_REPLIES.lanjut : QUICK_REPLIES.awal;
 
-  const sessionList = (
-    <div className="flex h-full flex-col">
-      <Button onClick={() => { finish(); setListOpen(false); }} disabled={!!lock} className="w-full"><Icon name="plus" size={18} /> Percakapan baru</Button>
-      <p className="mb-2 mt-5 px-1 text-sm font-semibold text-ink-soft">Riwayat</p>
-      <ul className="no-scrollbar -mx-1 min-h-0 flex-1 space-y-1.5 overflow-y-auto px-1 py-1">
-        {ordered.map((s) => (
-          <li key={s.id} className="group flex items-center">
-            <button
-              onClick={() => { setActiveId(s.id); setListOpen(false); }}
-              aria-current={s.id === activeId ? "true" : undefined}
-              className={`min-w-0 flex-1 rounded-2xl px-3 py-2 text-left transition-shadow ${s.id === activeId ? "neu-inset-sm" : "hover:neu-raised-sm"}`}
-            >
-              <span className="block truncate text-sm font-medium">{s.title}</span>
-              <span className="text-xs text-ink-soft">{s.status === "open" ? "Berlangsung" : `${fmtDayShort(s.lastMessageAt)}, ${fmtDate(s.lastMessageAt)}`}</span>
-            </button>
-            <button onClick={() => remove(s)} className="rounded-lg p-1.5 text-ink-soft opacity-0 hover:text-redink focus:opacity-100 group-hover:opacity-100" aria-label={`Hapus ${s.title}`}>
-              <Icon name="trash" size={16} />
-            </button>
-          </li>
+  const q = query.trim().toLowerCase();
+  const shown = ordered.filter((s) =>
+    (show === "all" || s.status === show) &&
+    (!q || s.title.toLowerCase().includes(q) || s.messages.some((m) => m.text.toLowerCase().includes(q))));
+
+  // The chats, as in WhatsApp on the web: Rangkul's face for how each one felt, the last line, the time.
+  const chatList = (
+    <div className="flex h-full min-h-0 flex-col bg-background">
+      <div className="flex items-center gap-1 px-4 pb-2 pt-4">
+        <h2 className="flex-1 font-display text-xl font-medium">Curhat</h2>
+        <button onClick={() => { finish(); setListOpen(false); }} disabled={!!lock} className={`${plain} disabled:opacity-40`} aria-label="Percakapan baru" title="Percakapan baru"><Icon name="edit" size={20} /></button>
+      </div>
+      <div className="px-3">
+        <label className="flex items-center gap-2 rounded-xl bg-white/80 px-3 py-2 text-sm shadow-[0_1px_1px_rgb(0_0_0/0.08)] focus-within:ring-2 focus-within:ring-pen/40">
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 shrink-0 text-ink-soft" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Cari percakapan" aria-label="Cari percakapan" className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-ink-soft" />
+          {query && <button onClick={() => setQuery("")} aria-label="Hapus pencarian" className="text-ink-soft hover:text-ink"><Icon name="close" size={14} /></button>}
+        </label>
+      </div>
+      <div className="flex gap-1.5 px-3 pb-2 pt-2.5" role="group" aria-label="Saring percakapan">
+        {([["all", "Semua"], ["open", "Berlangsung"], ["closed", "Selesai"]] as const).map(([k, l]) => (
+          <button key={k} onClick={() => setShow(k)} aria-pressed={show === k} className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${show === k ? "bg-pen text-white" : "bg-white/80 text-ink-soft hover:text-ink"}`}>{l}</button>
         ))}
+      </div>
+      <ul className="no-scrollbar min-h-0 flex-1 overflow-y-auto pb-2">
+        {shown.map((s) => {
+          const last = s.messages.at(-1);
+          const lastUser = s.messages.findLast((m) => m.role === "user");
+          const face = lastUser ? feel(lastUser.text).mood : "Idle";
+          const on = s.id === activeId;
+          return (
+            <li key={s.id} className="group relative">
+              <button
+                onClick={() => { setActiveId(s.id); setListOpen(false); }}
+                aria-current={on ? "true" : undefined}
+                className={`flex w-full items-center gap-3 px-3 py-2.5 text-left transition-colors ${on ? "bg-pen-wash/70" : "hover:bg-ink/5"}`}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element -- tiny stills */}
+                <span className="size-12 shrink-0 overflow-hidden rounded-full bg-pen-wash"><img src={still(face)} alt="" loading="lazy" className="size-full translate-y-[6%] scale-[1.7] object-cover" /></span>
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-baseline gap-2">
+                    <span className="min-w-0 flex-1 truncate font-medium">{s.title === "Percakapan baru" ? "Rangkul" : s.title}</span>
+                    <span className={`shrink-0 text-[0.7rem] ${s.status === "open" ? "font-medium text-mint-deep" : "text-ink-soft"}`}>{listTime(s.lastMessageAt)}</span>
+                  </span>
+                  <span className="mt-0.5 flex items-center gap-1 pr-6 text-sm text-ink-soft">
+                    {last?.role === "user" && <Icon name="seen" size={15} className="shrink-0 text-pen" />}
+                    <span className="truncate">{last?.text.replace(/\s+/g, " ") ?? ""}</span>
+                  </span>
+                </span>
+              </button>
+              <button onClick={() => remove(s)} className="absolute bottom-2.5 right-3 rounded-md p-1 text-ink-soft opacity-0 hover:text-redink focus:opacity-100 group-hover:opacity-100" aria-label={`Hapus ${s.title}`}>
+                <Icon name="trash" size={15} />
+              </button>
+            </li>
+          );
+        })}
+        {!shown.length && <li className="px-6 py-10 text-center text-sm text-ink-soft">{q ? "Tidak ada percakapan yang cocok." : "Belum ada percakapan di sini."}</li>}
       </ul>
+      <p className="flex items-center justify-center gap-1.5 border-t border-line px-4 py-2.5 text-[0.7rem] text-ink-soft"><Icon name="lock" size={11} />Percakapanmu terenkripsi</p>
     </div>
   );
 
   return (
-    <div className="-mb-8 grid h-[calc(100dvh-10.5rem)] gap-5 lg:-mb-6 lg:h-[calc(100dvh-3.75rem)] xl:grid-cols-[1fr_300px] 2xl:grid-cols-[240px_1fr_300px]">
-      <aside className="hidden min-h-0 p-1 2xl:block">{sessionList}</aside>
+    <div className={`${panel} -mb-8 grid h-[calc(100dvh-10.5rem)] overflow-hidden lg:mb-0 lg:h-full lg:grid-cols-[minmax(17rem,22rem)_1fr] xl:grid-cols-[minmax(16rem,20rem)_1fr_19rem]`}>
+      <aside className="hidden min-h-0 lg:block" aria-label="Daftar percakapan">{chatList}</aside>
 
       {/* A WhatsApp-like room: on a phone it is full screen over the app's bars, like any chat app. */}
-      <section className={`${panel} flex min-h-0 flex-col overflow-hidden max-lg:fixed max-lg:inset-0 max-lg:z-40 max-lg:rounded-none max-lg:shadow-none`} aria-label="Percakapan">
+      <section className="flex min-h-0 flex-col overflow-hidden max-lg:fixed max-lg:inset-0 max-lg:z-40 lg:border-l lg:border-line" aria-label="Percakapan">
         <header className="z-10 flex items-center gap-1 bg-background px-2 pb-2 pt-[max(0.5rem,env(safe-area-inset-top))] shadow-[0_1px_3px_rgb(0_0_0/0.08)] sm:px-3">
           <Link href="/dashboard" className={`${plain} lg:hidden`} aria-label="Kembali ke dashboard"><Icon name="left" size={22} /></Link>
-          <button onClick={() => setListOpen(true)} className={`${plain} max-lg:hidden 2xl:hidden`} aria-label="Riwayat percakapan"><Icon name="menu" size={20} /></button>
           {/* the contact photo: Rangkul's face, which changes with how the conversation feels */}
           {/* eslint-disable-next-line @next/next/no-img-element -- a tiny still that swaps with the mood */}
           <span className="size-10 shrink-0 overflow-hidden rounded-full bg-pen-wash"><img src={`/landing/slime/stills/${mood.toLowerCase().replaceAll("_", "-")}.webp`} alt="" className="size-full translate-y-[6%] scale-[1.7] object-cover" /></span>
@@ -197,7 +239,7 @@ export default function Curhat() {
             <p className={`truncate text-xs ${lock ? "text-redink" : typing || draft ? "text-pen" : "text-ink-soft"}`} aria-live="polite">{status}</p>
           </div>
           <button onClick={() => setListOpen(true)} className={`${plain} lg:hidden`} aria-label="Riwayat percakapan"><Icon name="clock" size={20} /></button>
-          {active?.status === "open" && !lock && <button onClick={finish} className={plain} aria-label="Akhiri sesi, mulai percakapan baru" title="Percakapan baru"><Icon name="edit" size={20} /></button>}
+          {active?.status === "open" && !lock && <button onClick={finish} className={`${plain} lg:hidden`} aria-label="Akhiri sesi, mulai percakapan baru" title="Percakapan baru"><Icon name="edit" size={20} /></button>}
           <Link href="/bantuan" className={`${plain} text-redink`} aria-label="Butuh bantuan sekarang"><Icon name="phone" size={20} /></Link>
         </header>
 
@@ -316,7 +358,7 @@ export default function Curhat() {
       </section>
 
       {/* Rangkul beside the chat, condensed to what fits one screen: its face and the mood, a calming idea, the counselor. */}
-      <aside className="hidden min-h-0 flex-col gap-4 p-1 xl:flex">
+      <aside className="no-scrollbar hidden min-h-0 flex-col gap-4 overflow-y-auto border-l border-line p-3 xl:flex">
         <div className={`${panel} p-3`}>
           <div className="neu-inset-sm h-40 overflow-hidden rounded-xl [@media(max-height:760px)]:h-28"><Slime mood={mood} /></div>
           <p className="mt-3 px-1 font-serif text-lg leading-snug" aria-live="polite">{say}</p>
@@ -354,10 +396,10 @@ export default function Curhat() {
       </aside>
 
       <Sheet open={listOpen} onOpenChange={setListOpen}>
-        <SheetContent side="left" className="w-[82%] max-w-xs p-4 pt-14">
+        <SheetContent side="left" className="w-[88%] max-w-sm p-0 pt-10">
           <SheetTitle className="sr-only">Riwayat percakapan</SheetTitle>
           <SheetDescription className="sr-only">Pilih atau mulai percakapan</SheetDescription>
-          {sessionList}
+          {chatList}
         </SheetContent>
       </Sheet>
     </div>
