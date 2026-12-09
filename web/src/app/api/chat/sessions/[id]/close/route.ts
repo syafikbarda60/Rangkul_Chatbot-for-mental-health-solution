@@ -13,12 +13,12 @@ export async function POST(_: Request, { params }: { params: Promise<{ id: strin
       where: { id, userId: user.id }, include: { messages: { orderBy: { createdAt: "asc" }, take: 50 } },
     });
     if (!session) return NextResponse.json({ error: "Sesi tidak ditemukan." }, { status: 404 });
-    // Decrypt not needed for stub; count user turns for summary shape.
-    void session.messages;
+    const userTurns = session.messages.filter((message) => message.role === "user").length;
+    const summary = `${userTurns} pesan darimu dalam sesi ini.`;
     const closed = await db.chatSession.update({
-      where: { id }, data: { status: "closed", closedAt: new Date(), summaryEnc: encryptText("Ringkasan otomatis (stub).") },
+      where: { id }, data: { status: "closed", closedAt: new Date(), summaryEnc: encryptText(summary) },
     });
-    return NextResponse.json({ session: closed });
+    return NextResponse.json({ session: closed, summary });
   } catch (e) {
     return NextResponse.json({ error: (e as Error).message }, { status: (e as { status?: number }).status ?? 400 });
   }
