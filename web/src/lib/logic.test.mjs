@@ -7,6 +7,7 @@ import { parseAnnouncement } from "./autofill.ts";
 import { autoBlocks, proposeBlocks, respond } from "./mock-ai.ts";
 import { checkIns } from "./notifications.ts";
 import { lockedUntil, mapsUrl } from "./safety.ts";
+import { streakDays } from "./format.ts";
 
 test("crisis: catches plain, slang, leet and stretched phrasing", () => {
   for (const msg of [
@@ -150,4 +151,12 @@ test("check-ins: aftercare, heavy streak, daily mood and a quiet spell", () => {
   const heavy = [j("1", "berat", "2027-03-10T08:00:00"), j("2", "lelah", "2027-03-09T08:00:00"), j("3", "berat", "2027-03-08T08:00:00")];
   assert.deepEqual(ids({ journals: heavy }), ["streak"]);
   assert.deepEqual(ids({ journals: [j("1", "cerah", "2027-03-05T08:00:00")] }), ["checkin", "quiet"]);
+});
+
+test("mood streak: counts back from today, or from yesterday while today is empty", () => {
+  const now = new Date("2027-03-10T20:00:00");
+  assert.equal(streakDays(["2027-03-10T08:00:00", "2027-03-09T22:00:00", "2027-03-08T07:00:00", "2027-03-06T07:00:00"], now), 3);
+  assert.equal(streakDays(["2027-03-09T08:00:00", "2027-03-08T08:00:00"], now), 2); // today not written yet
+  assert.equal(streakDays(["2027-03-07T08:00:00"], now), 0);
+  assert.equal(streakDays([], now), 0);
 });

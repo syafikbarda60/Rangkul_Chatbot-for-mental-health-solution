@@ -16,6 +16,16 @@ export const dayKey = (d: Date | string) => {
 export const sameDay = (a: Date | string, b: Date | string) => dayKey(a) === dayKey(b);
 export const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 
+/** Days in a row with at least one date, counting back from today (or from yesterday while today is empty). */
+export function streakDays(dates: (Date | string)[], now = new Date()) {
+  const days = new Set(dates.map(dayKey));
+  const d = startOfDay(now);
+  if (!days.has(dayKey(d))) d.setDate(d.getDate() - 1);
+  let n = 0;
+  while (days.has(dayKey(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+
 /** "hari ini", "besok", "3 hari lagi", "lewat 2 hari" */
 export function dueLabel(deadline: string, now = new Date()) {
   const days = Math.round((startOfDay(new Date(deadline)).getTime() - startOfDay(now).getTime()) / 864e5);
