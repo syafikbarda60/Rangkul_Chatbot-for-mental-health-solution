@@ -28,6 +28,8 @@ export default function Kalender() {
   const [cursor, setCursor] = useState(() => new Date());
   const [adding, setAdding] = useState(false);
   const [picked, setPicked] = useState<Ev | null>(null);
+  // On a phone the week shows one day at a time, picked from a strip of the seven (Monday = 0).
+  const [focus, setFocus] = useState(() => (new Date().getDay() + 6) % 7);
 
   const events: Ev[] = useMemo(() => [
     ...blocks.map((b) => ({ id: b.id, title: b.title, start: b.start, end: b.end, kind: b.createdBy === "ai" ? ("ai" as const) : ("user" as const) })),
@@ -79,7 +81,7 @@ export default function Kalender() {
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-2">
           <Button onClick={() => shift(-1)} variant="ghost" size="sm" aria-label="Sebelumnya"><Icon name="left" /></Button>
-          <Button variant="outline" size="sm" onClick={() => setCursor(new Date())}>Hari ini</Button>
+          <Button variant="outline" size="sm" onClick={() => { setCursor(new Date()); setFocus((new Date().getDay() + 6) % 7); }}>Hari ini</Button>
           <Button onClick={() => shift(1)} variant="ghost" size="sm" aria-label="Berikutnya"><Icon name="right" /></Button>
           <h2 className="ml-2 font-display text-base font-medium capitalize">
             {mode === "minggu" ? `${fmtDate(week[0])} - ${fmtDate(week[6])}` : MONTH.format(cursor)}
@@ -100,12 +102,25 @@ export default function Kalender() {
       </div>
 
       {mode === "minggu" ? (
+        <>
+        <div className="mb-3 grid grid-cols-7 gap-1.5 sm:hidden" role="group" aria-label="Pilih hari">
+          {week.map((d, i) => {
+            const busy = dueOn(d).length + events.filter((e) => sameDay(e.start, d)).length;
+            return (
+              <button key={d.toISOString()} onClick={() => setFocus(i)} aria-pressed={focus === i} className={`flex flex-col items-center rounded-2xl py-2 text-center transition ${focus === i ? "bg-pen text-white shadow-[0_6px_14px_-6px_var(--pen)]" : sameDay(d, today) ? "bg-stabilo-wash" : "neu-raised-sm"}`}>
+                <span className={`text-[0.68rem] font-medium ${focus === i ? "text-white/80" : "text-ink-soft"}`}>{WD[i]}</span>
+                <span className="font-display text-base font-medium leading-tight">{d.getDate()}</span>
+                <span className={`mt-0.5 size-1.5 rounded-full ${busy ? (focus === i ? "bg-white" : "bg-pen") : "bg-transparent"}`} />
+              </button>
+            );
+          })}
+        </div>
         <div className={`${panel} overflow-x-auto`}>
-          <div className="min-w-[760px]">
-            <div className="grid grid-cols-[52px_repeat(7,minmax(0,1fr))] border-b border-line">
+          <div className="sm:min-w-[760px]">
+            <div className="grid grid-cols-[52px_minmax(0,1fr)] border-b border-line sm:grid-cols-[52px_repeat(7,minmax(0,1fr))]">
               <div />
-              {week.map((d) => (
-                <div key={d.toISOString()} className={`border-l border-line px-2 py-2.5 ${sameDay(d, today) ? "bg-stabilo-wash" : ""}`}>
+              {week.map((d, i) => (
+                <div key={d.toISOString()} className={`border-l border-line px-2 py-2.5 ${sameDay(d, today) ? "bg-stabilo-wash" : ""} ${i !== focus ? "max-sm:hidden" : ""}`}>
                   <p className="text-xs font-medium text-ink-soft">{WD[(d.getDay() + 6) % 7]}</p>
                   <p className="font-display text-base font-medium">{d.getDate()}</p>
                   <div className="mt-1 space-y-1">
@@ -118,14 +133,14 @@ export default function Kalender() {
                 </div>
               ))}
             </div>
-            <div className="relative grid grid-cols-[52px_repeat(7,minmax(0,1fr))]">
+            <div className="relative grid grid-cols-[52px_minmax(0,1fr)] sm:grid-cols-[52px_repeat(7,minmax(0,1fr))]">
               <div>
                 {Array.from({ length: END_H - START_H }, (_, i) => (
                   <div key={i} style={{ height: ROW }} className="pr-2 pt-0.5 text-right text-[0.7rem] text-ink-soft">{String(START_H + i).padStart(2, "0")}:00</div>
                 ))}
               </div>
-              {week.map((d) => (
-                <div key={d.toISOString()} className="relative border-l border-line" style={{ height: ROW * (END_H - START_H) }}>
+              {week.map((d, i) => (
+                <div key={d.toISOString()} className={`relative border-l border-line ${i !== focus ? "max-sm:hidden" : ""}`} style={{ height: ROW * (END_H - START_H) }}>
                   {Array.from({ length: END_H - START_H }, (_, i) => <div key={i} style={{ top: i * ROW }} className="absolute inset-x-0 border-t border-line/70" />)}
                   {events.filter((e) => sameDay(e.start, d)).map((e) => {
                     const s = new Date(e.start), en = new Date(e.end);
@@ -143,6 +158,7 @@ export default function Kalender() {
             </div>
           </div>
         </div>
+        </>
       ) : (
         <div className={`${panel} overflow-hidden`}>
           <div className="grid grid-cols-7 border-b border-line text-center text-xs font-medium text-ink-soft">
