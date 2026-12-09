@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 import { Icon } from "@/components/Icon";
 import { MoodChart } from "@/components/MoodChart";
@@ -7,7 +8,7 @@ import { MOODS, moodOf, todayPrompt } from "@/lib/data";
 import { fmtDayLong, fmtTime } from "@/lib/format";
 import { act, uid, useRangkul } from "@/lib/store";
 import type { Journal, Mood } from "@/lib/types";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
 export default function JurnalPage() {
@@ -46,7 +47,7 @@ export default function JurnalPage() {
 
   return (
     <>
-      <PageHeader title="Jurnal" lead="Ruang menulis yang hanya bisa kamu baca. Pilih mood, lalu tulis sebanyak atau sesedikit yang kamu mau." />
+      <PageHeader title="Jurnal" lead="Ruang menulis yang hanya bisa kamu baca. Pilih mood, lalu tulis sebanyak atau sesedikit yang kamu mau." actions={<Link href="/perasaan" className={buttonVariants({ variant: "outline" })}><Icon name="mood" size={18} /> Lihat perjalanan perasaan</Link>} />
 
       <div className="grid gap-5 lg:grid-cols-[1.25fr_1fr]">
         <section className={`${panel} p-4 sm:p-5`} aria-label="Tulis jurnal">
