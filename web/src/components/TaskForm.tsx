@@ -3,14 +3,15 @@ import { useState } from "react";
 import { Field } from "./kit";
 import { toLocalInput } from "@/lib/format";
 import { act, uid, type State } from "@/lib/store";
-import type { Priority, Task, TaskStatus } from "@/lib/types";
+import { STATUS_LABEL } from "@/lib/task-status";
+import type { Difficulty, Priority, Task, TaskDraft, TaskStatus } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
 
 const PALETTE = ["#3346d3", "#1f6e4c", "#b0548a", "#c77a12", "#0f7b8a", "#7b4fd0", "#a2452f"];
-export const STATUS_LABEL: Record<TaskStatus, string> = { todo: "To do", doing: "Doing", done: "Done" };
+export { STATUS_LABEL };
 export const PRIORITY_LABEL: Record<Priority, string> = { tinggi: "Tinggi", sedang: "Sedang", rendah: "Rendah" };
 
 export const MAX_COURSES = 30;
@@ -29,7 +30,17 @@ export function courseIdFor(s: State, name: string): string | null {
   return c.id;
 }
 
+export function addTaskDraft(s: State, draft: TaskDraft, id: string, createdAt = new Date().toISOString()) {
+  if (!draft.deadline || !Number.isFinite(Date.parse(draft.deadline)) || !draft.title.trim() || s.tasks.some((task) => task.id === id)) return;
+  s.tasks.push({
+    id, title: draft.title, deadline: draft.deadline, description: draft.description,
+    difficulty: draft.difficulty, estimateMinutes: draft.estimateMinutes, priority: draft.priority,
+    courseId: courseIdFor(s, draft.courseName ?? ""), status: "todo", source: "ai", createdAt,
+  });
+}
+
 export function TaskForm({ task, courses, onDone }: { task?: Task; courses: State["courses"]; onDone: () => void }) {
+  const [error, setError] = useState("");
   const [tomorrow] = useState(() => {
     const d = new Date(Date.now() + 864e5);
     d.setHours(23, 59, 0, 0);
@@ -39,13 +50,23 @@ export function TaskForm({ task, courses, onDone }: { task?: Task; courses: Stat
   function save(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
+    const deadline = new Date(String(f.get("deadline")));
+    const targetInput = String(f.get("targetAt") ?? "");
+    const targetAt = targetInput ? new Date(targetInput) : undefined;
+    if (targetAt && +targetAt >= +deadline) {
+      setError("Target selesai pribadi harus lebih awal dari tenggat pengumpulan.");
+      return;
+    }
     act((s) => {
       const data = {
         title: String(f.get("title")).trim(),
         courseId: courseIdFor(s, String(f.get("course"))),
         priority: f.get("priority") as Priority,
         status: f.get("status") as TaskStatus,
-        deadline: new Date(String(f.get("deadline"))).toISOString(),
+        deadline: deadline.toISOString(),
+        targetAt: targetAt?.toISOString(),
+        difficulty: (f.get("difficulty") || undefined) as Difficulty | undefined,
+        estimateMinutes: Number(f.get("estimateMinutes")) || undefined,
         description: String(f.get("description")).trim() || undefined,
       };
       const existing = task && s.tasks.find((t) => t.id === task.id);
@@ -84,6 +105,19 @@ export function TaskForm({ task, courses, onDone }: { task?: Task; courses: Stat
           </NativeSelect>
         </Field>
       </div>
+      <div className="grid gap-4 sm:grid-cols-3">
+        <Field label="Kesulitan">
+          <NativeSelect name="difficulty" defaultValue={task?.difficulty ?? ""}>
+            <option value="">Opsional</option>
+            <option value="ringan">Ringan</option>
+            <option value="sedang">Sedang</option>
+            <option value="berat">Berat</option>
+          </NativeSelect>
+        </Field>
+        <Field label="Perkiraan menit"><Input type="number" name="estimateMinutes" min={15} max={480} defaultValue={task?.estimateMinutes} placeholder="Opsional" /></Field>
+        <Field label="Target selesai pribadi"><Input name="targetAt" type="datetime-local" defaultValue={task?.targetAt ? toLocalInput(task.targetAt) : ""} /></Field>
+      </div>
+      {error && <p role="alert" className="text-sm font-semibold text-redink">{error}</p>}
       <Field label="Catatan"><Textarea name="description" rows={3} defaultValue={task?.description} placeholder="Format, tempat pengumpulan, anggota kelompok..." /></Field>
       <div className="flex flex-wrap justify-between gap-2 pt-2">
         {task ? <Button variant="ghost" size="sm" type="button" onClick={remove} className="text-redink hover:bg-redink-wash hover:text-redink">Hapus tugas</Button> : <span />}
