@@ -34,6 +34,7 @@ Masuk dengan email apa pun dan kata sandi minimal 8 karakter. Akun baru langsung
 | `/kalender` | Tampilan mingguan dan bulanan: tenggat, blok belajar dari AI, sesi konsultasi |
 | `/curhat` | Chat per sesi, deteksi krisis tanpa AI, saran jadwal yang bisa diterima ke kalender |
 | `/jurnal` | Jurnal dengan mood, grafik mood 7 hari, cari, ubah, hapus |
+| `/perasaan` | Perjalanan perasaan: mood hari ini, sebaran mood, kalender mood, grafik, dan linimasa semua catatan |
 | `/konsultasi` | Pilih psikolog atau konselor, pilih slot, konfirmasi |
 | `/asesmen` | Cek suasana hati (PHQ-9) dan kecemasan (GAD-7) |
 | `/ringkasan` | Ringkasan mingguan: tugas selesai, mood, saran |
