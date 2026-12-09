@@ -1,9 +1,9 @@
 "use client";
-// Client-side store persisted to localStorage: the frontend runs end to end before the backend exists.
-// ponytail: whole-state snapshot per change; swap each `act` call for a route handler when the API lands.
-import { useSyncExternalStore } from "react";
+// Browser task/calendar state and server-backed chat displayed in memory.
+import { useMemo, useSyncExternalStore } from "react";
 import { seed } from "./data";
 import type { Assessment, Booking, ChatSession, Course, Journal, ScheduleBlock, Slot, Task, User } from "./types";
+import { visibleScheduleBlocks } from "./workload";
 
 export interface State {
   user: User | null;
@@ -24,14 +24,23 @@ export interface State {
 }
 
 const KEY = "rangkul:v1";
+const ACCOUNT = "rangkul:active-account";
 const EMPTY: State = { user: null, tasks: [], blocks: [], journals: [], sessions: [], bookings: [], courses: [], slots: [], assessments: [], readNotifs: [], autoPlan: false, chatLockUntil: null, lastCrisisAt: null };
 let state: State | null = null;
+let loadedKey = KEY;
 const listeners = new Set<() => void>();
 
+function storageKey() {
+  const account = localStorage.getItem(ACCOUNT);
+  return account ? `${KEY}:${account}` : KEY;
+}
+
 function load(): State {
-  if (state) return state;
   try {
-    const raw = localStorage.getItem(KEY);
+    const key = storageKey();
+    if (state && loadedKey === key) return state;
+    loadedKey = key;
+    const raw = localStorage.getItem(key);
     state = raw ? { ...EMPTY, ...(JSON.parse(raw) as Partial<State>) } : { ...EMPTY, ...seed() };
   } catch {
     state = { ...EMPTY, ...seed() };
@@ -43,27 +52,62 @@ export function act(fn: (draft: State) => void) {
   const next = structuredClone(load());
   fn(next);
   state = next;
-  localStorage.setItem(KEY, JSON.stringify(next));
+  // Chat content from the backend stays in memory on the client.
+  localStorage.setItem(storageKey(), JSON.stringify(next.user?.id ? { ...next, sessions: [] } : next));
   listeners.forEach((l) => l());
 }
 
 /** Wipe everything and start from fresh demo data (used by "hapus akun"). */
 export function resetAll() {
-  localStorage.removeItem(KEY);
-  state = null;
-  load();
+  localStorage.removeItem(storageKey());
+  localStorage.removeItem(ACCOUNT);
+  loadedKey = KEY;
+  state = { ...EMPTY, ...seed() };
   listeners.forEach((l) => l());
+}
+
+export function startAccount(user: User & { id: string }) {
+  let legacy: Partial<State> | null = null;
+  if (!localStorage.getItem(`${KEY}:${user.id}`)) {
+    try { legacy = JSON.parse(localStorage.getItem(KEY) ?? "null"); }
+    catch { /* Older browser data is optional. */ }
+  }
+  localStorage.setItem(ACCOUNT, user.id);
+  state = null;
+  act((s) => {
+    s.user = { ...user, campus: user.campus ?? undefined };
+    s.sessions = [];
+    if (legacy?.user?.email === user.email) {
+      s.tasks = legacy.tasks ?? s.tasks;
+      s.blocks = legacy.blocks ?? s.blocks;
+      s.courses = legacy.courses ?? s.courses;
+    }
+  });
+}
+
+export function endAccount() {
+  if (localStorage.getItem(ACCOUNT)) {
+    localStorage.removeItem(ACCOUNT);
+    loadedKey = KEY;
+    state = { ...EMPTY, ...seed() };
+    listeners.forEach((l) => l());
+  } else {
+    act((s) => { s.user = null; });
+  }
 }
 
 const subscribe = (l: () => void) => {
   listeners.add(l);
-  return () => listeners.delete(l);
+  const changed = (event: StorageEvent) => { if (event.key === ACCOUNT) l(); };
+  window.addEventListener("storage", changed);
+  return () => { listeners.delete(l); window.removeEventListener("storage", changed); };
 };
 
 /** `ready` is false during server render and hydration; render a quiet placeholder then. */
 export function useRangkul(): State & { ready: boolean } {
   const s = useSyncExternalStore(subscribe, load, () => EMPTY);
-  return { ...s, ready: s !== EMPTY };
+  const blocks = useMemo(() => visibleScheduleBlocks(s.blocks, s.tasks), [s.blocks, s.tasks]);
+  return { ...s, blocks, ready: s !== EMPTY };
 }
 
 export const uid = () => crypto.randomUUID();
