@@ -7,7 +7,7 @@ type NativeSelectProps = Omit<React.ComponentProps<"select">, "size"> & {
   size?: "sm" | "default"
 }
 
-// A native <select> keeps forms, keyboard and mobile pickers working; only the look is ours.
+// A native <select> keeps forms and keyboard working; only the look is ours (.rk-select in globals.css).
 function NativeSelect({ className, size = "default", ...props }: NativeSelectProps) {
   return (
     <div
@@ -18,10 +18,10 @@ function NativeSelect({ className, size = "default", ...props }: NativeSelectPro
       <select
         data-slot="native-select"
         data-size={size}
-        className={cn(fieldClass, "h-10 appearance-none pr-10 data-[size=sm]:h-9 data-[size=sm]:rounded-xl data-[size=sm]:px-3 data-[size=sm]:text-sm")}
+        className={cn(fieldClass, "rk-select h-10 appearance-none pr-10 data-[size=sm]:h-9 data-[size=sm]:rounded-xl data-[size=sm]:px-3 data-[size=sm]:text-sm")}
         {...props}
       />
-      <Icon name="down" size={16} className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-muted-foreground" />
+      <Icon name="down" size={16} className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-muted-foreground transition-transform duration-200 group-has-[select:open]/native-select:rotate-180 group-has-[select:open]/native-select:text-pen" />
     </div>
   )
 }

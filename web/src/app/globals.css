@@ -324,3 +324,70 @@ html[data-scrollbar]::-webkit-scrollbar { display: none; }
 /* The sidebar's width, eased when it folds to the icon rail and back. */
 html { --nav-w: 264px; }
 html[data-nav=slim] { --nav-w: 92px; }
+
+/* Dropdowns (ui/native-select): a page from the notebook. Still a real <select>, so forms, keyboard and screen
+   readers work as before; browsers without customizable select (Firefox for now) keep their own list.
+   The list is raised paper with a red margin line, a highlighter sweeps the option under the pointer, and the
+   chosen one is pressed into the page with a pen tick in the margin. */
+@supports (appearance: base-select) {
+  .rk-select,
+  .rk-select::picker(select) { appearance: base-select; }
+  .rk-select { display: flex; align-items: center; }
+  .rk-select::picker-icon { display: none; } /* the wrapper draws its own arrow, which flips while open */
+
+  .rk-select::picker(select) {
+    min-width: anchor-size(width);
+    max-height: min(22rem, 60dvh);
+    margin-block: 0.5rem;
+    padding: 0.4rem;
+    border: 0;
+    border-radius: 1.1rem;
+    background:
+      linear-gradient(to right, transparent 1.85rem, rgb(185 58 39 / 0.28) 1.85rem, rgb(185 58 39 / 0.28) calc(1.85rem + 1px), transparent calc(1.85rem + 1px)),
+      var(--neu-bg);
+    box-shadow: 8px 8px 20px var(--neu-lo), -6px -6px 16px var(--neu-hi);
+    opacity: 0;
+    translate: 0 -0.35rem;
+    scale: 0.98;
+    transform-origin: top center;
+    transition: opacity 0.18s, translate 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.2), scale 0.22s, overlay 0.22s allow-discrete, display 0.22s allow-discrete;
+  }
+  .rk-select:open::picker(select) { opacity: 1; translate: 0; scale: 1; }
+  @starting-style {
+    .rk-select:open::picker(select) { opacity: 0; translate: 0 -0.35rem; scale: 0.98; }
+  }
+
+  .rk-select option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0.5rem 0.9rem 0.5rem 2.35rem;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--ink);
+    cursor: pointer;
+    /* the highlighter: a slightly uneven stroke that sweeps in from the left */
+    background: linear-gradient(100deg, var(--color-stabilo-wash) 0 96%, transparent) no-repeat 2.1rem 55% / 0% 62%;
+    transition: background-size 0.28s ease, box-shadow 0.2s, color 0.2s;
+  }
+  .rk-select option:hover,
+  .rk-select option:focus-visible { background-size: calc(100% - 2.6rem) 62%; outline: none; }
+  .rk-select option:checked {
+    font-weight: 600;
+    color: var(--pen-deep);
+    box-shadow: inset 2px 2px 4px var(--neu-lo), inset -2px -2px 4px var(--neu-hi);
+  }
+  .rk-select option::checkmark {
+    position: absolute;
+    left: 0.7rem;
+    content: "✓";
+    font-weight: 700;
+    color: var(--pen);
+  }
+  .rk-select option:disabled { color: var(--ink-soft); opacity: 0.6; cursor: not-allowed; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rk-select::picker(select), .rk-select option { transition: none; }
+}
+

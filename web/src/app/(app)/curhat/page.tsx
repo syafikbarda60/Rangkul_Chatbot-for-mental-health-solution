@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { CrisisCard } from "@/components/CrisisCard";
 import { Icon } from "@/components/Icon";
+import { NativeSelect } from "@/components/ui/native-select";
 import { NearbyHelp } from "@/components/NearbyHelp";
 import { Slime } from "@/components/Slime";
 import { addTaskDraft } from "@/components/TaskForm";
@@ -627,18 +628,18 @@ export default function Curhat() {
               <div className="mt-2 flex flex-wrap items-end gap-3">
                 <label className="grid gap-1">
                   Batas belajar per hari
-                  <select disabled={typing} value={dailyMinutes} onChange={(e) => setDailyMinutes(Number(e.target.value))} className="rounded-lg border border-line bg-white px-2 py-1.5">
+                  <NativeSelect size="sm" className="w-36" disabled={typing} value={dailyMinutes} onChange={(e) => setDailyMinutes(Number(e.target.value))}>
                     {[45, 60, 90, 120].map((minutes) => <option key={minutes} value={minutes}>{minutes} menit</option>)}
-                  </select>
+                  </NativeSelect>
                 </label>
                 <label className="grid gap-1">
                   Jurnal untuk balasan berikutnya
-                  <select disabled={typing} value={journalId} onChange={(e) => { setJournalId(e.target.value); setSendJournalNote(false); }} className="rounded-lg border border-line bg-white px-2 py-1.5">
+                  <NativeSelect size="sm" className="w-64 max-w-full" disabled={typing} value={journalId} onChange={(e) => { setJournalId(e.target.value); setSendJournalNote(false); }}>
                     <option value="">Jangan bagikan jurnal</option>
                     {journals.slice().sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt)).map((entry) => (
                       <option key={entry.id} value={entry.id}>{fmtDate(entry.createdAt)}, {fmtTime(entry.createdAt)} · {moodOf(entry.mood)?.label ?? entry.mood}</option>
                     ))}
-                  </select>
+                  </NativeSelect>
                 </label>
                 {selectedJournal && (
                   <label className="flex items-center gap-1.5 pb-1.5">
