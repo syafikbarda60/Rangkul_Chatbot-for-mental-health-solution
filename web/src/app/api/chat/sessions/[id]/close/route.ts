@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { db } from "@/lib/db";
-import { requireUser } from "@/lib/requireUser";
-import { encryptText } from "@/lib/crypto";
+import { db } from "@/lib/server/db";
+import { requireUser } from "@/lib/server/requireUser";
+import { encryptText } from "@/lib/server/crypto";
 
 // PRD 5.3: close via button or auto after 2h idle (cron or on-open check).
 // Summary is stub until Kimi wired; shape matches frontend summarize().

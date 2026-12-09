@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { db } from "@/lib/db";
-import { requireUser } from "@/lib/requireUser";
-import { proposeBlocks } from "@/lib/schedule";
+import { db } from "@/lib/server/db";
+import { requireUser } from "@/lib/server/requireUser";
+import { proposeBlocks } from "@/lib/server/schedule";
 
 export async function GET() {
   try {

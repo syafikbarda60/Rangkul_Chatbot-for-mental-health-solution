@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import { headers } from "next/headers";
-import { db } from "@/lib/db";
-import { verifyPassword } from "@/lib/password";
-import { SESSION_COOKIE, signSession } from "@/lib/session";
-import { loginLimited } from "@/lib/ratelimit";
+import { db } from "@/lib/server/db";
+import { verifyPassword } from "@/lib/server/password";
+import { SESSION_COOKIE, signSession } from "@/lib/server/session";
+import { loginLimited } from "@/lib/server/ratelimit";
 
 export async function POST(req: Request) {
   const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || "local";

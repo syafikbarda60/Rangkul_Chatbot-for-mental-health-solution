@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { db } from "@/lib/db";
-import { requireUser } from "@/lib/requireUser";
-import { encryptText, decryptText } from "@/lib/crypto";
+import { db } from "@/lib/server/db";
+import { requireUser } from "@/lib/server/requireUser";
+import { encryptText, decryptText } from "@/lib/server/crypto";
 
 const MOODS = new Set(["cerah", "tenang", "biasa", "lelah", "berat"]);
 

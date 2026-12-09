@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { db } from "@/lib/db";
-import { requireUser } from "@/lib/requireUser";
+import { db } from "@/lib/server/db";
+import { requireUser } from "@/lib/server/requireUser";
 
 // PRD 5.3: reuse open session if last message <2h, else create new.
 export async function GET() {

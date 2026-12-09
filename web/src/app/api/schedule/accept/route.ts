@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { db } from "@/lib/db";
-import { requireUser } from "@/lib/requireUser";
+import { db } from "@/lib/server/db";
+import { requireUser } from "@/lib/server/requireUser";
 
 export async function POST(req: Request) {
   try {

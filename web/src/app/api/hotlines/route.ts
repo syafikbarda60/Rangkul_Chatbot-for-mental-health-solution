@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { db } from "@/lib/db";
+import { db } from "@/lib/server/db";
 
 // Public: crisis card + /bantuan need this without login (PRD 5.6).
 export async function GET() {

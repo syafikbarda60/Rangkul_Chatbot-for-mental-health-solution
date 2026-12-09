@@ -13,9 +13,9 @@ Auth/crypto rules: `docs/backend/auth.md`. Courses rule: `docs/backend/db-course
 
 ## Stage 2 — Auth + isolation + crypto
 
-- `POST /api/auth/daftar|masuk|keluar`, `GET /api/me`. scrypt (`lib/password.ts`), JWT HS256 + jti + 24h (`lib/session.ts`, `AUTH_SECRET ≥ 32 char`), AES-256-GCM (`lib/crypto.ts`, `ENCRYPTION_KEY` 64 hex) for `content_enc/memory_enc/summary_enc/message_enc`.
-- `lib/requireUser.ts`: every route (except `GET /api/hotlines`) verifies cookie → DB lookup → 401/403, then filters `where: { userId }`.
-- Rate limits (`lib/ratelimit.ts`, in-memory, single-instance): chat 30/h per user, login 5/10m per IP, daftar 10/h per IP.
+- `POST /api/auth/daftar|masuk|keluar`, `GET /api/me`. scrypt (`lib/server/password.ts`), JWT HS256 + jti + 24h (`lib/server/session.ts`, `AUTH_SECRET ≥ 32 char`), AES-256-GCM (`lib/server/crypto.ts`, `ENCRYPTION_KEY` 64 hex) for `content_enc/memory_enc/summary_enc/message_enc`.
+- `lib/server/requireUser.ts`: every route (except `GET /api/hotlines`) verifies cookie → DB lookup → 401/403, then filters `where: { userId }`.
+- Rate limits (`lib/server/ratelimit.ts`, in-memory, single-instance): chat 30/h per user, login 5/10m per IP, daftar 10/h per IP.
 - `middleware.ts` is pass-through; enforcement is per-route via `requireUser`.
 
 ## Stage 3 — CRUD
@@ -31,7 +31,7 @@ Auth/crypto rules: `docs/backend/auth.md`. Courses rule: `docs/backend/db-course
 
 ## Stage 5 — AI wiring (Kimi via Opencode Go API)
 
-- `lib/ai.ts`: deterministic `classify()` fast-path (identity/off-topic/tambah/atur) → SQL context (`weekScore` + 20 tasks + 50 blocks + courses + 5 recent user msgs) → OpenAI-compatible `POST {AI_BASE_URL}/chat/completions` (`AI_MODEL` → `AI_FALLBACK_MODEL` → stub). Never throws; no key = stub, contract stays `201`.
+- `lib/server/ai.ts`: deterministic `classify()` fast-path (identity/off-topic/tambah/atur) → SQL context (`weekScore` + 20 tasks + 50 blocks + courses + 5 recent user msgs) → OpenAI-compatible `POST {AI_BASE_URL}/chat/completions` (`AI_MODEL` → `AI_FALLBACK_MODEL` → stub). Never throws; no key = stub, contract stays `201`.
 - `messages/route.ts`: `atur_tugas` computes `proposeBlocks` server-side, AI phrases it, card attached. Env (server-only): `AI_BASE_URL`, `AI_API_KEY`, `AI_MODEL`, `AI_FALLBACK_MODEL` — see `web/.env.example`.
 - `close` summary still stub (shape matches frontend `summarize()`).
 

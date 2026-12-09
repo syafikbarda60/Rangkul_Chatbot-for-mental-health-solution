@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import { headers } from "next/headers";
-import { db } from "@/lib/db";
-import { hashPassword } from "@/lib/password";
-import { SESSION_COOKIE, signSession } from "@/lib/session";
-import { registerLimited } from "@/lib/ratelimit";
+import { db } from "@/lib/server/db";
+import { hashPassword } from "@/lib/server/password";
+import { SESSION_COOKIE, signSession } from "@/lib/server/session";
+import { registerLimited } from "@/lib/server/ratelimit";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

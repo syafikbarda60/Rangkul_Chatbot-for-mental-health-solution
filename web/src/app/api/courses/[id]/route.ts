@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { db } from "@/lib/db";
-import { requireUser } from "@/lib/requireUser";
-import { MAX_COURSE_NAME } from "@/lib/courses";
+import { db } from "@/lib/server/db";
+import { requireUser } from "@/lib/server/requireUser";
+import { MAX_COURSE_NAME } from "@/lib/server/courses";
 
 export async function PATCH(req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {

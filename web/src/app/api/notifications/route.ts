@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { db } from "@/lib/db";
-import { requireUser } from "@/lib/requireUser";
-import { weekScore } from "@/lib/schedule";
+import { db } from "@/lib/server/db";
+import { requireUser } from "@/lib/server/requireUser";
+import { weekScore } from "@/lib/server/schedule";
 
 // Derived on the fly from DB — same rules as lib/notifications.ts, no push infra.
 export async function GET() {

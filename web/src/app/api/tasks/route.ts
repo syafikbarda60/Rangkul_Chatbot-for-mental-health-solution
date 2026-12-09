@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { db } from "@/lib/db";
-import { requireUser } from "@/lib/requireUser";
-import { resolveCourseId } from "@/lib/courses";
+import { db } from "@/lib/server/db";
+import { requireUser } from "@/lib/server/requireUser";
+import { resolveCourseId } from "@/lib/server/courses";
 
 const STATUS = new Set(["todo", "doing", "done"]);
 const PRIORITY = new Set(["rendah", "sedang", "tinggi"]);

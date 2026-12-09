@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { db } from "@/lib/db";
-import { requireUser } from "@/lib/requireUser";
-import { encryptText } from "@/lib/crypto";
+import { db } from "@/lib/server/db";
+import { requireUser } from "@/lib/server/requireUser";
+import { encryptText } from "@/lib/server/crypto";
 
 export async function PATCH(req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { requireUser } from "@/lib/requireUser";
+import { requireUser } from "@/lib/server/requireUser";
 
 export async function GET() {
   try {

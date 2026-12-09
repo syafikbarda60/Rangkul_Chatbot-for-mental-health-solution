@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
-import { db } from "@/lib/db";
-import { requireUser } from "@/lib/requireUser";
-import { encryptText, decryptText } from "@/lib/crypto";
-import { isCrisis, LOCK_MS } from "@/lib/server-crisis";
-import { chatLimited } from "@/lib/ratelimit";
-import { proposeBlocks } from "@/lib/schedule";
-import { classify, replyAI } from "@/lib/ai";
+import { db } from "@/lib/server/db";
+import { requireUser } from "@/lib/server/requireUser";
+import { encryptText, decryptText } from "@/lib/server/crypto";
+import { isCrisis, LOCK_MS } from "@/lib/server/crisis";
+import { chatLimited } from "@/lib/server/ratelimit";
+import { proposeBlocks } from "@/lib/server/schedule";
+import { classify, replyAI } from "@/lib/server/ai";
 
 // Stage 5: deterministic crisis/lock first, then classify + SQL context + Kimi.
 // No key -> stub fallback keeps contract stable for frontend.

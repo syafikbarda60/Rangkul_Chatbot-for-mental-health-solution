@@ -13,7 +13,7 @@ Validate at boundary, trust nothing from client. Token proves mint, DB proves st
 
 ## Crypto
 
-`lib/crypto.ts` AES-256-GCM, key = `ENCRYPTION_KEY` 64 hex. Applies to `journals.content_enc, chat_sessions.summary_enc, chat_messages.content_enc, users.memory_enc, crisis_logs.message_enc`. Never log plaintext.
+`lib/server/crypto.ts` AES-256-GCM, key = `ENCRYPTION_KEY` 64 hex. Applies to `journals.content_enc, chat_sessions.summary_enc, chat_messages.content_enc, users.memory_enc, crisis_logs.message_enc`. Never log plaintext.
 
 ## Frontend swap
 
