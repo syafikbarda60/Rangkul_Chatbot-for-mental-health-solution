@@ -1,7 +1,7 @@
 # Backend stages 1–5 — architecture + contract
 
-Live-test base: `docs/backend-curl.md`. Local setup: `docs/db-local.md`.
-Auth/crypto rules: `docs/auth.md`. Courses rule: `docs/db-courses.md`.
+Live-test base: `docs/backend/curl.md`. Local setup: `docs/backend/db-local.md`.
+Auth/crypto rules: `docs/backend/auth.md`. Courses rule: `docs/backend/db-courses.md`.
 
 ## Stage 1 — DB + Docker + Prisma
 

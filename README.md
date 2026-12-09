@@ -8,8 +8,8 @@ Techcomfest 2027 · Sub-tema 3 Smart Lifestyle & Digital Wellbeing · SDG 3.
 ## Status
 
 Frontend selesai dan bisa dicoba dari awal sampai akhir. Data demo di `localStorage` browser, dan balasan AI masih berupa simulasi
-(`web/src/lib/mock-ai.ts`). Backend stage 1–5 selesai di route handler + MariaDB + Auth + AI wiring (`docs/be-stages.md`);
-integrasi frontend ke API menyusul (lihat Follow-up di `docs/be-stages.md`).
+(`web/src/lib/mock-ai.ts`). Backend stage 1–5 selesai di route handler + MariaDB + Auth + AI wiring (`docs/backend/stages.md`);
+integrasi frontend ke API menyusul (lihat Follow-up di `docs/backend/stages.md`).
 
 ## Menjalankan
 
