@@ -2,6 +2,9 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* The desktop sidebar folded to its icon rail (AppShell; html[data-nav=slim], remembered in localStorage). */
+@custom-variant slim (&:where([data-nav=slim] *));
+
 /* Rangkul, neumorphic. One warm-stone surface; depth comes from a light shadow up-left and a
    warm dark shadow down-right. Blue pen for actions, highlighter for "today", red ink for
    overdue and crisis, mint for done and calm. */
@@ -317,3 +320,7 @@ html[data-scrollbar]::-webkit-scrollbar { display: none; }
 .bubble-in::before, .bubble-out::before { content: ""; position: absolute; top: 0; width: 8px; height: 13px; background: inherit; }
 .bubble-in::before { left: -7px; clip-path: polygon(0 0, 100% 0, 100% 100%); }
 .bubble-out::before { right: -7px; clip-path: polygon(0 0, 100% 0, 0 100%); }
+
+/* The sidebar's width, eased when it folds to the icon rail and back. */
+html { --nav-w: 264px; }
+html[data-nav=slim] { --nav-w: 92px; }
