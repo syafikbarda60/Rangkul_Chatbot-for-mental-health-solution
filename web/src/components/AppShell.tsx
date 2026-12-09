@@ -200,10 +200,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             key={n.href}
             href={n.href}
             aria-current={active(n.href) ? "page" : undefined}
-            className={`flex flex-col items-center gap-0.5 rounded-2xl py-1.5 text-[0.66rem] font-medium ${active(n.href) ? "neu-inset-sm text-pen" : "text-ink-soft"}`}
+            className={`flex min-w-0 flex-col items-center gap-0.5 rounded-2xl px-0.5 py-1.5 text-[clamp(0.56rem,2.6vw,0.66rem)] font-medium ${active(n.href) ? "neu-inset-sm text-pen" : "text-ink-soft"}`}
           >
             <Icon name={n.icon} size={22} />
-            {n.label}
+            <span className="max-w-full truncate">{n.label}</span>
           </Link>
         ))}
       </nav>
