@@ -77,7 +77,8 @@ export default function Konsultasi() {
         </section>
       )}
 
-      <div className="grid gap-5 lg:grid-cols-[1fr_1.15fr]">
+      {/* minmax(0, ...) keeps the sideways day strip from stretching the column past a phone screen */}
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
         <section aria-label="Pilih konselor">
           <h2 className="mb-3 text-base font-medium">Pilih konselor</h2>
           <ul className="space-y-5">
