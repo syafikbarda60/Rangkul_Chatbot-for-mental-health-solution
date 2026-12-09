@@ -6,7 +6,8 @@ import { autoBlocks } from "@/lib/mock-ai";
 import { notifications } from "@/lib/notifications";
 import { act, uid, useRangkul } from "@/lib/store";
 import { Icon, type IconName } from "./Icon";
-import { Logo } from "./Logo";
+import { motion } from "motion/react";
+import { Logo, LogoMark } from "./Logo";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "./ui/sheet";
 import { Badge } from "./ui/badge";
 
@@ -34,6 +35,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const store = useRangkul();
   const { user, ready } = store;
   const [menuOpen, setMenuOpen] = useState(false);
+  const [slim, setSlim] = useState(false);
   const read = new Set(store.readNotifs);
   const unread = ready ? notifications(store).filter((n) => !read.has(n.id)).length : 0;
 
@@ -69,6 +71,26 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     return () => clearInterval(timer);
   }, [ready, store, router]);
 
+  // The sidebar folds to an icon rail and remembers it; the head script (app/layout) applies it before paint.
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from the attribute the head script set
+  useEffect(() => setSlim(document.documentElement.dataset.nav === "slim"), []);
+  const fold = (next = !slim) => {
+    if (next) document.documentElement.dataset.nav = "slim";
+    else delete document.documentElement.dataset.nav;
+    try { localStorage.setItem("rk-nav", next ? "slim" : "wide"); } catch {}
+    setSlim(next);
+  };
+  // "[" folds or unfolds it from anywhere, except while typing.
+  useEffect(() => {
+    const on = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement;
+      if (e.key !== "[" || e.metaKey || e.ctrlKey || e.altKey || t.closest("input, textarea, select, [contenteditable=true]")) return;
+      fold();
+    };
+    addEventListener("keydown", on);
+    return () => removeEventListener("keydown", on);
+  });
+
   const active = (href: string) => path === href || path.startsWith(`${href}/`);
   // Neumorphic nav: the current page sits pressed into the surface, the rest lift on hover.
   const item = (on: boolean) =>
@@ -79,51 +101,57 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const initials = (user?.name ?? "?").split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase();
 
   return (
-    <div className="paper min-h-dvh lg:grid lg:grid-cols-[248px_1fr]">
+    <div className="paper min-h-dvh transition-[grid-template-columns] duration-300 ease-out lg:grid lg:grid-cols-[var(--nav-w)_1fr]">
       <a href="#isi" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-pen focus:px-4 focus:py-2 focus:text-white">
         Lewati ke konten
       </a>
 
-      {/* Desktop sidebar */}
-      <aside className="sticky top-0 hidden h-dvh flex-col overflow-y-auto px-4 py-6 lg:flex">
-        <div className="px-2"><Logo href="/dashboard" /></div>
-        <nav aria-label="Navigasi utama" className="mt-6 flex flex-col gap-1">
-          {NAV.map((n) => (
-            <Link
-              key={n.href}
-              href={n.href}
-              aria-current={active(n.href) ? "page" : undefined}
-              className={`${item(active(n.href))} py-2 text-sm`}
+      {/* Desktop sidebar: a raised paper strip. The current page sits in a pressed groove that slides between
+          items, its icon inked blue and its name underlined with the stabilo. Folds to an icon rail with
+          name tips on hover ("[" or the arrow button), and stays as you left it. */}
+      <aside className="sticky top-0 hidden h-dvh p-3 pr-0 lg:block" aria-label="Menu samping">
+        <div className="neu-raised no-scrollbar flex h-full flex-col overflow-y-auto rounded-[1.75rem] px-3 py-4 slim:overflow-visible slim:px-2.5">
+          <div className="flex items-center gap-2 pl-2 slim:flex-col slim:gap-3 slim:pl-0">
+            <span className="min-w-0 flex-1 slim:hidden"><Logo href="/dashboard" /></span>
+            <Link href="/dashboard" className="hidden slim:block" aria-label="Rangkul, ke dashboard"><LogoMark size={36} /></Link>
+            <button
+              onClick={() => fold()}
+              aria-expanded={!slim}
+              aria-label={slim ? "Lebarkan menu" : "Ciutkan menu"}
+              title={`${slim ? "Lebarkan" : "Ciutkan"} menu  [`}
+              className="grid size-8 shrink-0 place-items-center rounded-full text-ink-soft transition hover:neu-raised-sm hover:text-ink active:neu-pressed"
             >
-              <Icon name={n.icon} size={18} /> {n.label}
+              <Icon name={slim ? "right" : "left"} size={16} />
+            </button>
+          </div>
+
+          <nav aria-label="Navigasi utama" className="mt-6 flex flex-col gap-1">
+            {NAV.map((n) => <NavItem key={n.href} n={n} on={active(n.href)} />)}
+          </nav>
+          <p className="mb-1 mt-5 px-3 text-xs font-medium text-ink-soft slim:hidden">Lainnya</p>
+          <span aria-hidden="true" className="mx-auto my-4 hidden h-px w-8 bg-line slim:block" />
+          <nav aria-label="Navigasi tambahan" className="flex flex-col gap-1">
+            {MORE.map((n) => <NavItem key={n.href} n={n} on={active(n.href)} badge={n.href === "/notifikasi" ? unread : 0} />)}
+          </nav>
+
+          <div className="mt-auto space-y-2 pt-6">
+            <Link href="/bantuan" className="group relative flex items-center gap-3 rounded-2xl p-1.5 pr-3 text-sm font-medium text-redink transition hover:neu-raised-sm slim:justify-center slim:pr-1.5">
+              {/* the slime peeks over the help link and waves when you come near */}
+              {/* eslint-disable-next-line @next/next/no-img-element -- two tiny stills */}
+              <img src="/landing/slime/stills/idle.webp" alt="" className="pointer-events-none absolute -top-10 right-2 size-12 transition-opacity group-hover:opacity-0 slim:hidden" />
+              {/* eslint-disable-next-line @next/next/no-img-element -- two tiny stills */}
+              <img src="/landing/slime/stills/wave-bye.webp" alt="" loading="lazy" className="pointer-events-none absolute -top-10 right-2 size-12 opacity-0 transition-opacity group-hover:opacity-100 slim:hidden" />
+              <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-redink-wash"><Icon name="phone" size={18} /></span>
+              <span className={TIP}>Butuh bantuan sekarang</span>
             </Link>
-          ))}
-        </nav>
-        <p className="mb-1 mt-5 px-3 text-xs font-medium text-ink-soft">Lainnya</p>
-        <nav aria-label="Navigasi tambahan" className="flex flex-col gap-1">
-          {MORE.map((n) => (
-            <Link
-              key={n.href}
-              href={n.href}
-              aria-current={active(n.href) ? "page" : undefined}
-              className={`${item(active(n.href))} py-2 text-sm`}
-            >
-              <Icon name={n.icon} size={18} /> {n.label}
-              {n.href === "/notifikasi" && count}
+            <Link href="/profil" aria-current={active("/profil") ? "page" : undefined} className={`group relative flex items-center gap-3 rounded-2xl p-1.5 pr-3 transition slim:justify-center slim:pr-1.5 ${active("/profil") ? "neu-inset-sm" : "hover:neu-raised-sm"}`}>
+              <span className="neu-raised-sm grid size-9 shrink-0 place-items-center rounded-full text-sm font-medium text-pen">{initials}</span>
+              <span className={`min-w-0 ${TIP}`}>
+                <span className="block truncate text-sm font-semibold">{user?.name ?? "Memuat..."}</span>
+                <span className="block truncate text-xs text-ink-soft slim:hidden">Profil dan privasi</span>
+              </span>
             </Link>
-          ))}
-        </nav>
-        <div className="mt-auto space-y-3">
-          <Link href="/bantuan" className="neu-raised-sm flex items-center gap-3 rounded-2xl px-3 py-3 text-sm font-medium text-redink transition-transform hover:-translate-y-px active:neu-pressed">
-            <Icon name="phone" /> Butuh bantuan sekarang
-          </Link>
-          <Link href="/profil" className={`${item(active("/profil"))} py-2`}>
-            <span className="neu-raised-sm grid size-9 shrink-0 place-items-center rounded-full text-sm font-medium text-pen">{initials}</span>
-            <span className="min-w-0">
-              <span className="block truncate text-sm font-semibold">{user?.name ?? "Memuat..."}</span>
-              <span className="block truncate text-xs text-ink-soft">Profil dan privasi</span>
-            </span>
-          </Link>
+          </div>
         </div>
       </aside>
 
@@ -180,5 +208,27 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         ))}
       </nav>
     </div>
+  );
+}
+
+/** In the folded rail the name becomes a tip beside the icon, shown on hover or keyboard focus. */
+const TIP = "truncate slim:pointer-events-none slim:absolute slim:left-[calc(100%+0.9rem)] slim:top-1/2 slim:z-50 slim:-translate-y-1/2 slim:whitespace-nowrap slim:rounded-lg slim:bg-ink slim:px-2.5 slim:py-1 slim:text-xs slim:font-medium slim:text-white slim:opacity-0 slim:shadow-lg slim:transition-opacity slim:group-hover:opacity-100 slim:group-focus-visible:opacity-100";
+
+function NavItem({ n, on, badge = 0 }: { n: { href: string; label: string; icon: IconName }; on: boolean; badge?: number }) {
+  return (
+    <Link href={n.href} aria-current={on ? "page" : undefined} className="group relative flex items-center gap-3 rounded-2xl p-1.5 pr-3 text-sm font-medium slim:justify-center slim:pr-1.5">
+      {/* the pressed groove glides to the page you open */}
+      {on && <motion.span layoutId="nav-groove" aria-hidden="true" className="neu-inset-sm absolute inset-0 rounded-2xl" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
+      <span className={`relative grid size-9 shrink-0 place-items-center rounded-xl transition duration-200 ${on ? "bg-pen text-white shadow-[0_6px_14px_-6px_var(--pen)]" : "text-ink-soft group-hover:-translate-y-px group-hover:text-ink group-hover:neu-raised-sm"}`}>
+        <Icon name={n.icon} size={18} />
+        {badge > 0 && <span className="absolute -right-0.5 -top-0.5 hidden size-2.5 rounded-full bg-redink ring-2 ring-background slim:block" />}
+      </span>
+      <span className={`relative isolate ${on ? "text-ink" : "text-ink-soft group-hover:text-ink"} ${TIP}`}>
+        {n.label}
+        {/* the stabilo stroke under the current page's name */}
+        <span aria-hidden="true" className={`absolute inset-x-0 bottom-0.5 -z-10 h-2 origin-left rounded-sm bg-stabilo/80 transition-transform duration-300 slim:hidden ${on ? "scale-x-100" : "scale-x-0"}`} />
+      </span>
+      {badge > 0 && <Badge variant="destructive" className="relative ml-auto slim:hidden">{badge}</Badge>}
+    </Link>
   );
 }
