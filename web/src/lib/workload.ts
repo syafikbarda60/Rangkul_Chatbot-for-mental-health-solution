@@ -1,5 +1,5 @@
 // Weekly load score (PRD 5.4): open tasks in the next 7 days, same-day pile-ups, overdue tasks.
-import type { Task } from "./types";
+import type { ScheduleBlock, Task } from "./types";
 
 export type LoadLevel = "ringan" | "sedang" | "berat";
 export interface DayLoad { date: Date; tasks: Task[] }
@@ -10,6 +10,11 @@ const dayKey = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
 // ponytail: fixed thresholds tuned on demo data; make them per-user if real usage disagrees.
 export const HEAVY_AT = 10;
 const MEDIUM_AT = 5;
+
+export function visibleScheduleBlocks(blocks: ScheduleBlock[], tasks: Pick<Task, "id" | "status">[], now = new Date()) {
+  const completed = new Set(tasks.filter((task) => task.status === "done").map((task) => task.id));
+  return blocks.filter((block) => !block.taskId || !completed.has(block.taskId) || +new Date(block.end) <= +now);
+}
 
 export function weekLoad(tasks: Task[], today = new Date()): WeekLoad {
   const start = new Date(today.getFullYear(), today.getMonth(), today.getDate());
