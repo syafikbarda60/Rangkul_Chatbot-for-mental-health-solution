@@ -91,8 +91,9 @@ export default function Tugas() {
                       >
                         <div className="flex items-start justify-between gap-2">
                           <button onClick={() => setEditing(t)} className={`text-left font-medium leading-snug hover:text-pen ${t.status === "done" ? "text-ink-soft line-through" : ""}`}>{t.title}</button>
-                          {t.source === "ai" && <span title="Dibuat dari pengumuman" className="text-pen"><Icon name="spark" size={16} /></span>}
+                          {t.source === "ai" && <span title="Dicatat dengan bantuan AI" className="text-pen"><Icon name="spark" size={16} /></span>}
                         </div>
+                        {t.targetAt && <p className="mt-2 text-xs text-ink-soft">Target pribadi {fmtDate(t.targetAt)}, {fmtTime(t.targetAt)}</p>}
                         <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs font-medium">
                           {c && <Badge className="text-white" style={{ background: c.color }}>{c.name}</Badge>}
                           <Badge className={PRIORITY_TONE[t.priority]}>{PRIORITY_LABEL[t.priority]}</Badge>
@@ -134,7 +135,10 @@ export default function Tugas() {
                     <td className={`px-4 py-3 font-medium ${t.status === "done" ? "text-ink-soft line-through" : ""}`}>{t.title}</td>
                     <td className="px-4 py-3">{c ? <span className="inline-flex items-center gap-2"><span className="size-2.5 rounded-full" style={{ background: c.color }} />{c.name}</span> : "-"}</td>
                     <td className="px-4 py-3"><Badge className={PRIORITY_TONE[t.priority]}>{PRIORITY_LABEL[t.priority]}</Badge></td>
-                    <td className={`px-4 py-3 ${late ? "font-medium text-redink" : ""}`}>{fmtDate(t.deadline)}, {fmtTime(t.deadline)}</td>
+                    <td className={`px-4 py-3 ${late ? "font-medium text-redink" : ""}`}>
+                      {fmtDate(t.deadline)}, {fmtTime(t.deadline)}
+                      {t.targetAt && <span className="mt-1 block text-xs text-ink-soft">Target pribadi {fmtDate(t.targetAt)}, {fmtTime(t.targetAt)}</span>}
+                    </td>
                     <td className="px-4 py-3">
                       <NativeSelect size="sm" className="w-32" value={t.status} onChange={(e) => move(t.id, e.target.value as TaskStatus)} aria-label={`Status ${t.title}`}>
                         {COLUMNS.map((s) => <NativeSelectOption key={s} value={s}>{STATUS_LABEL[s]}</NativeSelectOption>)}
