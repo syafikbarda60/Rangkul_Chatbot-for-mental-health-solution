@@ -5,20 +5,25 @@ import { CrisisCard } from "@/components/CrisisCard";
 import { Icon } from "@/components/Icon";
 import { NearbyHelp } from "@/components/NearbyHelp";
 import { Slime } from "@/components/Slime";
+import { addTaskDraft } from "@/components/TaskForm";
 import { feel, NEUTRAL, type SlimeMood } from "@/lib/emotion";
 import { panel } from "@/components/kit";
 import { fmtDate, fmtDayLong, fmtDayShort, fmtTime, sameDay } from "@/lib/format";
-import { DISCLAIMER } from "@/lib/data";
-import { greetingFor, QUICK_REPLIES, respond, stressLevel, summarize } from "@/lib/mock-ai";
-import { LOCK_MS, lockedUntil } from "@/lib/safety";
+import { DISCLAIMER, moodOf } from "@/lib/data";
+import { api, ApiError } from "@/lib/api";
+import { greetingFor, QUICK_REPLIES, stressLevel } from "@/lib/mock-ai";
+import { lockedUntil } from "@/lib/safety";
 import { act, uid, useRangkul } from "@/lib/store";
+import { requestedTaskStatus, taskForStatusChange } from "@/lib/task-status";
 import type { ChatMessage, ChatSession } from "@/lib/types";
 import { weekLoad } from "@/lib/workload";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 
-const RESUME_MS = 2 * 36e5; // PRD 5.3: continue a session if its last message is under 2 hours old
 const MAX_LEN = 1000;
+const RESUME_MS = 2 * 3600e3;
+type SessionRow = Omit<ChatSession, "messages">;
+type ChatReply = { messages: ChatMessage[]; category: NonNullable<ChatMessage["category"]>; source: "model" | "local"; lockedUntil?: string };
 // The plain icon buttons of the chat's top bar, as in a phone's chat app.
 const plain = "grid size-10 shrink-0 place-items-center rounded-full text-ink-soft transition-colors hover:bg-ink/5 active:bg-ink/10";
 const still = (m: SlimeMood) => `/landing/slime/stills/${m.toLowerCase().replaceAll("_", "-")}.webp`;
@@ -31,6 +36,7 @@ const REACT: Record<Topic, { mood: SlimeMood; line: string } | null> = {
   krisis: { mood: "Hug", line: "Aku di sini. Kamu tidak sendirian." },
   atur_tugas: { mood: "Nod", line: "Yuk, kita bagi pelan-pelan." },
   tambah_tugas: { mood: "Happy", line: "Siap, kita catat tugasnya!" },
+  ubah_status_tugas: null,
   di_luar_topik: { mood: "Shy", line: "Hehe, yang itu bukan bagianku." },
   sapaan: { mood: "Greet", line: "Hai! Senang kamu mampir." },
   jadwal_diterima: { mood: "Celebrate", line: "Yay, sudah masuk kalender!" },
@@ -38,18 +44,31 @@ const REACT: Record<Topic, { mood: SlimeMood; line: string } | null> = {
 };
 const dayLabel = (d: string) => sameDay(d, new Date()) ? "Hari ini" : sameDay(d, new Date(Date.now() - 864e5)) ? "Kemarin" : fmtDayLong(d);
 
+function assistantText(text: string) {
+  return text.split(/(\*\*[^*\r\n]+\*\*)/g).map((part, index) =>
+    index % 2 ? <strong key={index}>{part.slice(2, -2)}</strong> : part);
+}
+
 export default function Curhat() {
-  const { sessions, tasks, blocks, courses, user, chatLockUntil, ready } = useRangkul();
+  const { sessions, tasks, blocks, bookings, courses, journals, user, chatLockUntil, ready } = useRangkul();
   const [activeId, setActiveId] = useState<string | null>(null);
   const [text, setText] = useState("");
-  const [typing, setTyping] = useState(false);
+  const [pendingMessageId, setPendingMessageId] = useState<string | null>(null);
+  const typing = pendingMessageId !== null;
+  const [notice, setNotice] = useState("");
+  const [dailyMinutes, setDailyMinutes] = useState(90);
+  const [journalId, setJournalId] = useState("");
+  const [sendJournalNote, setSendJournalNote] = useState(false);
+  const selectedJournal = journals.find((entry) => entry.id === journalId);
   const [listOpen, setListOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [show, setShow] = useState<"all" | "open" | "closed">("all");
   const [info, setInfo] = useState(false); // Rangkul's info drawer beside the chat (wide screens)
   const [infoSheet, setInfoSheet] = useState(false); // the same info as a sheet on smaller screens
   const endRef = useRef<HTMLDivElement>(null);
-  const booted = useRef(false);
+  const booted = useRef<string | null>(null);
+  const sending = useRef(false);
+  const changing = useRef(false);
   const [react, setReact] = useState<{ mood: SlimeMood; line: string } | null>(null);
   const reactTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   function reactTo(topic: Topic) {
@@ -98,95 +117,232 @@ export default function Curhat() {
   // Under the name in the top bar, like a chat app's "online" line.
   const status = lock ? "dijeda demi keamananmu" : typing ? "sedang mengetik..." : draft ? "membaca..." : "mendengarkan";
 
-  function newSession(): string {
-    const id = uid();
-    const now = new Date().toISOString();
-    const hello: ChatMessage = { id: uid(), role: "assistant", text: greetingFor(weekLoad(tasks), courses), category: "sapaan", createdAt: now };
-    act((s) => { s.sessions.push({ id, title: "Percakapan baru", status: "open", startedAt: now, lastMessageAt: now, messages: [hello] }); });
-    setActiveId(id);
-    return id;
+  function fail(e: unknown) {
+    if (e instanceof ApiError && e.data.lockedUntil) {
+      act((s) => { if (s.user?.id === user?.id) s.chatLockUntil = e.data.lockedUntil!; });
+    }
+    setNotice(e instanceof Error ? e.message : "Layanan Curhat belum bisa dihubungi.");
   }
 
-  function closeIdle() {
-    act((s) => s.sessions.forEach((x) => {
-      if (x.status === "open" && Date.now() - +new Date(x.lastMessageAt) > RESUME_MS) Object.assign(x, { status: "closed" }, summarize(x.messages));
-    }));
+  async function readSession(id: string) {
+    const { messages } = await api<{ messages: ChatMessage[] }>("/chat/sessions/" + id + "/messages");
+    act((s) => {
+      if (s.user?.id !== user?.id) return;
+      const session = s.sessions.find((item) => item.id === id);
+      if (!session) return;
+      if (!messages.length && session.status === "open" && !session.messages.length) {
+        session.messages = [{ id: uid(), role: "assistant", text: greetingFor(weekLoad(s.tasks), s.courses),
+          category: "sapaan", createdAt: session.startedAt }];
+      }
+      if (messages.length) session.messages = messages.map((message) => {
+        if (message.card?.type !== "schedule") return message;
+        const accepted = message.card.blocks.every((proposed) => s.blocks.some((b) =>
+          b.taskId === proposed.taskId && b.start === proposed.start && b.end === proposed.end));
+        return { ...message, card: { ...message.card, accepted } };
+      });
+    });
   }
 
+  async function newSession() {
+    const { session, reused } = await api<{ session: SessionRow; reused: boolean }>("/chat/sessions", "POST", {});
+    act((s) => {
+      if (s.user?.id !== user?.id || s.sessions.some((item) => item.id === session.id)) return;
+      for (const item of s.sessions) {
+        if (item.status === "open" && Date.now() - +new Date(item.lastMessageAt) >= RESUME_MS) item.status = "closed";
+      }
+      const hello: ChatMessage = { id: uid(), role: "assistant", text: greetingFor(weekLoad(s.tasks), s.courses), category: "sapaan", createdAt: session.startedAt };
+      s.sessions.push({ ...session, messages: reused ? [] : [hello] });
+    });
+    if (reused) await readSession(session.id);
+    setActiveId(session.id);
+    return session.id;
+  }
+
+  async function loadChat() {
+    setNotice("");
+    try {
+      const result = await api<{ sessions: SessionRow[]; lockedUntil: string | null }>("/chat/sessions");
+      act((s) => {
+        if (s.user?.id !== user?.id) return;
+        s.sessions = result.sessions.map((row) => ({ ...row, messages: [] }));
+        s.chatLockUntil = result.lockedUntil;
+      });
+      const recent = result.sessions.find((s) => s.status === "open");
+      let id = recent?.id;
+      if (id) { await readSession(id); setActiveId(id); }
+      else id = await newSession();
+      if (!result.lockedUntil && new URLSearchParams(window.location.search).get("mulai") === "atur") {
+        window.history.replaceState(null, "", "/curhat");
+        await send("Tolong bantu bagi waktu tugasku minggu ini.", id);
+      }
+    } catch (e) { fail(e); }
+  }
+
+  useEffect(() => {
+    if (!ready || !user?.id || booted.current === user.id) return;
+    booted.current = user.id;
+    setInfo(matchMedia("(min-width: 1536px)").matches);
+    void loadChat();
+    // The active account is the lifecycle for the server-backed history.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, user?.id]);
 
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" }); }, [active?.messages.length, typing]);
 
-  function send(raw: string, sessionId = activeId) {
+  async function send(raw: string, sessionId = activeId) {
     const msg = raw.trim().slice(0, MAX_LEN);
-    if (!msg || !sessionId || typing || lockedUntil({ chatLockUntil })) return;
-    const now = new Date().toISOString();
-    // ponytail: mock replies on the device; the chat API (backend team) replaces `respond` here.
-    const reply = respond(msg, { tasks, blocks, courses });
-    act((s) => {
-      const ses = s.sessions.find((x) => x.id === sessionId)!;
-      ses.messages.push({ id: uid(), role: "user", text: msg, category: reply.category, createdAt: now });
-      ses.lastMessageAt = now;
-      if (ses.title === "Percakapan baru") ses.title = summarize(ses.messages).title;
+    if (!msg || !sessionId || !user?.id || sending.current || changing.current || lockedUntil({ chatLockUntil })) return;
+    const pending: ChatMessage = { id: uid(), role: "user", text: msg, createdAt: new Date().toISOString() };
+    const showPending = (id: string, previousId?: string) => act((s) => {
+      if (s.user?.id !== user.id) return;
+      const previous = s.sessions.find((item) => item.id === previousId);
+      if (previous) previous.messages = previous.messages.filter((m) => m.id !== pending.id);
+      s.sessions.find((item) => item.id === id)?.messages.push(pending);
     });
+    sending.current = true;
+    setPendingMessageId(pending.id);
     setText("");
-    const post = () => act((s) => {
-      const ses = s.sessions.find((x) => x.id === sessionId);
-      if (!ses) return;
-      const at = new Date().toISOString();
-      ses.messages.push({ id: uid(), role: "assistant", text: reply.text, category: reply.category, card: reply.card, createdAt: at });
-      ses.lastMessageAt = at;
-      // A self-harm message pauses the chatbot (lib/safety) and points to people who can help.
-      if (reply.category === "krisis") { s.chatLockUntil = new Date(Date.now() + LOCK_MS).toISOString(); s.lastCrisisAt = at; }
-    });
-    // Crisis replies are deterministic and immediate (no model call); others simulate model latency.
-    if (reply.category === "krisis") { post(); reactTo("krisis"); return; }
-    setTyping(true);
-    setTimeout(() => { post(); setTyping(false); reactTo(reply.category); }, 900 + Math.min(1600, reply.text.length * 6));
+    setNotice("");
+    try {
+      showPending(sessionId);
+      if (active?.id === sessionId && Date.now() - +new Date(active.lastMessageAt) >= RESUME_MS) {
+        const previousId = sessionId;
+        sessionId = await newSession();
+        if (sessionId !== previousId) showPending(sessionId, previousId);
+      }
+      const agenda = [...blocks, ...bookings].filter((b) => +new Date(b.end) > Date.now());
+      if (/atur ulang/i.test(msg)) {
+        const previous = active?.messages.findLast((m) => m.card?.type === "schedule" && !m.card.accepted)?.card;
+        if (previous?.type === "schedule") agenda.push(...previous.blocks.map((b) => ({ ...b, taskId: null, id: uid() })));
+      }
+      const changingStatus = requestedTaskStatus(msg);
+      const selectedTask = changingStatus ? taskForStatusChange(msg, tasks, active?.messages ?? []) : undefined;
+      const contextTasks = changingStatus ? (selectedTask ? [selectedTask] : [])
+        : tasks.filter((t) => t.status !== "done").sort((a, b) => +new Date(a.deadline) - +new Date(b.deadline)).slice(0, 100);
+      const reply = await api<ChatReply>("/chat/sessions/" + sessionId + "/messages", "POST", {
+        text: msg,
+        context: {
+          accountId: user.id,
+          tasks: contextTasks.map(({ id, title, status, priority, deadline, targetAt, difficulty, estimateMinutes }) =>
+            ({ id, title, status, priority, deadline, targetAt, difficulty, estimateMinutes })),
+          blocks: agenda.slice(0, 200).map(({ start, end, ...slot }) => ({ start, end, taskId: "taskId" in slot ? slot.taskId : null })),
+          courses: courses.map((course) => course.name),
+          dailyMinutes,
+          journal: selectedJournal ? { mood: selectedJournal.mood, note: sendJournalNote ? selectedJournal.content.slice(0, 600) : undefined } : undefined,
+        },
+      });
+      let statusConflict = false;
+      act((s) => {
+        if (s.user?.id !== user.id) return;
+        const session = s.sessions.find((item) => item.id === sessionId);
+        if (!session) return;
+        const index = session.messages.findIndex((m) => m.id === pending.id);
+        if (index === -1) session.messages.push(...reply.messages);
+        else session.messages.splice(index, 1, ...reply.messages);
+        const received = reply.messages[1];
+        if (received.card?.type === "task" && received.card.autoAdd) addTaskDraft(s, received.card.draft, received.id, received.createdAt);
+        if (received.card?.type === "task-status") {
+          const change = received.card;
+          const task = s.tasks.find((item) => item.id === change.taskId);
+          if (task?.status === change.from) task.status = change.to;
+          else if (task?.status !== change.to) statusConflict = true;
+        }
+        session.lastMessageAt = reply.messages[1].createdAt;
+        if (session.title === "Percakapan baru") session.title = "Percakapan Rangkul";
+        if (reply.lockedUntil) {
+          s.chatLockUntil = reply.lockedUntil;
+          s.lastCrisisAt = reply.messages[1].createdAt;
+        }
+      });
+      setJournalId("");
+      setSendJournalNote(false);
+      if (!statusConflict) reactTo(reply.category);
+      if (statusConflict) setNotice("Status tugas sudah berubah atau tugasnya sudah dihapus. Cek Tugas sebelum mencoba lagi.");
+      else if (reply.category === "curhat" && reply.source === "local") setNotice("Model AI sedang tidak tersedia. Rangkul memakai balasan dasar.");
+    } catch (e) {
+      act((s) => {
+        if (s.user?.id !== user.id) return;
+        const session = s.sessions.find((item) => item.id === sessionId);
+        if (session) session.messages = session.messages.filter((m) => m.id !== pending.id);
+      });
+      setText((current) => current || msg);
+      fail(e);
+    } finally {
+      sending.current = false;
+      setPendingMessageId(null);
+    }
   }
 
-  // Open: close idle sessions, resume a fresh one or start new; ?mulai=atur asks for a schedule right away.
-  useEffect(() => {
-    if (!ready || booted.current) return; // wait for the persisted store, not the empty server snapshot
-    booted.current = true;
-    closeIdle();
-    const recent = ordered.find((s) => s.status === "open" && Date.now() - +new Date(s.lastMessageAt) < RESUME_MS);
-    // One-time boot from the persisted store (an external system), so setState here is intended.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    const id = recent?.id ?? newSession();
-    setActiveId(id);
-    setInfo(matchMedia("(min-width: 1536px)").matches); // open beside the chat when there is room for it
-    if (new URLSearchParams(window.location.search).get("mulai") === "atur") {
-      window.history.replaceState(null, "", "/curhat");
-      send("Tolong bantu bagi waktu tugasku minggu ini.", id);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready]);
-
   function acceptSchedule(messageId: string) {
+    const card = active?.messages.find((m) => m.id === messageId)?.card;
+    if (card?.type !== "schedule" || card.accepted) return;
+    const now = Date.now();
+    const taken = [...blocks, ...bookings];
+    if (card.blocks.some((b) => {
+      const task = tasks.find((t) => t.id === b.taskId);
+      return !task || task.status === "done" || +new Date(b.start) <= now || +new Date(b.end) > +new Date(task.deadline) ||
+        taken.some((p) => +new Date(b.start) < +new Date(p.end) && +new Date(b.end) > +new Date(p.start));
+    })) {
+      setNotice("Jadwal atau tenggat sudah berubah. Gunakan Atur ulang jadwal untuk usulan baru.");
+      return;
+    }
+    setNotice("");
     act((s) => {
-      const m = s.sessions.find((x) => x.id === activeId)?.messages.find((x) => x.id === messageId);
-      if (m?.card?.type !== "schedule" || m.card.accepted) return;
-      m.card.accepted = true;
-      m.card.blocks.forEach((b) => s.blocks.push({ ...b, id: uid() }));
+      const current = s.sessions.find((x) => x.id === activeId)?.messages.find((x) => x.id === messageId)?.card;
+      if (current?.type !== "schedule" || current.accepted) return;
+      current.accepted = true;
+      current.blocks.forEach((b) => s.blocks.push({ ...b, id: uid() }));
+      for (const target of current.targets ?? []) {
+        const task = s.tasks.find((t) => t.id === target.taskId);
+        if (task && +new Date(target.at) < +new Date(task.deadline)) task.targetAt = target.at;
+      }
     });
     reactTo("jadwal_diterima");
   }
 
-  function finish() {
-    if (!active || lock) return;
-    const untouched = !active.messages.some((m) => m.role === "user");
-    if (untouched && active.status === "open") return; // already a fresh conversation
-    act((s) => { const x = s.sessions.find((y) => y.id === active.id); if (x && x.status === "open") Object.assign(x, { status: "closed" }, summarize(x.messages)); });
-    newSession();
+  async function finish() {
+    if (lock || sending.current || changing.current) return;
+    const untouched = active?.status === "open" && !active.messages.some((m) => m.role === "user");
+    if (untouched) return;
+    changing.current = true;
+    setNotice("");
+    try {
+      if (active?.status === "open") {
+        const { summary } = await api<{ summary?: string }>("/chat/sessions/" + active.id + "/close", "POST");
+        act((s) => {
+          const session = s.sessions.find((x) => x.id === active.id);
+          if (session) Object.assign(session, { status: "closed", summary });
+        });
+      }
+      await newSession();
+    } catch (e) { fail(e); }
+    finally { changing.current = false; }
   }
-  function remove(ses: ChatSession) {
-    if (!confirm(`Hapus percakapan "${ses.title}"? Isinya tidak bisa dikembalikan.`)) return;
-    act((s) => { s.sessions = s.sessions.filter((x) => x.id !== ses.id); });
-    if (ses.id === activeId) newSession();
+
+  async function selectSession(id: string) {
+    if (changing.current || sending.current) return;
+    changing.current = true;
+    setListOpen(false);
+    setNotice("");
+    try {
+      await readSession(id);
+      setActiveId(id);
+    } catch (e) { fail(e); }
+    finally { changing.current = false; }
   }
-  function report() {
-    if (!active) return;
-    act((s) => { const x = s.sessions.find((y) => y.id === active.id); if (x) x.reportedAt = new Date().toISOString(); });
+
+  async function remove(ses: ChatSession) {
+    if (sending.current || changing.current || !confirm('Hapus percakapan "' + ses.title + '"? Isinya tidak bisa dikembalikan.')) return;
+    changing.current = true;
+    try {
+      await api("/chat/sessions/" + ses.id, "DELETE");
+      act((s) => { s.sessions = s.sessions.filter((item) => item.id !== ses.id); });
+      if (ses.id === activeId) {
+        setActiveId(null);
+        await loadChat();
+      }
+    } catch (e) { fail(e); }
+    finally { changing.current = false; }
   }
 
   const lastUserCount = active?.messages.filter((m) => m.role === "user").length ?? 0;
@@ -226,7 +382,7 @@ export default function Curhat() {
           return (
             <li key={s.id} className="group relative">
               <button
-                onClick={() => { setActiveId(s.id); setListOpen(false); }}
+                onClick={() => selectSession(s.id)}
                 aria-current={on ? "true" : undefined}
                 className={`flex w-full items-center gap-3 px-3 py-2.5 text-left transition-colors ${on ? "bg-pen-wash/70" : "hover:bg-ink/5"}`}
               >
@@ -289,7 +445,7 @@ export default function Curhat() {
             <p className="text-sm font-medium text-redink">Ingin ditindaklanjuti konselor?</p>
             <p className="mt-1 text-xs text-ink-soft">Isi curhat tidak ikut dibagikan.</p>
             <div className="mt-3 flex items-center gap-3">
-              <Button size="sm" variant="destructive" onClick={report}>Kabari konselor</Button>
+              <Link href="/konsultasi" className={buttonVariants({ variant: "destructive", size: "sm" })}>Jadwalkan konsultasi</Link>
               <Link href="/bantuan" className="text-sm font-medium text-redink underline">Hotline</Link>
             </div>
           </>
@@ -332,29 +488,63 @@ export default function Curhat() {
             const newDay = !prev || !sameDay(m.createdAt, prev.createdAt);
             const first = newDay || prev.role !== m.role; // the first of a run gets the bubble's tail
             const mine = m.role === "user";
+            const taskCard = m.card?.type === "task" ? m.card : null;
+            const taskSaved = taskCard && tasks.some((task) => task.id === m.id);
+            const move = m.card?.type === "task-status" ? m.card : null;
+            const statusSaved = move && tasks.some((task) => task.id === move.taskId && task.status === move.to);
             return (
               <div key={m.id} className={first ? "pt-3" : "pt-0.5"}>
                 {newDay && <p className="mx-auto mb-3 w-fit rounded-lg bg-white/90 px-3 py-1 text-xs font-medium text-ink-soft shadow-sm">{dayLabel(m.createdAt)}</p>}
                 <div className={mine ? "flex justify-end" : "flex"}>
                   <div className={`max-w-[85%] sm:max-w-[70%] ${m.card ? "w-full" : ""}`}>
                     <div className={`bubble ${mine ? "bg-[#dde4ff]" : "bg-white"} ${first ? (mine ? "bubble-out rounded-tr-none" : "bubble-in rounded-tl-none") : ""}`}>
-                      {m.text}
+                      {mine ? m.text : assistantText(m.text)}
                       <span className="float-right ml-3 mt-2 flex translate-y-1 items-center gap-0.5 text-[0.68rem] leading-none text-ink-soft">
-                        {fmtTime(m.createdAt)}{mine && <Icon name="seen" size={16} className="text-pen" aria-label="Dibaca" />}
+                        {fmtTime(m.createdAt)}{mine && m.id !== pendingMessageId && <Icon name="seen" size={16} className="text-pen" aria-label="Dibaca" />}
                       </span>
                     </div>
                     {m.card?.type === "crisis" && <div className="mt-2 space-y-3"><CrisisCard /><NearbyHelp campus={user?.campus} /></div>}
+                    {statusSaved && (
+                      <p className="mt-1 flex items-center gap-1.5 px-1 text-xs font-medium text-mint-deep"><Icon name="check" size={14} /> Status tersimpan. <Link href="/tugas" className="underline">Lihat Tugas</Link></p>
+                    )}
+                    {taskCard && (
+                      <div className="mt-1 rounded-xl bg-white p-4 shadow-sm">
+                        <p className="font-display font-medium">{taskCard.draft.title}</p>
+                        <p className="mt-1 text-sm text-ink-soft">{[
+                          taskCard.draft.courseName,
+                          taskCard.draft.deadline ? `Tenggat ${fmtDate(taskCard.draft.deadline)} ${fmtTime(taskCard.draft.deadline)}` : "Tenggat belum disebut",
+                          taskCard.draft.difficulty ? `Kesulitan ${taskCard.draft.difficulty}` : null,
+                          taskCard.draft.estimateMinutes ? `±${taskCard.draft.estimateMinutes} menit` : null,
+                        ].filter(Boolean).join(" · ")}</p>
+                        {taskCard.draft.description && <p className="mt-2 whitespace-pre-wrap break-words text-sm">{taskCard.draft.description}</p>}
+                        {taskSaved ? (
+                          <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-mint-deep"><Icon name="check" size={18} /> Masuk ke Tugas. <Link href="/tugas" className="underline">Lihat atau ubah</Link></p>
+                        ) : taskCard.draft.deadline && (
+                          <Button className="mt-3" size="sm" onClick={() => act((s) => {
+                            if (s.user?.id && s.user.id === user?.id) addTaskDraft(s, taskCard.draft, m.id);
+                          })}>Tambahkan ke Tugas</Button>
+                        )}
+                      </div>
+                    )}
                     {m.card?.type === "schedule" && (
                       <div className="mt-1 rounded-xl bg-white p-4 shadow-[0_1px_1px_rgb(0_0_0/0.12)]">
                         <p className="font-display font-medium">Usulan blok belajar</p>
                         <ul className="mt-2 space-y-1.5">
                           {m.card.blocks.map((b, i) => (
                             <li key={i} className="flex items-center gap-3 rounded-lg bg-[#f3f0ea] px-3 py-2 text-sm">
-                              <span className="w-24 shrink-0 font-medium capitalize tabular-nums">{fmtDayShort(b.start)} {fmtTime(b.start)}</span>
+                              <span className="shrink-0 font-medium capitalize tabular-nums">{fmtDayShort(b.start)} {fmtTime(b.start)}–{fmtTime(b.end)}</span>
                               <span className="truncate">{b.title}</span>
                             </li>
                           ))}
                         </ul>
+                        {!!m.card.targets?.length && (
+                          <div className="mt-3 text-sm text-ink-soft">
+                            <p className="font-medium">Target selesai pribadi</p>
+                            <ul className="mt-1 space-y-1">
+                              {m.card.targets.map((target) => <li key={target.taskId}>{target.title} · {fmtDate(target.at)} {fmtTime(target.at)}</li>)}
+                            </ul>
+                          </div>
+                        )}
                         {m.card.accepted ? (
                           <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-mint-deep"><Icon name="check" size={18} /> Masuk ke kalender. <Link href="/kalender" className="underline">Lihat</Link></p>
                         ) : (
@@ -381,7 +571,7 @@ export default function Curhat() {
             <div className={`mt-3 rounded-xl bg-white p-4 shadow-sm ${info ? "xl:hidden" : ""}`}>
               <p className="font-medium text-redink">Kedengarannya sangat berat. Mau konselor menghubungimu?</p>
               <div className="mt-2 flex flex-wrap gap-2">
-                <Button size="sm" variant="destructive" onClick={report}>Kabari konselor</Button>
+                <Link href="/konsultasi" className={buttonVariants({ variant: "destructive", size: "sm" })}>Jadwalkan konsultasi</Link>
                 <Link href="/bantuan" className={buttonVariants({ variant: "outline", size: "sm" })}>Lihat hotline</Link>
               </div>
             </div>
@@ -393,6 +583,9 @@ export default function Curhat() {
           <div ref={endRef} />
         </div>
 
+        {notice && <p role="status" className="px-4 pb-2 text-sm text-ink-soft">{notice}{!activeId && user?.id &&
+          <button className="ml-2 underline" onClick={loadChat}>Coba lagi</button>}</p>}
+        {ready && !user?.id && <p className="px-4 pb-3 text-sm text-ink-soft">Untuk memakai AI, <Link href="/masuk?lanjut=/curhat" className="underline">masuk</Link> atau <Link href="/daftar" className="underline">daftar akun</Link>.</p>}
         {lock ? (
           <div className="px-3 pb-[max(1rem,env(safe-area-inset-bottom))] pt-2 sm:px-5" role="status">
             <div className="rounded-2xl bg-redink-wash p-4 shadow-sm">
@@ -403,7 +596,7 @@ export default function Curhat() {
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <Link href="/bantuan" className={buttonVariants({ variant: "destructive", size: "sm" })}>Bantuan terdekat</Link>
-                <Button size="sm" variant="outline" onClick={report} disabled={!!active?.reportedAt}>{active?.reportedAt ? "Konselor sudah dikabari" : "Kabari konselor"}</Button>
+                <Link href="/konsultasi" className={buttonVariants({ variant: "outline", size: "sm" })}>Jadwalkan konsultasi</Link>
               </div>
             </div>
           </div>
@@ -428,6 +621,33 @@ export default function Curhat() {
                 ))}
               </div>
             )}
+            <details className="mb-2 rounded-xl bg-white/85 px-3 py-2 text-xs text-ink-soft">
+              <summary className="cursor-pointer font-medium text-pen">Preferensi jadwal dan jurnal{selectedJournal ? " · jurnal dipilih" : ""}</summary>
+              <div className="mt-2 flex flex-wrap items-end gap-3">
+                <label className="grid gap-1">
+                  Batas belajar per hari
+                  <select disabled={typing} value={dailyMinutes} onChange={(e) => setDailyMinutes(Number(e.target.value))} className="rounded-lg border border-line bg-white px-2 py-1.5">
+                    {[45, 60, 90, 120].map((minutes) => <option key={minutes} value={minutes}>{minutes} menit</option>)}
+                  </select>
+                </label>
+                <label className="grid gap-1">
+                  Jurnal untuk balasan berikutnya
+                  <select disabled={typing} value={journalId} onChange={(e) => { setJournalId(e.target.value); setSendJournalNote(false); }} className="rounded-lg border border-line bg-white px-2 py-1.5">
+                    <option value="">Jangan bagikan jurnal</option>
+                    {journals.slice().sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt)).map((entry) => (
+                      <option key={entry.id} value={entry.id}>{fmtDate(entry.createdAt)}, {fmtTime(entry.createdAt)} · {moodOf(entry.mood)?.label ?? entry.mood}</option>
+                    ))}
+                  </select>
+                </label>
+                {selectedJournal && (
+                  <label className="flex items-center gap-1.5 pb-1.5">
+                    <input type="checkbox" disabled={typing} checked={sendJournalNote} onChange={(e) => setSendJournalNote(e.target.checked)} className="accent-pen" />
+                    Sertakan isi catatan ke AI (maks. 600 karakter)
+                  </label>
+                )}
+              </div>
+              {selectedJournal && <p className="mt-2">Mood jurnal ini dikirim ke AI untuk satu balasan Curhat atau usulan jadwal.</p>}
+            </details>
             <form onSubmit={(e) => { e.preventDefault(); send(text); }} className="flex items-end gap-1.5">
               <textarea
                 value={text}
