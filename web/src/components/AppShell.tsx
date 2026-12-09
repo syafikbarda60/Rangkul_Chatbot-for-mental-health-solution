@@ -1,4 +1,5 @@
 "use client";
+import { PopHost } from "./Pop";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -193,6 +194,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {!(ready && user) && <div className="neu-inset h-64 animate-pulse rounded-2xl" aria-label="Memuat" />}
         <div hidden={!(ready && user)} className="h-full">{children}</div>
       </main>
+      <PopHost />
 
       {/* Mobile bottom nav */}
       <nav aria-label="Navigasi utama" className="neu-raised fixed inset-x-3 bottom-3 z-30 grid grid-cols-6 rounded-2xl p-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] lg:hidden">

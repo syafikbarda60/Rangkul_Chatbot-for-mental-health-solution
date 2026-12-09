@@ -164,6 +164,7 @@
 @keyframes rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 .bar-rise { transform-origin: bottom; animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 
+@keyframes pop-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
 @keyframes blink { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
 .typing-dot { animation: blink 1.2s infinite both; }
 

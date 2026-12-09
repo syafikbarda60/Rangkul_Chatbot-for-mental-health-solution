@@ -1,5 +1,6 @@
 "use client";
 import { Suggest } from "@/components/ui/suggest";
+import { ask, cheer } from "@/components/Pop";
 import { SUBJECT_IDEAS } from "@/lib/data";
 import { useState } from "react";
 import { Field } from "./kit";
@@ -76,10 +77,12 @@ export function TaskForm({ task, courses, onDone }: { task?: Task; courses: Stat
       else s.tasks.push({ ...data, id: uid(), source: "manual", createdAt: new Date().toISOString() });
     });
     onDone();
+    if (task) cheer("Tugas diperbarui", "Perubahannya sudah tersimpan.", "nod");
+    else cheer("Tugas tercatat!", "Aku bantu ingatkan sebelum tenggatnya, ya.", "happy");
   }
 
-  function remove() {
-    if (!task || !confirm(`Hapus tugas "${task.title}"?`)) return;
+  async function remove() {
+    if (!task || !(await ask(`Hapus tugas "${task.title}"?`, "Blok belajar untuk tugas ini juga ikut terhapus."))) return;
     act((s) => {
       s.tasks = s.tasks.filter((t) => t.id !== task.id);
       s.blocks = s.blocks.filter((b) => b.taskId !== task.id);

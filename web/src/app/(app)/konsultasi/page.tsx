@@ -1,4 +1,5 @@
 "use client";
+import { ask } from "@/components/Pop";
 import { useMemo, useState } from "react";
 import { Icon } from "@/components/Icon";
 import { Field, Modal, PageHeader, panel } from "@/components/kit";
@@ -39,8 +40,8 @@ export default function Konsultasi() {
     }));
     setDone(true);
   }
-  function cancel(id: string) {
-    if (!confirm("Batalkan sesi ini?")) return;
+  async function cancel(id: string) {
+    if (!(await ask("Batalkan sesi ini?", "Kamu bisa memesan jadwal lain kapan saja.", { ok: "Batalkan sesi", face: "sad" }))) return;
     act((s) => { s.bookings = s.bookings.filter((b) => b.id !== id); });
   }
 

@@ -1,4 +1,5 @@
 "use client";
+import { cheer } from "@/components/Pop";
 import { useMemo, useState } from "react";
 import { Icon } from "@/components/Icon";
 import { Field, Modal, PageHeader, panel } from "@/components/kit";
@@ -62,6 +63,7 @@ export default function Kalender() {
       start: new Date(String(f.get("start"))).toISOString(), end: new Date(String(f.get("end"))).toISOString(),
     }));
     setAdding(false);
+    cheer("Blok belajar masuk kalender!", "Waktunya sudah kamu siapkan. Semangat!", "celebrate");
   }
   const defaultStart = new Date(); defaultStart.setHours(defaultStart.getHours() + 1, 0, 0, 0);
 

@@ -1,5 +1,6 @@
 "use client";
 import { Suggest } from "@/components/ui/suggest";
+import { cheer } from "@/components/Pop";
 import { SUBJECT_IDEAS } from "@/lib/data";
 import { useState } from "react";
 import { Icon } from "./Icon";
@@ -45,12 +46,14 @@ export function AutoFill({ courses, onDone }: { courses: State["courses"]; onDon
 
   function save() {
     const fallback = new Date(Date.now() + 3 * 864e5).toISOString();
+    const kept = drafts!.filter((x) => x.keep && x.title.trim());
     act((s) => {
-      for (const d of drafts!.filter((x) => x.keep && x.title.trim())) {
+      for (const d of kept) {
         addTaskDraft(s, { ...d, title: d.title.trim(), deadline: d.deadline ?? fallback }, uid());
       }
     });
     onDone();
+    if (kept.length) cheer(`${kept.length} tugas ditambahkan!`, "Semuanya sudah masuk ke board. Satu per satu, ya.", "excited");
   }
 
   if (!drafts) {

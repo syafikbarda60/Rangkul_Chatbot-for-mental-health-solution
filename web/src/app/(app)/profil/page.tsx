@@ -1,4 +1,5 @@
 "use client";
+import { ask, cheer } from "@/components/Pop";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/Icon";
 import { Field, PageHeader, panel } from "@/components/kit";
@@ -10,7 +11,6 @@ import { Input } from "@/components/ui/input";
 
 export default function Profil() {
   const { user, sessions, journals, tasks, courses, autoPlan } = useRangkul();
-  const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
   const [perm, setPerm] = useState<NotificationPermission | "none">("default");
   // Read once on mount: the browser's permission lives outside React.
@@ -22,11 +22,11 @@ export default function Profil() {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     act((s) => { if (s.user) Object.assign(s.user, { name: String(f.get("name")).trim(), campus: String(f.get("campus")).trim() }); });
-    setSaved(true);
+    cheer("Profil tersimpan", undefined, "wink");
   }
   async function wipe(what: "sessions" | "journals") {
     const label = what === "sessions" ? "semua percakapan curhat" : "semua jurnal";
-    if (!confirm(`Hapus ${label}? Tindakan ini tidak bisa dibatalkan.`)) return;
+    if (!(await ask(`Hapus ${label}?`, "Tindakan ini tidak bisa dibatalkan."))) return;
     try {
       if (what === "sessions" && user?.id) await api("/chat/sessions", "DELETE");
       act((s) => {
@@ -40,7 +40,7 @@ export default function Profil() {
     act((s) => { s.courses = s.courses.filter((c) => c.id !== id); s.tasks.forEach((t) => { if (t.courseId === id) t.courseId = null; }); });
   }
   async function deleteAccount() {
-    if (prompt('Ketik "HAPUS" untuk menghapus akun beserta seluruh datanya.') !== "HAPUS") return;
+    if (!(await ask("Hapus akun?", "Akun beserta seluruh datanya akan dihapus dan tidak bisa dikembalikan.", { ok: "Hapus akun", face: "sad", word: "HAPUS" }))) return;
     try {
       if (user?.id) await api("/me", "DELETE");
       resetAll();
@@ -63,14 +63,11 @@ export default function Profil() {
       <div className="grid gap-5 lg:grid-cols-2">
         <section className={`${panel} p-6`}>
           <h2 className="text-base font-medium">Data diri</h2>
-          <form onSubmit={save} onChange={() => setSaved(false)} className="mt-4 space-y-4">
+          <form onSubmit={save} className="mt-4 space-y-4">
             <Field label="Nama panggilan"><Input name="name" required defaultValue={user?.name} /></Field>
             <Field label="Email"><Input value={user?.email ?? ""} disabled /></Field>
             <Field label="Kampus"><Input name="campus" defaultValue={user?.campus} /></Field>
-            <div className="flex items-center gap-3">
-              <Button>Simpan</Button>
-              {saved && <span role="status" className="text-sm font-semibold text-mint-deep">Tersimpan.</span>}
-            </div>
+            <Button>Simpan</Button>
           </form>
           {user?.consentAt && <p className="mt-5 text-sm text-ink-soft">Persetujuan penggunaan data diberikan {fmtDayLong(user.consentAt)}.</p>}
         </section>

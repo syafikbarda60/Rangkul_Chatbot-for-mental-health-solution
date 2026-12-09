@@ -1,4 +1,5 @@
 "use client";
+import { ask } from "@/components/Pop";
 import Link from "next/link";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { CrisisCard } from "@/components/CrisisCard";
@@ -334,7 +335,7 @@ export default function Curhat() {
   }
 
   async function remove(ses: ChatSession) {
-    if (sending.current || changing.current || !confirm('Hapus percakapan "' + ses.title + '"? Isinya tidak bisa dikembalikan.')) return;
+    if (sending.current || changing.current || !(await ask('Hapus percakapan "' + ses.title + '"?', 'Isinya tidak bisa dikembalikan.'))) return;
     changing.current = true;
     try {
       await api("/chat/sessions/" + ses.id, "DELETE");

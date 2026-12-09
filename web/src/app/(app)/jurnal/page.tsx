@@ -1,4 +1,5 @@
 "use client";
+import { ask, cheer } from "@/components/Pop";
 import Link from "next/link";
 import { useState } from "react";
 import { Icon } from "@/components/Icon";
@@ -17,14 +18,13 @@ export default function JurnalPage() {
   const [mood, setMood] = useState<Mood | null>(null);
   const [content, setContent] = useState("");
   const [query, setQuery] = useState("");
-  const [saved, setSaved] = useState("");
 
   const sorted = [...journals].sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt));
   const shown = query ? sorted.filter((j) => j.content.toLowerCase().includes(query.toLowerCase())) : sorted;
   const words = content.trim() ? content.trim().split(/\s+/).length : 0;
 
   function startEdit(j: Journal) {
-    setEditing(j); setMood(j.mood); setContent(j.content); setSaved("");
+    setEditing(j); setMood(j.mood); setContent(j.content);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   function reset() { setEditing(null); setMood(null); setContent(""); }
@@ -36,11 +36,12 @@ export default function JurnalPage() {
       if (j) Object.assign(j, { mood, content: content.trim() });
       else s.journals.unshift({ id: uid(), mood, content: content.trim(), createdAt: new Date().toISOString() });
     });
-    setSaved(editing ? "Jurnal diperbarui." : "Jurnal tersimpan. Terima kasih sudah menulis hari ini.");
+    if (editing) cheer("Jurnal diperbarui", "Catatanmu sudah tersimpan.", "nod");
+    else cheer("Jurnal tersimpan", "Terima kasih sudah menulis hari ini. Itu langkah kecil yang berarti.", "love");
     reset();
   }
-  function remove(j: Journal) {
-    if (!confirm("Hapus catatan jurnal ini? Isinya tidak bisa dikembalikan.")) return;
+  async function remove(j: Journal) {
+    if (!(await ask("Hapus catatan jurnal ini?", "Isinya tidak bisa dikembalikan."))) return;
     act((s) => { s.journals = s.journals.filter((x) => x.id !== j.id); });
     if (editing?.id === j.id) reset();
   }
@@ -76,7 +77,6 @@ export default function JurnalPage() {
               <Button onClick={save} disabled={!mood || !content.trim()}>{editing ? "Simpan perubahan" : "Simpan jurnal"}</Button>
             </div>
           </div>
-          {saved && <p role="status" className="mt-3 rounded-2xl bg-mint/60 px-4 py-2.5 text-sm font-semibold text-mint-deep">{saved}</p>}
         </section>
 
         <section className={`${panel} p-4 sm:p-5`} aria-label="Mood 7 hari">
