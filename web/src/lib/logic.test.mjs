@@ -2,12 +2,48 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { isCrisis, normalize } from "./crisis.ts";
-import { weekLoad } from "./workload.ts";
-import { parseAnnouncement } from "./autofill.ts";
+import { visibleScheduleBlocks, weekLoad } from "./workload.ts";
+import { parseAnnouncement, parseWibDeadline, requestsTaskAddition, statedDeadline } from "./autofill.ts";
 import { autoBlocks, proposeBlocks, respond } from "./mock-ai.ts";
+import { proposeTaskPlan } from "./server/schedule.ts";
 import { checkIns } from "./notifications.ts";
 import { lockedUntil, mapsUrl } from "./safety.ts";
 import { streakDays } from "./format.ts";
+import { requestedTaskStatus, taskForStatusChange } from "./task-status.ts";
+
+test("upcoming study blocks follow the linked task status without deleting past or unrelated blocks", () => {
+  const now = new Date("2026-12-09T12:00:00Z");
+  const start = "2026-12-10T12:00:00Z";
+  const end = "2026-12-10T13:00:00Z";
+  const task = { id: "erd", status: "done" };
+  const blocks = [
+    { id: "erd-next", taskId: "erd", start, end },
+    { id: "erd-past", taskId: "erd", start: "2026-12-08T12:00:00Z", end: "2026-12-08T13:00:00Z" },
+    { id: "another", taskId: "essay", start, end },
+    { id: "standalone", taskId: null, start, end },
+  ];
+  assert.deepEqual(visibleScheduleBlocks(blocks, [task, { id: "essay", status: "doing" }], now).map((b) => b.id),
+    ["erd-past", "another", "standalone"]);
+  assert.deepEqual(visibleScheduleBlocks(blocks, [{ ...task, status: "todo" }], now), blocks);
+});
+
+test("chat moves a task to the requested destination and keeps ambiguous references unresolved", () => {
+  const a = { id: "a", title: "Laporan Statistika", status: "doing" };
+  const b = { id: "b", title: "ERD sistem perpustakaan", status: "doing" };
+  const request = "Itu bukannya udah Doing ya? Bisa minta tolong pindahkan ke To Do ga?";
+  assert.equal(requestedTaskStatus(request), "todo");
+  assert.equal(taskForStatusChange(request, [a, b], []), undefined);
+  assert.equal(taskForStatusChange(request, [a], []), a);
+  assert.equal(taskForStatusChange("pindahkan tugas dari Doing ke To Do", [a], []), a);
+  assert.equal(taskForStatusChange("Pindahkan tugas ERD ke To do", [a, b], []), b);
+  assert.equal(taskForStatusChange("Pindahkan tugas Geografi dari Doing ke To Do", [a], []), undefined);
+  const latest = [{ id: "m", text: "Ini blok belajar yang diminta.", role: "assistant", card: { type: "schedule", blocks: [{ taskId: "b" }] } }];
+  assert.equal(taskForStatusChange(request, [a, b], latest), b);
+  assert.equal(requestedTaskStatus('Pindahkan "ERD sistem perpustakaan" dari Done ke Doing'), "doing");
+  assert.equal(requestedTaskStatus("Tandai laporan itu selesai ya"), "done");
+  assert.equal(requestedTaskStatus("Jangan pindahkan ke To Do"), null);
+  assert.equal(requestedTaskStatus("Kalau aku pindahkan ke Done, hasilnya gimana?"), null);
+});
 
 test("crisis: catches plain, slang, leet and stretched phrasing", () => {
   for (const msg of [
@@ -159,4 +195,40 @@ test("mood streak: counts back from today, or from yesterday while today is empt
   assert.equal(streakDays(["2027-03-09T08:00:00", "2027-03-08T08:00:00"], now), 2); // today not written yet
   assert.equal(streakDays(["2027-03-07T08:00:00"], now), 0);
   assert.equal(streakDays([], now), 0);
+});
+
+test("chat task deadlines stay in the requested time zone and only clear commands auto-add", () => {
+  const now = new Date("2026-12-09T18:00:00Z");
+  const text = "Tolong tambahkan ke bagian tugas: Laporan. DL besok jam 21.00 WIB, matkul Biologi.";
+  assert.equal(requestsTaskAddition(text), true);
+  assert.equal(statedDeadline(text, now), "2026-12-11T14:00:00.000Z");
+  assert.equal(parseWibDeadline("besok jam 21.00 WITA", now), "2026-12-11T13:00:00.000Z");
+  assert.equal(parseWibDeadline("2026-02-30T21:00:00+07:00", now), null);
+  assert.equal(requestsTaskAddition("Jangan tambahkan tugas yang ini."), false);
+  assert.equal(requestsTaskAddition("Tolong buatkan tugas coding saya."), false);
+});
+
+test("a lighter study plan splits heavy tasks, leaves breaks, and proposes an earlier target", () => {
+  const now = new Date("2026-12-09T09:00:00Z");
+  const deadline = "2026-12-12T15:00:00Z";
+  const tasks = [{ id: "heavy", title: "Laporan", status: "todo", deadline, difficulty: "berat", estimateMinutes: 120 }];
+  const existing = [{ taskId: "other", start: "2026-12-09T12:00:00Z", end: "2026-12-09T12:30:00Z" }];
+  const plan = proposeTaskPlan(tasks, existing, now, { dailyMinutes: 90, lighter: true });
+  assert.ok(plan.blocks.length >= 4);
+  const minutesByDay = new Map([["2026-12-09", 30]]);
+  for (const [i, block] of plan.blocks.entries()) {
+    const minutes = (block.end - block.start) / 60000;
+    assert.ok(minutes <= 30);
+    const day = block.start.toISOString().slice(0, 10);
+    minutesByDay.set(day, (minutesByDay.get(day) ?? 0) + minutes);
+    const previous = plan.blocks[i - 1] ?? existing[0];
+    assert.ok(+block.start - +new Date(previous.end) >= 10 * 60000);
+  }
+  assert.ok([...minutesByDay.values()].every((minutes) => minutes <= 60));
+  assert.equal(plan.targets.length, 1);
+  assert.ok(Date.parse(plan.targets[0].at) < Date.parse(deadline));
+  assert.equal(tasks[0].deadline, deadline);
+  const partial = proposeTaskPlan([{ ...tasks[0], deadline: "2026-12-09T13:00:00Z" }], existing, now, { lighter: true });
+  assert.ok(partial.blocks.length);
+  assert.equal(partial.targets.length, 0);
 });
