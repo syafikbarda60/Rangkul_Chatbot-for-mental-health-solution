@@ -24,6 +24,18 @@ const plain = "grid size-10 shrink-0 place-items-center rounded-full text-ink-so
 const still = (m: SlimeMood) => `/landing/slime/stills/${m.toLowerCase().replaceAll("_", "-")}.webp`;
 // The time beside each chat in the list, as a chat app writes it.
 const listTime = (d: string) => sameDay(d, new Date()) ? fmtTime(d) : sameDay(d, new Date(Date.now() - 864e5)) ? "Kemarin" : Date.now() - +new Date(d) < 6 * 864e5 ? fmtDayShort(d) : fmtDate(d);
+// How the slime answers the topic of Rangkul's own reply, for a few seconds after it lands, before it
+// settles back into the feeling of what you wrote.
+type Topic = NonNullable<ChatMessage["category"]> | "jadwal_diterima";
+const REACT: Record<Topic, { mood: SlimeMood; line: string } | null> = {
+  krisis: { mood: "Hug", line: "Aku di sini. Kamu tidak sendirian." },
+  atur_tugas: { mood: "Nod", line: "Yuk, kita bagi pelan-pelan." },
+  tambah_tugas: { mood: "Happy", line: "Siap, kita catat tugasnya!" },
+  di_luar_topik: { mood: "Shy", line: "Hehe, yang itu bukan bagianku." },
+  sapaan: { mood: "Greet", line: "Hai! Senang kamu mampir." },
+  jadwal_diterima: { mood: "Celebrate", line: "Yay, sudah masuk kalender!" },
+  curhat: null, // a heart-to-heart keeps your own feeling (below)
+};
 const dayLabel = (d: string) => sameDay(d, new Date()) ? "Hari ini" : sameDay(d, new Date(Date.now() - 864e5)) ? "Kemarin" : fmtDayLong(d);
 
 export default function Curhat() {
@@ -38,6 +50,16 @@ export default function Curhat() {
   const [infoSheet, setInfoSheet] = useState(false); // the same info as a sheet on smaller screens
   const endRef = useRef<HTMLDivElement>(null);
   const booted = useRef(false);
+  const [react, setReact] = useState<{ mood: SlimeMood; line: string } | null>(null);
+  const reactTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  function reactTo(topic: Topic) {
+    const r = REACT[topic];
+    if (!r) return;
+    clearTimeout(reactTimer.current);
+    setReact(r);
+    reactTimer.current = setTimeout(() => setReact(null), 4500);
+  }
+  useEffect(() => () => clearTimeout(reactTimer.current), []);
 
   const active = sessions.find((s) => s.id === activeId) ?? null;
   const ordered = useMemo(() => [...sessions].sort((a, b) => +new Date(b.lastMessageAt) - +new Date(a.lastMessageAt)), [sessions]);
@@ -60,13 +82,17 @@ export default function Curhat() {
   const lastUser = active?.messages.findLast((m) => m.role === "user");
   const felt = lastUser ? feel(lastUser.text) : NEUTRAL;
   const neutral = (m: SlimeMood) => m === "Listening" || m === "Idle";
+  // What the slime shows, strongest first: what you are writing now, then thinking while it replies, then its
+  // reaction to the topic of its reply, then the feeling of the last thing you sent.
   const mood: SlimeMood = draft
     ? (live.mood === "Listening" ? "Reading" : live.mood)
     : typing ? (neutral(felt.mood) ? "Thinking" : felt.mood)
+    : react ? react.mood
     : neutral(felt.mood) ? "Idle" : felt.mood;
   const say = draft
     ? (live.heard ? live.line : "Aku dengarkan...")
     : typing ? "Sebentar, aku pikirkan dulu..."
+    : react ? react.line
     : lastUser ? felt.line : "Hai, aku Rangkul. Cerita apa saja boleh.";
   const heard = draft ? live.heard : felt.heard;
   // Under the name in the top bar, like a chat app's "online" line.
@@ -87,23 +113,6 @@ export default function Curhat() {
     }));
   }
 
-  // Open: close idle sessions, resume a fresh one or start new; ?mulai=atur asks for a schedule right away.
-  useEffect(() => {
-    if (!ready || booted.current) return; // wait for the persisted store, not the empty server snapshot
-    booted.current = true;
-    closeIdle();
-    const recent = ordered.find((s) => s.status === "open" && Date.now() - +new Date(s.lastMessageAt) < RESUME_MS);
-    // One-time boot from the persisted store (an external system), so setState here is intended.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    const id = recent?.id ?? newSession();
-    setActiveId(id);
-    setInfo(matchMedia("(min-width: 1536px)").matches); // open beside the chat when there is room for it
-    if (new URLSearchParams(window.location.search).get("mulai") === "atur") {
-      window.history.replaceState(null, "", "/curhat");
-      send("Tolong bantu bagi waktu tugasku minggu ini.", id);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready]);
 
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" }); }, [active?.messages.length, typing]);
 
@@ -130,10 +139,28 @@ export default function Curhat() {
       if (reply.category === "krisis") { s.chatLockUntil = new Date(Date.now() + LOCK_MS).toISOString(); s.lastCrisisAt = at; }
     });
     // Crisis replies are deterministic and immediate (no model call); others simulate model latency.
-    if (reply.category === "krisis") return post();
+    if (reply.category === "krisis") { post(); reactTo("krisis"); return; }
     setTyping(true);
-    setTimeout(() => { post(); setTyping(false); }, 900 + Math.min(1600, reply.text.length * 6));
+    setTimeout(() => { post(); setTyping(false); reactTo(reply.category); }, 900 + Math.min(1600, reply.text.length * 6));
   }
+
+  // Open: close idle sessions, resume a fresh one or start new; ?mulai=atur asks for a schedule right away.
+  useEffect(() => {
+    if (!ready || booted.current) return; // wait for the persisted store, not the empty server snapshot
+    booted.current = true;
+    closeIdle();
+    const recent = ordered.find((s) => s.status === "open" && Date.now() - +new Date(s.lastMessageAt) < RESUME_MS);
+    // One-time boot from the persisted store (an external system), so setState here is intended.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    const id = recent?.id ?? newSession();
+    setActiveId(id);
+    setInfo(matchMedia("(min-width: 1536px)").matches); // open beside the chat when there is room for it
+    if (new URLSearchParams(window.location.search).get("mulai") === "atur") {
+      window.history.replaceState(null, "", "/curhat");
+      send("Tolong bantu bagi waktu tugasku minggu ini.", id);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready]);
 
   function acceptSchedule(messageId: string) {
     act((s) => {
@@ -142,6 +169,7 @@ export default function Curhat() {
       m.card.accepted = true;
       m.card.blocks.forEach((b) => s.blocks.push({ ...b, id: uid() }));
     });
+    reactTo("jadwal_diterima");
   }
 
   function finish() {
@@ -380,9 +408,21 @@ export default function Curhat() {
             </div>
           </div>
         ) : active?.status === "open" && (
-          <div className="px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-3">
+          <div className="relative px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-3">
+            {/* Rangkul's own frame above the chat's controls, so neither it nor the quick replies get cropped: its
+                face reads along as you write, thinks while it replies, reacts to the topic of its reply, then
+                holds how you feel, and its line says so. Hidden while "Info Rangkul" shows the big one. */}
+            <div className={`mb-2 flex items-center gap-3 rounded-2xl bg-white/75 p-1.5 pr-3.5 shadow-[0_1px_2px_rgb(0_0_0/0.1)] ${info ? "xl:hidden" : ""}`}>
+              <span className="size-[4.5rem] shrink-0 overflow-hidden rounded-xl bg-pen-wash/60">
+                <Slime mood={mood} greet={false} zoom={1.7} lift={0.02} label={`Rangkul, ${heard ? `merasa kamu ${heard}` : "mendengarkan"}`} />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[0.7rem] font-medium text-ink-soft">{heard ? `Rangkul merasa kamu ${heard}` : `Rangkul ${status}`}</span>
+                <span key={say} className="mt-0.5 line-clamp-2 block text-sm leading-snug text-ink animate-in fade-in duration-300">{say}</span>
+              </span>
+            </div>
             {!typing && (
-              <div className="no-scrollbar -mx-2 flex gap-2 overflow-x-auto px-2 pb-2 pt-1 sm:-mx-3 sm:px-3">
+              <div className="no-scrollbar -mx-2 mb-2 flex gap-2 overflow-x-auto px-2 py-0.5 [mask-image:linear-gradient(to_right,black_88%,transparent)] sm:-mx-3 sm:px-3">
                 {replies.map((r) => (
                   <button key={r} onClick={() => send(r)} className="shrink-0 rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-pen shadow-[0_1px_1px_rgb(0_0_0/0.12)] transition-colors hover:bg-pen-wash">{r}</button>
                 ))}
