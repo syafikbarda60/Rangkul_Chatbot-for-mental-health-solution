@@ -5,16 +5,19 @@ import { useState } from "react";
 import { AuthFrame } from "@/components/AuthFrame";
 import { Icon } from "@/components/Icon";
 import { Field, PasswordInput } from "@/components/kit";
-import { act, resetAll } from "@/lib/store";
+import { api } from "@/lib/api";
+import { startAccount } from "@/lib/store";
+import type { User } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
-type Draft = { name: string; email: string; campus: string };
+type Draft = { name: string; email: string; campus: string; password: string };
 
 export default function Daftar() {
   const router = useRouter();
   const [draft, setDraft] = useState<Draft | null>(null);
   const [error, setError] = useState("");
+  const [pending, setPending] = useState(false);
   const [agree, setAgree] = useState({ ai: false, emergency: false });
 
   function next(e: React.FormEvent<HTMLFormElement>) {
@@ -24,14 +27,22 @@ export default function Daftar() {
     if (pw.length < 8) return setError("Kata sandi minimal 8 karakter.");
     if (pw !== f.get("confirm")) return setError("Konfirmasi kata sandi belum sama.");
     setError("");
-    setDraft({ name: String(f.get("name")).trim(), email: String(f.get("email")).trim().toLowerCase(), campus: String(f.get("campus")).trim() });
+    setDraft({ name: String(f.get("name")).trim(), email: String(f.get("email")).trim().toLowerCase(), campus: String(f.get("campus")).trim(), password: pw });
   }
 
-  function create() {
-    if (!draft) return;
-    resetAll(); // a new account starts from fresh demo data
-    act((s) => { s.user = { ...draft, consentAt: new Date().toISOString() }; });
-    router.push("/dashboard");
+  async function create() {
+    if (!draft || pending || !agree.ai || !agree.emergency) return;
+    setPending(true);
+    setError("");
+    try {
+      const { user } = await api<{ user: User & { id: string } }>("/auth/daftar", "POST", { ...draft, consent: true });
+      startAccount(user);
+      router.push("/dashboard");
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setPending(false);
+    }
   }
 
   const aside = (
@@ -45,8 +56,8 @@ export default function Daftar() {
     return (
       <AuthFrame wide scene="day" mood="Thinking" title="Sebelum mulai" lead="Baca dulu bagaimana Rangkul memakai datamu." aside={aside}>
         <ul className="grid gap-3 text-[0.9rem] sm:grid-cols-3 sm:gap-5">
-          <li className="flex gap-3 sm:flex-col sm:gap-2"><Icon name="lock" className="mt-0.5 shrink-0 text-pen" /><span>Isi curhat, jurnal, dan ringkasan sesi dienkripsi dan hanya bisa dibaca dari akunmu.</span></li>
-          <li className="flex gap-3 sm:flex-col sm:gap-2"><Icon name="spark" className="mt-0.5 shrink-0 text-pen" /><span>Untuk membalas, Rangkul mengirim pesanmu beserta ringkasan tugas dan jurnal terakhir ke penyedia model AI. Penyedia ini tidak memakai datamu untuk melatih model.</span></li>
+          <li className="flex gap-3 sm:flex-col sm:gap-2"><Icon name="lock" className="mt-0.5 shrink-0 text-pen" /><span>Isi curhat dienkripsi saat disimpan. Tugas, kalender, dan jurnal tersimpan di browser ini.</span></li>
+          <li className="flex gap-3 sm:flex-col sm:gap-2"><Icon name="spark" className="mt-0.5 shrink-0 text-pen" /><span>Untuk membalas, Rangkul dapat mengirim pesan, riwayat sesi, dan ringkasan tugas ke penyedia AI. Jurnal hanya dibagikan saat kamu memilihnya.</span></li>
           <li className="flex gap-3 sm:flex-col sm:gap-2"><Icon name="trash" className="mt-0.5 shrink-0 text-pen" /><span>Kamu bisa menghapus sesi curhat, jurnal, atau seluruh akun kapan saja dari halaman Profil.</span></li>
         </ul>
         <div className="mt-5 space-y-3 rounded-2xl neu-raised-sm p-4">
@@ -59,9 +70,10 @@ export default function Daftar() {
             Aku paham Rangkul bukan layanan darurat dan bukan aplikasi tenaga profesional, melainkan jembatan penghubung ke psikolog, konselor, atau dokter.
           </label>
         </div>
+        {error && <p role="alert" className="mt-3 text-sm font-semibold text-redink">{error}</p>}
         <div className="mt-5 flex gap-3">
-          <Button onClick={() => setDraft(null)} variant="outline">Kembali</Button>
-          <Button onClick={create} disabled={!agree.ai || !agree.emergency} className="flex-1">Setuju dan buat akun</Button>
+          <Button onClick={() => setDraft(null)} disabled={pending} variant="outline">Kembali</Button>
+          <Button onClick={create} disabled={pending || !agree.ai || !agree.emergency} className="flex-1">{pending ? "Membuat akun…" : "Setuju dan buat akun"}</Button>
         </div>
       </AuthFrame>
     );
