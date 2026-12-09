@@ -1,9 +1,10 @@
 "use client";
 import { useState } from "react";
 import { Icon } from "./Icon";
-import { courseIdFor, PRIORITY_LABEL } from "./TaskForm";
+import { addTaskDraft, PRIORITY_LABEL } from "./TaskForm";
 
-import { parseAnnouncement, type TaskDraft } from "@/lib/autofill";
+import { api } from "@/lib/api";
+import type { TaskDraft } from "@/lib/autofill";
 import { toLocalInput } from "@/lib/format";
 import { act, uid, type State } from "@/lib/store";
 import type { Priority } from "@/lib/types";
@@ -22,14 +23,19 @@ export function AutoFill({ courses, onDone }: { courses: State["courses"]; onDon
   const [text, setText] = useState("");
   const [drafts, setDrafts] = useState<(TaskDraft & { keep: boolean })[] | null>(null);
   const [reading, setReading] = useState(false);
+  const [error, setError] = useState("");
 
-  function read() {
+  async function read() {
     setReading(true);
-    // ponytail: short pause stands in for the AI call latency; the route handler replaces this.
-    setTimeout(() => {
-      setDrafts(parseAnnouncement(text, courses.map((c) => c.name)).map((d) => ({ ...d, keep: true })));
+    setError("");
+    try {
+      const { drafts } = await api<{ drafts: TaskDraft[] }>("/tasks/autofill", "POST", { text, courses: courses.map((c) => c.name) });
+      if (drafts.length) setDrafts(drafts.map((d) => ({ ...d, keep: true })));
+      else setError("Tidak ada tugas yang terbaca dari pengumuman ini.");
+    } catch (e) { setError((e as Error).message); }
+    finally {
       setReading(false);
-    }, 700);
+    }
   }
 
   const edit = (i: number, patch: Partial<TaskDraft & { keep: boolean }>) =>
@@ -39,10 +45,7 @@ export function AutoFill({ courses, onDone }: { courses: State["courses"]; onDon
     const fallback = new Date(Date.now() + 3 * 864e5).toISOString();
     act((s) => {
       for (const d of drafts!.filter((x) => x.keep && x.title.trim())) {
-        s.tasks.push({
-          id: uid(), title: d.title.trim(), courseId: courseIdFor(s, d.courseName ?? ""), priority: d.priority,
-          status: "todo", deadline: d.deadline ?? fallback, description: d.description, source: "ai", createdAt: new Date().toISOString(),
-        });
+        addTaskDraft(s, { ...d, title: d.title.trim(), deadline: d.deadline ?? fallback }, uid());
       }
     });
     onDone();
@@ -53,6 +56,7 @@ export function AutoFill({ courses, onDone }: { courses: State["courses"]; onDon
       <div className="space-y-4">
         <p className="text-sm text-ink-soft">Tempel teks pengumuman dari dosen, LMS, atau grup kelas. Pisahkan beberapa tugas dengan baris kosong.</p>
         <Textarea value={text} onChange={(e) => setText(e.target.value)} rows={8} maxLength={4000} placeholder={EXAMPLE} aria-label="Teks pengumuman" />
+        {error && <p role="alert" className="text-sm text-redink">{error}</p>}
         <div className="flex flex-wrap justify-between gap-2">
           <Button type="button" onClick={() => setText(EXAMPLE)} variant="ghost" size="sm">Pakai contoh</Button>
           <Button onClick={read} disabled={text.trim().length < 5 || reading}>
