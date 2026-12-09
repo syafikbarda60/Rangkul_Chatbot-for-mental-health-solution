@@ -17,4 +17,4 @@ Validate at boundary, trust nothing from client. Token proves mint, DB proves st
 
 ## Frontend swap
 
-`daftar/masuk` pages keep 8-char rule, but POST to API instead of `act()`. `middleware.ts` is pass-through until then — flip to 401 on `/api/*` (except auth + hotlines) once frontend sends cookies.
+`daftar/masuk` pages keep 8-char rule, but POST to API instead of `act()`. `proxy.ts` is pass-through until then — flip to 401 on `/api/*` (except auth + hotlines) once frontend sends cookies.

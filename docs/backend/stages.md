@@ -16,7 +16,7 @@ Auth/crypto rules: `docs/backend/auth.md`. Courses rule: `docs/backend/db-course
 - `POST /api/auth/daftar|masuk|keluar`, `GET /api/me`. scrypt (`lib/server/password.ts`), JWT HS256 + jti + 24h (`lib/server/session.ts`, `AUTH_SECRET ≥ 32 char`), AES-256-GCM (`lib/server/crypto.ts`, `ENCRYPTION_KEY` 64 hex) for `content_enc/memory_enc/summary_enc/message_enc`.
 - `lib/server/requireUser.ts`: every route (except `GET /api/hotlines`) verifies cookie → DB lookup → 401/403, then filters `where: { userId }`.
 - Rate limits (`lib/server/ratelimit.ts`, in-memory, single-instance): chat 30/h per user, login 5/10m per IP, daftar 10/h per IP.
-- `middleware.ts` is pass-through; enforcement is per-route via `requireUser`.
+- `proxy.ts` is pass-through; enforcement is per-route via `requireUser`.
 
 ## Stage 3 — CRUD
 
