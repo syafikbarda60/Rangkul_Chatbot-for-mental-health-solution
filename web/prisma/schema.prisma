@@ -1,0 +1,188 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum TaskStatus {
+  todo
+  doing
+  done
+}
+
+enum Priority {
+  rendah
+  sedang
+  tinggi
+}
+
+enum CreatedBy {
+  user
+  ai
+}
+
+enum ChatStatus {
+  open
+  closed
+}
+
+enum ChatRole {
+  user
+  assistant
+}
+
+model User {
+  id         String        @id @default(uuid())
+  name       String        @db.VarChar(100)
+  email      String        @unique @db.VarChar(190)
+  passwordHz String        @map("password_hash") @db.VarChar(255)
+  campus     String?       @db.VarChar(120)
+  memoryEnc  String?       @map("memory_enc") @db.Text
+  consentAt  DateTime?     @map("consent_at")
+  createdAt  DateTime      @default(now()) @map("created_at")
+  courses    Course[]
+  tasks      Task[]
+  blocks     ScheduleBlock[]
+  journals   Journal[]
+  sessions   ChatSession[]
+  assessments Assessment[]
+  crisisLogs CrisisLog[]
+
+  @@map("users")
+}
+
+model Course {
+  id     String @id @default(uuid())
+  userId String @map("user_id")
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name   String @db.VarChar(60)
+  color  String @db.VarChar(7)
+  tasks  Task[]
+
+  @@unique([userId, name])
+  @@index([userId])
+  @@map("courses")
+}
+
+model Task {
+  id          String     @id @default(uuid())
+  userId      String     @map("user_id")
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  courseId    String?    @map("course_id")
+  course      Course?    @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  title       String     @db.VarChar(120)
+  description String?    @db.Text
+  status      TaskStatus @default(todo)
+  priority    Priority   @default(sedang)
+  deadline    DateTime
+  source      String     @default("manual") @db.VarChar(10)
+  createdAt   DateTime   @default(now()) @map("created_at")
+  blocks      ScheduleBlock[]
+
+  @@index([userId])
+  @@index([courseId])
+  @@index([userId, status, deadline])
+  @@map("tasks")
+}
+
+model ScheduleBlock {
+  id        String    @id @default(uuid())
+  userId    String    @map("user_id")
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  taskId    String?   @map("task_id")
+  task      Task?     @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  title     String    @db.VarChar(120)
+  startAt   DateTime  @map("start_at")
+  endAt     DateTime  @map("end_at")
+  createdBy CreatedBy @default(user) @map("created_by")
+  auto      Boolean   @default(false)
+
+  @@index([userId])
+  @@index([taskId])
+  @@index([userId, startAt])
+  @@map("schedule_blocks")
+}
+
+model Journal {
+  id         String   @id @default(uuid())
+  userId     String   @map("user_id")
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  contentEnc String   @map("content_enc") @db.Text
+  mood       String   @db.VarChar(10)
+  summary    String?  @db.Text
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@index([userId, createdAt])
+  @@map("journals")
+}
+
+model ChatSession {
+  id            String     @id @default(uuid())
+  userId        String     @map("user_id")
+  user          User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title         String     @db.VarChar(120)
+  status        ChatStatus @default(open)
+  summaryEnc    String?    @map("summary_enc") @db.Text
+  mood          String?    @db.VarChar(10)
+  riskLevel     String?    @map("risk_level") @db.VarChar(10)
+  startedAt     DateTime   @default(now()) @map("started_at")
+  lastMessageAt DateTime   @default(now()) @map("last_message_at")
+  closedAt      DateTime?  @map("closed_at")
+  messages      ChatMessage[]
+  crisisLogs    CrisisLog[]
+
+  @@index([userId, lastMessageAt])
+  @@map("chat_sessions")
+}
+
+model ChatMessage {
+  id        String   @id @default(uuid())
+  sessionId String   @map("session_id")
+  session   ChatSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  role      ChatRole
+  contentEnc String   @map("content_enc") @db.Text
+  category  String?  @db.VarChar(20)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([sessionId, createdAt])
+  @@map("chat_messages")
+}
+
+model Assessment {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  code      String   @db.VarChar(10)
+  score     Int
+  level     String   @db.VarChar(30)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([userId, createdAt])
+  @@map("assessments")
+}
+
+model Hotline {
+  id          String  @id @default(uuid())
+  name        String  @db.VarChar(120)
+  phone       String  @db.VarChar(40)
+  description String? @db.Text
+  isVerified  Boolean @default(true) @map("is_verified")
+
+  @@map("hotlines")
+}
+
+model CrisisLog {
+  id         String      @id @default(uuid())
+  userId     String      @map("user_id")
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sessionId  String?     @map("session_id")
+  session    ChatSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  messageEnc String      @map("message_enc") @db.Text
+  createdAt  DateTime    @default(now()) @map("created_at")
+
+  @@index([userId, createdAt])
+  @@map("crisis_logs")
+}

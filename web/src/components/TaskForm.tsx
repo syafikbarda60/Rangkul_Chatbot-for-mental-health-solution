@@ -13,12 +13,17 @@ const PALETTE = ["#3346d3", "#1f6e4c", "#b0548a", "#c77a12", "#0f7b8a", "#7b4fd0
 export const STATUS_LABEL: Record<TaskStatus, string> = { todo: "To do", doing: "Doing", done: "Done" };
 export const PRIORITY_LABEL: Record<Priority, string> = { tinggi: "Tinggi", sedang: "Sedang", rendah: "Rendah" };
 
-/** Finds a course by name (case-insensitive) or creates it with the next palette color. */
+export const MAX_COURSES = 30;
+export const MAX_COURSE_NAME = 60;
+
+/** Finds a course by name (case-insensitive) or creates it with the next palette color. Empty -> null (tanpa mata kuliah). */
 export function courseIdFor(s: State, name: string): string | null {
-  const clean = name.trim();
+  const clean = name.trim().replace(/\s+/g, " ").slice(0, MAX_COURSE_NAME);
   if (!clean) return null;
   const found = s.courses.find((c) => c.name.toLowerCase() === clean.toLowerCase());
   if (found) return found.id;
+  // Cap rows per user: fall back to null instead of spamming courses on typos.
+  if (s.courses.length >= MAX_COURSES) return null;
   const c = { id: uid(), name: clean, color: PALETTE[s.courses.length % PALETTE.length] };
   s.courses.push(c);
   return c.id;
@@ -64,7 +69,7 @@ export function TaskForm({ task, courses, onDone }: { task?: Task; courses: Stat
       <Field label="Judul tugas"><Input name="title" required maxLength={120} defaultValue={task?.title} placeholder="Laporan praktikum bab 3" /></Field>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Mata kuliah" hint="Ketik nama baru untuk menambah mata kuliah.">
-          <Input name="course" list="course-list" defaultValue={courses.find((c) => c.id === task?.courseId)?.name} placeholder="Basis Data" />
+          <Input name="course" list="course-list" maxLength={60} defaultValue={courses.find((c) => c.id === task?.courseId)?.name} placeholder="Basis Data — kosongkan jika bukan kuliah" />
           <datalist id="course-list">{courses.map((c) => <option key={c.id} value={c.name} />)}</datalist>
         </Field>
         <Field label="Tenggat"><Input name="deadline" type="datetime-local" required defaultValue={toLocalInput(task?.deadline ?? tomorrow.toISOString())} /></Field>
