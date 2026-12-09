@@ -4,7 +4,9 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { AuthFrame, nextPath } from "@/components/AuthFrame";
 import { Field, PasswordInput } from "@/components/kit";
-import { act, useRangkul } from "@/lib/store";
+import { api } from "@/lib/api";
+import { startAccount, useRangkul } from "@/lib/store";
+import type { User } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -12,17 +14,26 @@ export default function Masuk() {
   const router = useRouter();
   const { user } = useRangkul();
   const [error, setError] = useState("");
+  const [pending, setPending] = useState(false);
 
-  function submit(e: React.FormEvent<HTMLFormElement>) {
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const email = String(f.get("email")).trim().toLowerCase();
-    if (String(f.get("password")).length < 8) return setError("Kata sandi minimal 8 karakter.");
-    // ponytail: mock login accepts any valid pair; Auth.js / Better Auth checks the hash later.
-    act((s) => {
-      s.user = s.user?.email === email ? s.user : { name: email.split("@")[0].replace(/[._\d]+/g, " ").trim().replace(/\b\w/g, (c) => c.toUpperCase()) || "Teman", email, consentAt: new Date().toISOString() };
-    });
-    router.push(nextPath());
+    const password = String(f.get("password"));
+    if (pending) return;
+    if (password.length < 8) return setError("Kata sandi minimal 8 karakter.");
+    setPending(true);
+    setError("");
+    try {
+      const { user: account } = await api<{ user: User & { id: string } }>("/auth/masuk", "POST", { email, password });
+      startAccount(account);
+      router.push(nextPath());
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setPending(false);
+    }
   }
 
   return (
@@ -43,7 +54,7 @@ export default function Masuk() {
         <Field label="Kata sandi"><PasswordInput name="password" required autoComplete="current-password" /></Field>
         <Link href="/lupa-sandi" className="block text-right text-sm font-semibold text-pen hover:underline">Lupa kata sandi?</Link>
         {error && <p role="alert" className="text-sm font-semibold text-redink">{error}</p>}
-        <Button className="w-full">Masuk</Button>
+        <Button className="w-full" disabled={pending}>{pending ? "Sedang masuk…" : "Masuk"}</Button>
       </form>
       <p className="mt-6 text-sm text-ink-soft">
         Belum punya akun? <Link href="/daftar" className="font-semibold text-pen hover:underline">Daftar</Link>
