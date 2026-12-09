@@ -1,17 +1,17 @@
 "use client";
-import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/Icon";
 import { Field, PageHeader, panel } from "@/components/kit";
 import { fmtDayLong } from "@/lib/format";
-import { act, resetAll, useRangkul } from "@/lib/store";
+import { api } from "@/lib/api";
+import { act, endAccount, resetAll, useRangkul } from "@/lib/store";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 export default function Profil() {
-  const router = useRouter();
   const { user, sessions, journals, tasks, courses, autoPlan } = useRangkul();
   const [saved, setSaved] = useState(false);
+  const [error, setError] = useState("");
   const [perm, setPerm] = useState<NotificationPermission | "none">("default");
   // Read once on mount: the browser's permission lives outside React.
   // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -24,27 +24,41 @@ export default function Profil() {
     act((s) => { if (s.user) Object.assign(s.user, { name: String(f.get("name")).trim(), campus: String(f.get("campus")).trim() }); });
     setSaved(true);
   }
-  function wipe(what: "sessions" | "journals") {
+  async function wipe(what: "sessions" | "journals") {
     const label = what === "sessions" ? "semua percakapan curhat" : "semua jurnal";
     if (!confirm(`Hapus ${label}? Tindakan ini tidak bisa dibatalkan.`)) return;
-    act((s) => { s[what] = []; });
+    try {
+      if (what === "sessions" && user?.id) await api("/chat/sessions", "DELETE");
+      act((s) => {
+        s[what] = [];
+        if (what === "sessions") { s.chatLockUntil = null; s.lastCrisisAt = null; }
+      });
+      setError("");
+    } catch (e) { setError((e as Error).message); }
   }
   function removeCourse(id: string) {
     act((s) => { s.courses = s.courses.filter((c) => c.id !== id); s.tasks.forEach((t) => { if (t.courseId === id) t.courseId = null; }); });
   }
-  function deleteAccount() {
+  async function deleteAccount() {
     if (prompt('Ketik "HAPUS" untuk menghapus akun beserta seluruh datanya.') !== "HAPUS") return;
-    resetAll();
-    router.replace("/");
+    try {
+      if (user?.id) await api("/me", "DELETE");
+      resetAll();
+      window.location.replace("/");
+    } catch (e) { setError((e as Error).message); }
   }
-  function logout() {
-    act((s) => { s.user = null; });
-    router.replace("/masuk");
+  async function logout() {
+    try {
+      await api("/auth/keluar", "POST");
+      endAccount();
+      window.location.replace("/masuk");
+    } catch (e) { setError((e as Error).message); }
   }
 
   return (
     <>
       <PageHeader title="Profil dan privasi" actions={<Button variant="outline" onClick={logout}><Icon name="logout" size={18} /> Keluar</Button>} />
+      {error && <p role="alert" className="mb-4 text-sm text-redink">{error}</p>}
 
       <div className="grid gap-5 lg:grid-cols-2">
         <section className={`${panel} p-6`}>
@@ -103,8 +117,8 @@ export default function Profil() {
           <div className="mt-5 grid gap-3 md:grid-cols-3">
             <div className="rounded-2xl neu-inset-sm p-4">
               <p className="font-semibold">Percakapan curhat</p>
-              <p className="text-sm text-ink-soft">{sessions.length} sesi tersimpan</p>
-              <Button onClick={() => wipe("sessions")} disabled={!sessions.length} variant="outline" className="mt-3">Hapus semua</Button>
+              <p className="text-sm text-ink-soft">{user?.id ? "Riwayat di akunmu" : `${sessions.length} sesi tersimpan`}</p>
+              <Button onClick={() => wipe("sessions")} disabled={!user?.id && !sessions.length} variant="outline" className="mt-3">Hapus semua</Button>
             </div>
             <div className="rounded-2xl neu-inset-sm p-4">
               <p className="font-semibold">Jurnal</p>
