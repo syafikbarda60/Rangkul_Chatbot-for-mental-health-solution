@@ -68,8 +68,10 @@ The mood is calm and on your side: never alarming, never clinical, never "produc
 ## Layout
 
 - **Spacing**: 4px base; card padding 16-24px; gaps 20-24px between cards; 80-128px between landing chapters.
-- **App frame**: 248px sidebar (labels never wrap) + content `max-w-6xl`, 40px side padding on desktop,
-  16px on phones with a floating bottom nav.
+- **App frame**: a 264px raised sidebar strip (labels never wrap) that folds to a 92px icon rail
+  (arrow button or `[`, remembered; `html[data-nav=slim]`, Tailwind variant `slim:`) + content `max-w-6xl`,
+  40px side padding on desktop, 16px on phones with a floating bottom nav. Curhat fills the window instead
+  (see Components).
 - **Landing**: `.wrap` container (max 1600px, 20-80px gutters). Chapters are **asymmetric**: words and
   the app's screen swap sides each chapter, the screen pinned at a 1-1.5° tilt and drifting against the
   words on scroll (`Drift`). The fact notes sit at staggered angles and heights.
@@ -116,6 +118,9 @@ tiles `rounded-3xl`; paper notes 3px. Don't mix a sharp card into a soft group.
 - **Sky band** (dashboard): the painted sky for the hour (day before 16:00, blue hour to 19:00,
   night after), a night gradient from the left, the greeting, Rangkul's message in serif, and the slime.
 - **Buttons**: primary = pen fill; secondary on paper = outline; on a painting = white/35 outline ghost.
+- **Sidebar** (`AppShell`): the current page sits in a pressed groove that glides between items, its icon
+  inked pen blue and its name underlined with a stabilo stroke. Folded, names show as dark tips on hover.
+  The slime peeks over "Butuh bantuan" and waves on hover.
 - **Page scrollbar** (`components/Scrollbar.tsx`, mouse and trackpad screens): a jelly thumb. Resting, a slim
   stone pill; while scrolling or hovered, glossy pen blue that squashes with speed and springs back.
   Scrolling stays native; the thumb is moved by transform only. Inner boxes keep the thin warm native bar
