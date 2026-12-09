@@ -121,6 +121,11 @@ tiles `rounded-3xl`; paper notes 3px. Don't mix a sharp card into a soft group.
 - **Sidebar** (`AppShell`): the current page sits in a pressed groove that glides between items, its icon
   inked pen blue and its name underlined with a stabilo stroke. Folded, names show as dark tips on hover.
   The slime peeks over "Butuh bantuan" and waves on hover.
+- **Curhat** (`app/(app)/curhat`): WhatsApp on the web. One window: the chat list (search, Semua /
+  Berlangsung / Selesai, Rangkul's face for how each chat felt, last line, time), the conversation on a
+  doodle wallpaper with tailed bubbles, time and ticks inside, and "Info Rangkul" (3D slime, mood meter,
+  counselor) as a drawer from the header, open by default from 1536px. On a phone the conversation is
+  full screen, the list and info open as sheets.
 - **Page scrollbar** (`components/Scrollbar.tsx`, mouse and trackpad screens): a jelly thumb. Resting, a slim
   stone pill; while scrolling or hovered, glossy pen blue that squashes with speed and springs back.
   Scrolling stays native; the thumb is moved by transform only. Inner boxes keep the thin warm native bar
