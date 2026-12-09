@@ -7,9 +7,7 @@ Techcomfest 2027 · Sub-tema 3 Smart Lifestyle & Digital Wellbeing · SDG 3.
 
 ## Status
 
-Frontend selesai dan bisa dicoba dari awal sampai akhir. Data demo di `localStorage` browser, dan balasan AI masih berupa simulasi
-(`web/src/lib/mock-ai.ts`). Backend stage 1–5 selesai di route handler + MariaDB + Auth + AI wiring (`docs/backend/stages.md`);
-integrasi frontend ke API menyusul (lihat Follow-up di `docs/backend/stages.md`).
+Curhat memakai API dan akun MariaDB. Server memanggil provider AI yang dikonfigurasi dan memakai balasan dasar jika provider gagal. Tugas dan kalender dari UI masih disimpan di browser. Curhat membaca tugas dan agenda akun aktif saat membuat usulan.
 
 ## Menjalankan
 
@@ -21,7 +19,9 @@ npm test        # tes logika: deteksi krisis, skor beban, auto-fill, saran jadwa
 npm run build
 ```
 
-Masuk dengan email apa pun dan kata sandi minimal 8 karakter. Akun baru langsung berisi data contoh.
+Daftar akun dengan persetujuan data, lalu masuk memakai kata sandi yang didaftarkan. Akun baru mendapat tugas dan agenda contoh di browser.
+
+Untuk menyiapkan `web/.env`, menjalankan MariaDB dengan Docker, dan menguji chatbot backend dari PowerShell, ikuti [panduan setup lokal](docs/backend/db-local.md#2-local).
 
 ## Halaman
 
@@ -59,5 +59,3 @@ web/
     lib/server/     khusus server: db, sesi, kata sandi, enkripsi, rate limit, AI
     proxy.ts        batas /api/* (masih pass-through)
 ```
-
-Saat backend dibuat, ganti pemanggilan `act(...)` di `lib/store.ts` dan `respond(...)` di `lib/mock-ai.ts` dengan route handler.
