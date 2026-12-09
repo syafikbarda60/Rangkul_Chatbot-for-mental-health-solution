@@ -37,6 +37,9 @@ const at = (dayOffset: number, h: number, m = 0) => {
 let n = 0;
 const id = (p: string) => `${p}-seed-${++n}`;
 
+/** Suggestions in the task forms after the user's own subjects, for school and college students alike. */
+export const SUBJECT_IDEAS = ["Matematika", "Bahasa Indonesia", "Bahasa Inggris", "IPA", "IPS", "Organisasi", "Ekskul", "Les", "Pribadi"];
+
 export const COURSES: Course[] = [
   { id: "c-basdat", name: "Basis Data", color: "#3346d3" },
   { id: "c-stat", name: "Statistika", color: "#1f6e4c" },

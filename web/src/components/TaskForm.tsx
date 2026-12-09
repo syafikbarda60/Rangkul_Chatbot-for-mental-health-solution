@@ -1,4 +1,6 @@
 "use client";
+import { Suggest } from "@/components/ui/suggest";
+import { SUBJECT_IDEAS } from "@/lib/data";
 import { useState } from "react";
 import { Field } from "./kit";
 import { toLocalInput } from "@/lib/format";
@@ -17,7 +19,7 @@ export const PRIORITY_LABEL: Record<Priority, string> = { tinggi: "Tinggi", seda
 export const MAX_COURSES = 30;
 export const MAX_COURSE_NAME = 60;
 
-/** Finds a course by name (case-insensitive) or creates it with the next palette color. Empty -> null (tanpa mata kuliah). */
+/** Finds a course by name (case-insensitive) or creates it with the next palette color. Empty -> null (tanpa pelajaran). */
 export function courseIdFor(s: State, name: string): string | null {
   const clean = name.trim().replace(/\s+/g, " ").slice(0, MAX_COURSE_NAME);
   if (!clean) return null;
@@ -87,11 +89,10 @@ export function TaskForm({ task, courses, onDone }: { task?: Task; courses: Stat
 
   return (
     <form onSubmit={save} className="space-y-4">
-      <Field label="Judul tugas"><Input name="title" required maxLength={120} defaultValue={task?.title} placeholder="Laporan praktikum bab 3" /></Field>
+      <Field label="Judul tugas"><Input name="title" required maxLength={120} defaultValue={task?.title} placeholder="PR Matematika halaman 45" /></Field>
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Mata kuliah" hint="Ketik nama baru untuk menambah mata kuliah.">
-          <Input name="course" list="course-list" maxLength={60} defaultValue={courses.find((c) => c.id === task?.courseId)?.name} placeholder="Basis Data — kosongkan jika bukan kuliah" />
-          <datalist id="course-list">{courses.map((c) => <option key={c.id} value={c.name} />)}</datalist>
+        <Field label="Pelajaran atau kegiatan" hint="Mata pelajaran, mata kuliah, ekskul, atau apa saja. Ketik nama baru untuk menambah.">
+          <Suggest name="course" maxLength={60} defaultValue={courses.find((c) => c.id === task?.courseId)?.name} placeholder="Matematika, Organisasi… (boleh kosong)" options={[...new Set([...courses.map((c) => c.name), ...SUBJECT_IDEAS])]} />
         </Field>
         <Field label="Tenggat"><Input name="deadline" type="datetime-local" required defaultValue={toLocalInput(task?.deadline ?? tomorrow.toISOString())} /></Field>
         <Field label="Prioritas">

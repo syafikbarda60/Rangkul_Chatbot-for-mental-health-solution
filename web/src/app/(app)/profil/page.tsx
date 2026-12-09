@@ -76,8 +76,8 @@ export default function Profil() {
         </section>
 
         <section className={`${panel} p-6`}>
-          <h2 className="text-base font-medium">Mata kuliah</h2>
-          <p className="mt-1 text-sm text-ink-soft">Mata kuliah baru otomatis dibuat saat kamu mengetik namanya di form tugas.</p>
+          <h2 className="text-base font-medium">Pelajaran dan kegiatan</h2>
+          <p className="mt-1 text-sm text-ink-soft">Pelajaran atau kegiatan baru otomatis dibuat saat kamu mengetik namanya di form tugas.</p>
           <ul className="mt-4 divide-y divide-line">
             {courses.map((c) => (
               <li key={c.id} className="flex items-center gap-3 py-2.5">

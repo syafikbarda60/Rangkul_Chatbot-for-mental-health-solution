@@ -157,7 +157,7 @@ export default function Landing() {
             <Drift by={-40} className="lg:col-span-6 lg:col-start-7"><Reveal><SlimeDemo /></Reveal></Drift>
           </section>
 
-          <ObjectChapter flip id="tugas" title="Semua tenggat di satu board" lead="Board dan tabel per mata kuliah. Tempel pengumuman dosen, Rangkul mengubahnya jadi tugas." href="/daftar" obj={{ src: M("sticky-notes"), intro: "Add_Note", loop: ["Idle"], tap: "Shuffle" }}>
+          <ObjectChapter flip id="tugas" title="Semua tenggat di satu board" lead="Board dan tabel per pelajaran. Tempel pengumuman guru atau dosen, Rangkul mengubahnya jadi tugas." href="/daftar" obj={{ src: M("sticky-notes"), intro: "Add_Note", loop: ["Idle"], tap: "Shuffle" }}>
             <TaskDemo tasks={[["Normalisasi tabel 3NF", "Basis Data", C.basdat, "lewat 1 hari"], ["Laporan praktikum uji-t", "Statistika", C.stat, "2 hari lagi"], ["Landing page responsif", "Pemrograman Web", C.web, "2 hari lagi"]]} />
           </ObjectChapter>
 

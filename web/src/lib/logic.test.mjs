@@ -232,3 +232,13 @@ test("a lighter study plan splits heavy tasks, leaves breaks, and proposes an ea
   assert.ok(partial.blocks.length);
   assert.equal(partial.targets.length, 0);
 });
+
+test("autofill: school wording, a mapel subject and an ulangan priority", () => {
+  const today = new Date("2027-03-10T09:00:00");
+  const [d] = parseAnnouncement("Ulangan harian bab 2, mapel IPA, besok jam 07.00", [], today);
+  assert.equal(d.courseName, "IPA");
+  assert.equal(d.priority, "tinggi");
+  const [ex] = parseAnnouncement("PR Matematika: latihan halaman 45 nomor 1-10, dikumpulkan Jumat pukul 07.00.", ["Matematika"], today);
+  assert.equal(ex.courseName, "Matematika");
+  assert.ok(ex.deadline);
+});

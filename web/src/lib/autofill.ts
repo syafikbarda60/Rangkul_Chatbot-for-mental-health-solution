@@ -23,7 +23,7 @@ export function statedDeadline(text: string, now = new Date()): string | null {
   const match = DEADLINE.exec(text);
   if (!match) return null;
   const when = text.slice(match.index + match[0].length)
-    .split(/[,;\n]|\b(?:matkul(?:nya)?|mata kuliah|soalnya|karena|durasi|estimasi)\b/i, 1)[0];
+    .split(/[,;\n]|\b(?:matkul(?:nya)?|mata kuliah|mapel(?:nya)?|mata pelajaran|soalnya|karena|durasi|estimasi)\b/i, 1)[0];
   return parseWibDeadline(when, now);
 }
 
@@ -100,7 +100,7 @@ function findCourse(block: string, courses: string[]): string | null {
   const t = block.toLowerCase();
   const known = courses.find((c) => t.includes(c.toLowerCase()));
   if (known) return known;
-  const named = block.match(/\b(?:mata kuliah|matkul|mk)(?:nya)?\s*[:.]?\s*([A-Za-z][\w &-]{0,59}?)(?=[,.:\n]|$| dikumpul| deadline| tenggat)/i);
+  const named = block.match(/\b(?:mata kuliah|mata pelajaran|matkul|mapel|mk)(?:nya)?\s*[:.]?\s*([A-Za-z][\w &-]{0,59}?)(?=[,.:\n]|$| dikumpul| deadline| tenggat)/i);
   return named ? named[1].trim() : null;
 }
 
@@ -113,7 +113,7 @@ export function parseAnnouncement(text: string, courses: string[], today = new D
     .map((block) => {
       const deadline = findDate(block, today);
       const soon = deadline ? deadline.getTime() - today.getTime() < 2 * 864e5 : false;
-      const priority: Priority = /\b(uts|uas|penting|wajib|segera|ujian)\b/i.test(block) || soon ? "tinggi" : "sedang";
+      const priority: Priority = /\b(uts|uas|ulangan|penting|wajib|segera|ujian)\b/i.test(block) || soon ? "tinggi" : "sedang";
       return {
         title: findTitle(block),
         courseName: findCourse(block, courses),

@@ -141,7 +141,7 @@ export default function Dashboard() {
                       <span className="h-8 w-1 shrink-0 rounded-full" style={{ background: color(t.courseId) }} />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-medium">{t.title}</p>
-                        <p className="text-xs text-ink-soft">{course(t.courseId) ?? "Tanpa mata kuliah"}</p>
+                        <p className="text-xs text-ink-soft">{course(t.courseId) ?? "Tanpa pelajaran"}</p>
                       </div>
                       <span className={`shrink-0 text-xs font-medium ${late ? "text-redink" : "text-ink-soft"}`}>{dueLabel(t.deadline)}</span>
                     </li>

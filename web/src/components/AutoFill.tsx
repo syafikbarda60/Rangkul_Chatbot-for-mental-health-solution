@@ -1,4 +1,6 @@
 "use client";
+import { Suggest } from "@/components/ui/suggest";
+import { SUBJECT_IDEAS } from "@/lib/data";
 import { useState } from "react";
 import { Icon } from "./Icon";
 import { addTaskDraft, PRIORITY_LABEL } from "./TaskForm";
@@ -14,9 +16,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Checkbox } from "@/components/ui/checkbox";
 
-const EXAMPLE = `Tugas Basis Data: buat ERD sistem perpustakaan, dikumpulkan Jumat pukul 23.59 via LMS.
+const EXAMPLE = `PR Matematika: latihan halaman 45 nomor 1-10, dikumpulkan Jumat pukul 07.00.
 
-Laporan praktikum Statistika bab uji-t dikumpulkan besok jam 21.00`;
+Presentasi kelompok Bahasa Inggris tentang lingkungan dikumpulkan besok jam 21.00`;
 
 /** Paste an announcement, review what was read, then save. Nothing is stored before "Simpan". */
 export function AutoFill({ courses, onDone }: { courses: State["courses"]; onDone: () => void }) {
@@ -54,7 +56,7 @@ export function AutoFill({ courses, onDone }: { courses: State["courses"]; onDon
   if (!drafts) {
     return (
       <div className="space-y-4">
-        <p className="text-sm text-ink-soft">Tempel teks pengumuman dari dosen, LMS, atau grup kelas. Pisahkan beberapa tugas dengan baris kosong.</p>
+        <p className="text-sm text-ink-soft">Tempel teks pengumuman dari guru, dosen, LMS, atau grup kelas. Pisahkan beberapa tugas dengan baris kosong.</p>
         <Textarea value={text} onChange={(e) => setText(e.target.value)} rows={8} maxLength={4000} placeholder={EXAMPLE} aria-label="Teks pengumuman" />
         {error && <p role="alert" className="text-sm text-redink">{error}</p>}
         <div className="flex flex-wrap justify-between gap-2">
@@ -78,7 +80,7 @@ export function AutoFill({ courses, onDone }: { courses: State["courses"]; onDon
           </label>
           <Input value={d.title} onChange={(e) => edit(i, { title: e.target.value })} aria-label="Judul tugas" />
           <div className="grid gap-3 sm:grid-cols-3">
-            <Input value={d.courseName ?? ""} onChange={(e) => edit(i, { courseName: e.target.value })} list="course-list-af" placeholder="Mata kuliah" aria-label="Mata kuliah" />
+            <Suggest value={d.courseName ?? ""} onValue={(v) => edit(i, { courseName: v })} placeholder="Pelajaran" aria-label="Pelajaran" options={[...new Set([...courses.map((c) => c.name), ...SUBJECT_IDEAS])]} />
             <Input
               type="datetime-local"
               value={d.deadline ? toLocalInput(d.deadline) : ""}
@@ -93,7 +95,6 @@ export function AutoFill({ courses, onDone }: { courses: State["courses"]; onDon
           {!d.deadline && <p className="text-xs font-semibold text-redink">Tenggat tidak terbaca. Isi manual, atau akan diset 3 hari lagi.</p>}
         </fieldset>
       ))}
-      <datalist id="course-list-af">{courses.map((c) => <option key={c.id} value={c.name} />)}</datalist>
       <div className="flex justify-between gap-2">
         <Button onClick={() => setDrafts(null)} variant="outline">Ubah teks</Button>
         <Button onClick={save} disabled={!drafts.some((d) => d.keep)}>

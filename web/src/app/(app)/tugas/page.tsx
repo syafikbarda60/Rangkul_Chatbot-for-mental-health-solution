@@ -45,7 +45,7 @@ export default function Tugas() {
       />
 
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <ToggleGroup type="single" size="sm" spacing={3} aria-label="Filter mata kuliah" value={filter} onValueChange={(v) => v && setFilter(v)}>
+        <ToggleGroup type="single" size="sm" spacing={3} aria-label="Filter pelajaran" value={filter} onValueChange={(v) => v && setFilter(v)}>
           {[{ id: "semua", name: "Semua", color: "" }, ...courses].map((c) => (
             <ToggleGroupItem key={c.id} value={c.id} className="gap-2">
               {c.color && <span className="size-2.5 rounded-full" style={{ background: c.color }} />}
@@ -123,7 +123,7 @@ export default function Tugas() {
           <table className="w-full min-w-[720px] text-left text-sm">
             <thead className="text-ink-soft">
               <tr>
-                {["Tugas", "Mata kuliah", "Prioritas", "Tenggat", "Status", ""].map((h) => <th key={h} className="px-4 py-3 font-medium">{h}</th>)}
+                {["Tugas", "Pelajaran", "Prioritas", "Tenggat", "Status", ""].map((h) => <th key={h} className="px-4 py-3 font-medium">{h}</th>)}
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--neu-lo)]/40">
