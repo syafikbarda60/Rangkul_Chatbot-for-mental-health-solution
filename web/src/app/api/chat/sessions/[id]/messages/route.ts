@@ -61,29 +61,32 @@ export async function POST(req: Request, { params }: Route) {
       return NextResponse.json({ error: "Konteks tugas tidak cocok dengan akun aktif." }, { status: 400 });
     }
     const requestedStatus = crisis ? null : requestedTaskStatus(text);
+    const history = crisis ? [] : await db.chatMessage.findMany({
+      where: { sessionId: id, OR: [{ category: null }, { category: { not: "krisis" } }] },
+      orderBy: { createdAt: "desc" }, take: 16,
+    });
+    const records = history.reverse().flatMap((message) => {
+      try {
+        const record = chatMessage(message);
+        return isCrisis(record.text) ? [] : [record];
+      } catch { return []; }
+    });
+    const recent = records.map(({ role, text }) => ({ role, text }));
     const intent = crisis ? { category: "krisis" as const, available: false }
       : requestedStatus ? { category: "ubah_status_tugas" as const, available: false }
-      : await classifyAI(text, id);
+      : await classifyAI(text, id, recent);
     crisis = intent.category === "krisis";
 
     if (!crisis) {
-      const [databaseTasks, databaseBlocks, history] = await Promise.all([
+      const [databaseTasks, databaseBlocks] = await Promise.all([
         planning ? [] : db.task.findMany({
           where: { userId: user.id, ...(requestedStatus ? {} : { status: { not: "done" } }) },
           orderBy: { deadline: "asc" }, take: 100,
         }),
         planning ? [] : db.scheduleBlock.findMany({ where: { userId: user.id, endAt: { gt: new Date() } }, orderBy: { startAt: "asc" }, take: 200 }),
-        db.chatMessage.findMany({ where: { sessionId: id, OR: [{ category: null }, { category: { not: "krisis" } }] },
-          orderBy: { createdAt: "desc" }, take: 16 }),
       ]);
       const tasks = planning?.tasks ?? databaseTasks;
       const blocks = planning?.blocks ?? databaseBlocks.map((b) => ({ taskId: b.taskId, start: b.startAt, end: b.endAt }));
-      const records = history.reverse().flatMap((message) => {
-        try {
-          const record = chatMessage(message);
-          return isCrisis(record.text) ? [] : [record];
-        } catch { return []; }
-      });
       const previous = records.at(-1)?.card;
       const isDeadlineAnswer = /^(?:(?:dl|deadline|tenggat)(?:nya)?\s*[:=]?\s*)?(?:besok|lusa|hari ini|tanggal|senin|selasa|rabu|kamis|jumat|sabtu|minggu|\d)/i.test(text);
       const clarified = previous?.type === "task" && !previous.draft.deadline && isDeadlineAnswer ? parseWibDeadline(text) : null;
@@ -115,7 +118,6 @@ export async function POST(req: Request, { params }: Route) {
           dailyMinutes: planning?.dailyMinutes,
           lighter: journal?.mood === "lelah" || journal?.mood === "berat",
         }) : { blocks: [], targets: [] };
-        const recent = records.map(({ role, text }) => ({ role, text }));
         const ai = await replyAI(text, { tasks, recent, proposed: plan.blocks, targets: plan.targets, journal }, intent, id);
         crisis = ai.text === "KRISIS";
         if (!crisis) {
