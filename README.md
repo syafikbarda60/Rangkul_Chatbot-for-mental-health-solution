@@ -42,10 +42,21 @@ Masuk dengan email apa pun dan kata sandi minimal 8 karakter. Akun baru langsung
 ## Struktur
 
 ```
-web/src/
-  app/            halaman (App Router); (app)/ berisi halaman yang butuh login
-  components/     AppShell, WeekChart, CrisisCard, Modal, ikon dan logo buatan sendiri
-  lib/            store, crisis, workload, autofill, mock-ai, data contoh
+docker-compose.yml  MariaDB + phpMyAdmin untuk backend lokal
+docs/
+  PRD.txt           kebutuhan produk (dirujuk di kode sebagai "PRD x.y")
+  backend/          tahapan backend, auth, setup DB, contoh curl, skema
+  frontend/         aset landing page
+web/
+  DESIGN.md         sistem desain (warna, tipografi, gerak)
+  prisma/           skema database, migrasi, seed hotline
+  public/           aset: landing/ (lukisan, slime), models/ (3D .glb)
+  src/
+    app/            halaman (App Router); (app)/ butuh login, api/ route handler backend
+    components/     komponen bersama; landing/ untuk landing page, ui/ untuk dasar (button, input, ...)
+    lib/            logika frontend: store, crisis, workload, autofill, mock-ai, data contoh
+    lib/server/     khusus server: db, sesi, kata sandi, enkripsi, rate limit, AI
+    proxy.ts        batas /api/* (masih pass-through)
 ```
 
 Saat backend dibuat, ganti pemanggilan `act(...)` di `lib/store.ts` dan `respond(...)` di `lib/mock-ai.ts` dengan route handler.
