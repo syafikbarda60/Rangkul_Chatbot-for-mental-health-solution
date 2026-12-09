@@ -178,15 +178,6 @@ export default function Curhat() {
     } catch (e) { fail(e); }
   }
 
-  useEffect(() => {
-    if (!ready || !user?.id || booted.current === user.id) return;
-    booted.current = user.id;
-    setInfo(matchMedia("(min-width: 1536px)").matches);
-    void loadChat();
-    // The active account is the lifecycle for the server-backed history.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready, user?.id]);
-
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" }); }, [active?.messages.length, typing]);
 
   async function send(raw: string, sessionId = activeId) {
@@ -205,7 +196,7 @@ export default function Curhat() {
     setNotice("");
     try {
       showPending(sessionId);
-      if (active?.id === sessionId && Date.now() - +new Date(active.lastMessageAt) >= RESUME_MS) {
+      if (active?.id === sessionId && +new Date() - +new Date(active.lastMessageAt) >= RESUME_MS) {
         const previousId = sessionId;
         sessionId = await newSession();
         if (sessionId !== previousId) showPending(sessionId, previousId);
@@ -273,10 +264,20 @@ export default function Curhat() {
     }
   }
 
+  // Open once the store and account are ready; below send, which it may call (?mulai=atur).
+  useEffect(() => {
+    if (!ready || !user?.id || booted.current === user.id) return;
+    booted.current = user.id;
+    setInfo(matchMedia("(min-width: 1536px)").matches);
+    void loadChat();
+    // The active account is the lifecycle for the server-backed history.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, user?.id]);
+
   function acceptSchedule(messageId: string) {
     const card = active?.messages.find((m) => m.id === messageId)?.card;
     if (card?.type !== "schedule" || card.accepted) return;
-    const now = Date.now();
+    const now = +new Date();
     const taken = [...blocks, ...bookings];
     if (card.blocks.some((b) => {
       const task = tasks.find((t) => t.id === b.taskId);
