@@ -36,10 +36,10 @@ export function FactNotes({ facts, looks }: { facts: { k: string; d: string }[];
             dragTransition={{ bounceStiffness: 300, bounceDamping: 18 }}
             whileHover={drag ? { y: -4 } : undefined}
             whileDrag={{ scale: 1.06, rotate: 0, zIndex: 20, boxShadow: "6px 24px 40px rgb(110 95 75 / 0.35)" }}
-            className={`relative rounded-[3px] px-5 pb-5 pt-6 shadow-[2px_8px_18px_rgb(110_95_75/0.22)] transition-[rotate] duration-300 hover:rotate-0 ${drag ? "cursor-grab active:cursor-grabbing" : ""} ${looks[i]}`}
+            className={`relative rounded-[3px] px-5 pb-5 pt-6 shadow-[2px_8px_18px_rgb(110_95_75/0.22)] ${drag ? "cursor-grab active:cursor-grabbing" : ""} ${looks[i]}`}
           >
-            <span aria-hidden="true" className="absolute -top-2.5 left-1/2 h-5 w-16 -translate-x-1/2 -rotate-3 bg-white/55 shadow-sm" />
-            <dt className="font-serif text-[2.2rem] leading-none text-ink">{f.k}</dt>
+            <span data-tape aria-hidden="true" className="absolute -top-2.5 left-1/2 h-5 w-16 -translate-x-1/2 -rotate-3 bg-white/55 shadow-sm" />
+            <dt className="font-serif text-[2.2rem] leading-none text-ink">{/^\d+/.test(f.k) ? <><span data-count={f.k.match(/^\d+/)![0]}>{f.k.match(/^\d+/)![0]}</span>{f.k.replace(/^\d+/, "")}</> : f.k}</dt>
             <dd className="mt-2 text-sm leading-snug text-ink/75">{f.d}</dd>
           </motion.div>
         ))}

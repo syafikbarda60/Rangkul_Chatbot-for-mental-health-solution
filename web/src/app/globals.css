@@ -420,3 +420,12 @@ html[data-nav=slim] { --nav-w: 92px; }
 }
 .rk-menu-item[aria-selected="true"]::before { content: "✓"; position: absolute; left: 0.7rem; font-weight: 700; color: var(--pen); }
 @media (prefers-reduced-motion: reduce) { .rk-menu { animation: none; } .rk-menu-item { transition: none; } }
+
+/* Landing: a highlighter stroke behind a key phrase; landing/Ink swipes it in as it scrolls into view. */
+mark[data-mark] {
+  color: inherit;
+  background: linear-gradient(transparent 56%, var(--color-stabilo-wash) 56%, var(--color-stabilo-wash) 90%, transparent 90%) no-repeat 0 0 / 100% 100%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding-inline: 0.08em;
+}

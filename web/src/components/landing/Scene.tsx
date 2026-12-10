@@ -203,7 +203,7 @@ export function OpeningScene({ chapters }: { chapters: Chapter[] }) {
         <motion.div style={{ opacity: cardOpacity, scale: cardScale, y: cardY, pointerEvents: cardEvents }} className="absolute inset-0 z-10 will-change-transform">
           <div className="op-title relative h-full [text-shadow:0_2px_28px_rgb(21_27_43/0.45)]">
             <div className="wrap pt-24 sm:pt-28">
-              <p className="text-xs font-medium uppercase tracking-[0.2em] text-white/85">Rangkul · web app untuk mahasiswa</p>
+              <p className="text-xs font-medium uppercase tracking-[0.2em] text-white/85">Rangkul · web app untuk pelajar dan mahasiswa</p>
               <h1 id="hero-h" className="mt-3 text-[clamp(2.8rem,7.2vw,7.4rem)] font-medium leading-[0.92]">
                 <span className="block">Planner tugas</span>
                 <span className="block md:pr-[3vw] md:text-right">dan teman <em className="font-serif text-[1.14em] font-normal text-stabilo">curhat</em></span>
@@ -212,7 +212,7 @@ export function OpeningScene({ chapters }: { chapters: Chapter[] }) {
             <div className="mt-5 md:absolute md:inset-x-0 md:bottom-[7vh] md:mt-0">
               <div className="wrap flex items-end justify-between gap-8">
                 <div className="max-w-sm rounded-2xl border border-white/25 bg-[#151b2b]/45 p-5 backdrop-blur-[3px] [text-shadow:none]">
-                  <p className="font-serif text-xl leading-tight text-white/90">Tugas, kalender, jurnal, dan teman curhat AI. Gratis untuk mahasiswa.</p>
+                  <p className="font-serif text-xl leading-tight text-white/90">Tugas, kalender, jurnal, dan teman curhat AI. Gratis untuk pelajar dan mahasiswa.</p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     <Link href="/daftar" className={buttonVariants({ size: "sm" })}>Buat akun gratis</Link>
                     <Link href="/masuk" className="inline-flex h-8 items-center rounded-full border border-white/35 px-3 text-[0.8rem] font-medium transition-colors hover:bg-white/10">Masuk</Link>
