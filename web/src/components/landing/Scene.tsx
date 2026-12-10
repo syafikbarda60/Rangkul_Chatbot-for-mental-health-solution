@@ -169,7 +169,8 @@ export function OpeningScene({ chapters }: { chapters: Chapter[] }) {
               label=""
             />
             <motion.div style={{ opacity: talk }} className="absolute inset-x-0 top-[54%] flex justify-center px-4">
-              <p className="rounded-2xl rounded-bl-sm bg-background px-4 py-2.5 text-sm font-medium text-ink shadow-lg">Hai, aku Rangkul. Aku menemanimu sepanjang minggu.</p>
+              {/* the slime layer scales up to ~1.35x on scroll: the bubble keeps to 70vw so it stays inside a phone screen */}
+              <p className="max-w-[70vw] text-balance rounded-2xl rounded-bl-sm bg-background px-4 py-2.5 text-center text-sm font-medium text-ink shadow-lg md:max-w-none">Hai, aku Rangkul. Aku menemanimu sepanjang minggu.</p>
             </motion.div>
             <motion.div style={{ opacity: talk }}>
               {SPARKS.map((c, i) => (
