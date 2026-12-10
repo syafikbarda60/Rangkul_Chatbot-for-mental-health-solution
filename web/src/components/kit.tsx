@@ -1,5 +1,6 @@
 "use client";
 // Rangkul's page-level pieces, built on the shadcn primitives in ./ui.
+import { PenStroke, useInk } from "./ink";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
@@ -9,11 +10,13 @@ import { Input } from "./ui/input";
 export { btn, input, panel } from "./styles";
 
 export function PageHeader({ title, lead, actions }: { title: string; lead?: string; actions?: React.ReactNode }) {
+  const ink = useInk<HTMLDivElement>();
   return (
     <header className="mb-7 flex flex-wrap items-end justify-between gap-4">
-      <div className="max-w-2xl">
-        {/* the landing's heading voice: a serif initial, a serif lead (DESIGN.md, Typography) */}
-        <h1 className="text-[2rem] leading-[1.05] md:text-[2.5rem]"><em className="font-serif text-[1.25em] font-normal leading-none">{title[0]}</em>{title.slice(1)}</h1>
+      <div ref={ink} className="max-w-2xl">
+        {/* the landing's heading voice: a serif initial, a serif lead (DESIGN.md, Typography); written in, then underlined in pen */}
+        <h1 data-ink-text className="text-[2rem] leading-[1.05] md:text-[2.5rem]"><em className="font-serif text-[1.25em] font-normal leading-none">{title[0]}</em>{title.slice(1)}</h1>
+        <PenStroke className="-mt-0.5 h-3 w-40 text-pen md:w-48" />
         {lead && <p className="mt-2 font-serif text-lg leading-snug text-ink-soft md:text-xl">{lead}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-3">{actions}</div>}

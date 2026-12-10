@@ -2,6 +2,7 @@
 // Perjalanan perasaan: the mood tracker and every journal entry in one place, after Sajiwa's Jurnal screen.
 // Moods come from the journal itself (a dashboard check-in is a journal entry without words), so this page
 // only reads what Jurnal and the dashboard already save.
+import { CountUp } from "@/components/ink";
 import Link from "next/link";
 import { useState } from "react";
 import { Icon } from "@/components/Icon";
@@ -93,7 +94,7 @@ export default function Perasaan() {
             [String(written.length), "jurnal ditulis"],
           ].map(([n, l]) => (
             <div key={l} className={`${panel} flex flex-col justify-center p-4`}>
-              <p className="font-display text-3xl font-medium leading-none">{n}</p>
+              <p className="font-display text-3xl font-medium leading-none"><CountUp value={Number(n)} /></p>
               <p className="mt-1.5 text-xs leading-snug text-ink-soft">{l}</p>
             </div>
           ))}

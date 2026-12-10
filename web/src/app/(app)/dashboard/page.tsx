@@ -1,4 +1,5 @@
 "use client";
+import { CountUp } from "@/components/ink";
 import Link from "next/link";
 import { useMemo } from "react";
 import { Icon } from "@/components/Icon";
@@ -116,7 +117,7 @@ export default function Dashboard() {
         ].map((k) => (
           <Link key={k.label} href={k.href} className="neu-raised-sm rounded-2xl px-4 py-3 transition-transform duration-150 hover:-translate-y-px">
             <dt className="text-xs font-medium text-ink-soft">{k.label}</dt>
-            <dd className={`mt-0.5 text-2xl font-medium tabular-nums ${k.tone}`}>{k.value}</dd>
+            <dd className={`mt-0.5 text-2xl font-medium tabular-nums ${k.tone}`}><CountUp value={k.value} /></dd>
           </Link>
         ))}
       </dl>
@@ -149,7 +150,7 @@ export default function Dashboard() {
             {/* One headline (share done), then the split by state as a stacked bar with direct labels */}
             <Card>
               <CardHeader><CardTitle>Progres tugas</CardTitle></CardHeader>
-              <p className="flex items-baseline gap-2"><span className="font-display text-4xl font-medium tabular-nums">{donePct}%</span><span className="text-sm text-ink-soft">selesai dari {tasks.length} tugas</span></p>
+              <p className="flex items-baseline gap-2"><span className="font-display text-4xl font-medium tabular-nums"><CountUp value={donePct} suffix="%" /></span><span className="text-sm text-ink-soft">selesai dari {tasks.length} tugas</span></p>
               <div className="flex h-3 gap-0.5 overflow-hidden rounded-full" role="img" aria-label={STEPS.map(([k]) => `${STATUS_LABEL[k]} ${byStatus[k]}`).join(", ")}>
                 {tasks.length ? STEPS.filter(([k]) => byStatus[k]).map(([k, c]) => (
                   <span key={k} title={`${STATUS_LABEL[k]}: ${byStatus[k]}`} className="h-full first:rounded-l-full last:rounded-r-full" style={{ width: `${(byStatus[k] / tasks.length) * 100}%`, background: c }} />
