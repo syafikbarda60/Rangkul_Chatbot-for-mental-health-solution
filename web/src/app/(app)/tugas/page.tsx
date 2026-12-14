@@ -80,7 +80,7 @@ export default function Tugas() {
           </>
         }
       />
-      {coach && <AutoPlanCoach mood={coach.mood} text={coach.text} />}
+      {coach && <AutoPlanCoach mood={coach.mood} text={coach.text} onClose={() => setCoach(null)} />}
 
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         {view === "kalender" ? <span /> : (
