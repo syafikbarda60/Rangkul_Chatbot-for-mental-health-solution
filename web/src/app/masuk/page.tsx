@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AuthFrame, GoogleButton, nextPath, OrLine } from "@/components/AuthFrame";
 import { Field, PasswordInput } from "@/components/kit";
 import { api } from "@/lib/api";
@@ -15,6 +15,14 @@ export default function Masuk() {
   const { user } = useRangkul();
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
+
+  // A failed Google sign-in comes back as /masuk?error=...; read it after mount to avoid a hydration mismatch.
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("error");
+    if (!q) return;
+    const t = window.setTimeout(() => setError(q), 0);
+    return () => window.clearTimeout(t);
+  }, []);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();

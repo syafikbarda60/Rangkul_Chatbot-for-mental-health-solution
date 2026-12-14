@@ -91,7 +91,7 @@ export async function POST(req: Request, { params }: Route) {
       const isDeadlineAnswer = /^(?:(?:dl|deadline|tenggat)(?:nya)?\s*[:=]?\s*)?(?:besok|lusa|hari ini|tanggal|senin|selasa|rabu|kamis|jumat|sabtu|minggu|\d)/i.test(text);
       const clarified = previous?.type === "task" && !previous.draft.deadline && isDeadlineAnswer ? parseWibDeadline(text) : null;
       if (requestedStatus) {
-        const task = taskForStatusChange(text, tasks, records);
+        const task = taskForStatusChange<(typeof tasks)[number]>(text, tasks, records);
         const label = STATUS_LABEL[requestedStatus];
         category = "ubah_status_tugas";
         if (!task) {
