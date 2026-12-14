@@ -4,7 +4,7 @@ import { ask, cheer } from "@/components/Pop";
 import { SUBJECT_IDEAS } from "@/lib/data";
 import { useState } from "react";
 import { Field } from "./kit";
-import { toLocalInput } from "@/lib/format";
+import { DateTimePicker } from "@/components/ui/date-time-picker";
 import { act, uid, type State } from "@/lib/store";
 import { STATUS_LABEL } from "@/lib/task-status";
 import type { Difficulty, Priority, Task, TaskDraft, TaskStatus } from "@/lib/types";
@@ -20,7 +20,7 @@ export const PRIORITY_LABEL: Record<Priority, string> = { tinggi: "Tinggi", seda
 export const MAX_COURSES = 30;
 export const MAX_COURSE_NAME = 60;
 
-/** Finds a course by name (case-insensitive) or creates it with the next palette color. Empty -> null (tanpa pelajaran). */
+/** Finds a course by name (case-insensitive) or creates it with the next palette color. Empty -> null (tanpa topik). */
 export function courseIdFor(s: State, name: string): string | null {
   const clean = name.trim().replace(/\s+/g, " ").slice(0, MAX_COURSE_NAME);
   if (!clean) return null;
@@ -53,6 +53,7 @@ export function TaskForm({ task, courses, onDone }: { task?: Task; courses: Stat
   function save(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
+    if (!f.get("deadline")) { setError("Pilih tenggatnya dulu."); return; }
     const deadline = new Date(String(f.get("deadline")));
     const targetInput = String(f.get("targetAt") ?? "");
     const targetAt = targetInput ? new Date(targetInput) : undefined;
@@ -77,12 +78,12 @@ export function TaskForm({ task, courses, onDone }: { task?: Task; courses: Stat
       else s.tasks.push({ ...data, id: uid(), source: "manual", createdAt: new Date().toISOString() });
     });
     onDone();
-    if (task) cheer("Tugas diperbarui", "Perubahannya sudah tersimpan.", "nod");
-    else cheer("Tugas tercatat!", "Aku bantu ingatkan sebelum tenggatnya, ya.", "happy");
+    if (task) cheer("Task diperbarui", "Perubahannya sudah tersimpan.", "nod");
+    else cheer("Task tercatat!", "Aku bantu ingatkan sebelum tenggatnya, ya.", "happy");
   }
 
   async function remove() {
-    if (!task || !(await ask(`Hapus tugas "${task.title}"?`, "Blok belajar untuk tugas ini juga ikut terhapus."))) return;
+    if (!task || !(await ask(`Hapus task "${task.title}"?`, "Blok belajar untuk task ini juga ikut terhapus."))) return;
     act((s) => {
       s.tasks = s.tasks.filter((t) => t.id !== task.id);
       s.blocks = s.blocks.filter((b) => b.taskId !== task.id);
@@ -92,12 +93,14 @@ export function TaskForm({ task, courses, onDone }: { task?: Task; courses: Stat
 
   return (
     <form onSubmit={save} className="space-y-4">
-      <Field label="Judul tugas"><Input name="title" required maxLength={120} defaultValue={task?.title} placeholder="PR Matematika halaman 45" /></Field>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Pelajaran atau kegiatan" hint="Mata pelajaran, mata kuliah, ekskul, atau apa saja. Ketik nama baru untuk menambah.">
-          <Suggest name="course" maxLength={60} defaultValue={courses.find((c) => c.id === task?.courseId)?.name} placeholder="Matematika, Organisasi… (boleh kosong)" options={[...new Set([...courses.map((c) => c.name), ...SUBJECT_IDEAS])]} />
-        </Field>
-        <Field label="Tenggat"><Input name="deadline" type="datetime-local" required defaultValue={toLocalInput(task?.deadline ?? tomorrow.toISOString())} /></Field>
+      <Field label="Judul task"><Input name="title" required maxLength={120} defaultValue={task?.title} placeholder="PR Matematika halaman 45" /></Field>
+      <Field label="Topik" hint="Misalnya pelajaran, proyek kerja, organisasi, atau urusan pribadi. Ketik nama baru untuk menambah.">
+        <Suggest name="course" maxLength={60} defaultValue={courses.find((c) => c.id === task?.courseId)?.name} placeholder="Matematika, Organisasi… (boleh kosong)" options={[...new Set([...courses.map((c) => c.name), ...SUBJECT_IDEAS])]} />
+      </Field>
+      {/* Two columns from here on, each pair the same kind of field, so the window stays even */}
+      <div className="grid grid-cols-2 gap-4">
+        <div className="col-span-2 sm:col-span-1"><Field label="Tenggat"><DateTimePicker name="deadline" aria-label="Tenggat" defaultValue={task?.deadline ?? tomorrow.toISOString()} /></Field></div>
+        <div className="col-span-2 sm:col-span-1"><Field label="Target selesai pribadi"><DateTimePicker name="targetAt" aria-label="Target selesai pribadi" optional placeholder="Opsional" defaultValue={task?.targetAt} /></Field></div>
         <Field label="Prioritas">
           <NativeSelect name="priority" defaultValue={task?.priority ?? "sedang"}>
             {Object.entries(PRIORITY_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
@@ -108,8 +111,6 @@ export function TaskForm({ task, courses, onDone }: { task?: Task; courses: Stat
             {Object.entries(STATUS_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
           </NativeSelect>
         </Field>
-      </div>
-      <div className="grid gap-4 sm:grid-cols-3">
         <Field label="Kesulitan">
           <NativeSelect name="difficulty" defaultValue={task?.difficulty ?? ""}>
             <option value="">Opsional</option>
@@ -118,16 +119,15 @@ export function TaskForm({ task, courses, onDone }: { task?: Task; courses: Stat
             <option value="berat">Berat</option>
           </NativeSelect>
         </Field>
-        <Field label="Perkiraan menit"><Input type="number" name="estimateMinutes" min={15} max={480} defaultValue={task?.estimateMinutes} placeholder="Opsional" /></Field>
-        <Field label="Target selesai pribadi"><Input name="targetAt" type="datetime-local" defaultValue={task?.targetAt ? toLocalInput(task.targetAt) : ""} /></Field>
+        <Field label="Perkiraan (menit)"><Input type="number" name="estimateMinutes" min={15} max={480} defaultValue={task?.estimateMinutes} placeholder="Opsional" /></Field>
       </div>
       {error && <p role="alert" className="text-sm font-semibold text-redink">{error}</p>}
       <Field label="Catatan"><Textarea name="description" rows={3} defaultValue={task?.description} placeholder="Format, tempat pengumpulan, anggota kelompok..." /></Field>
       <div className="flex flex-wrap justify-between gap-2 pt-2">
-        {task ? <Button variant="ghost" size="sm" type="button" onClick={remove} className="text-redink hover:bg-redink-wash hover:text-redink">Hapus tugas</Button> : <span />}
+        {task ? <Button variant="ghost" size="sm" type="button" onClick={remove} className="text-redink hover:bg-redink-wash hover:text-redink">Hapus task</Button> : <span />}
         <div className="flex gap-2">
           <Button variant="outline" type="button" onClick={onDone}>Batal</Button>
-          <Button>{task ? "Simpan perubahan" : "Tambah tugas"}</Button>
+          <Button>{task ? "Simpan perubahan" : "Tambah task"}</Button>
         </div>
       </div>
     </form>
