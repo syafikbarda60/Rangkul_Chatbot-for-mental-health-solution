@@ -1,6 +1,6 @@
 "use client";
 // Rangkul's own modal, with the slime as the mascot peeking over the card: `cheer` after something is saved,
-// `ask` (instead of the browser's confirm) before something that can't be undone. One <PopHost/> in the app shell.
+// `ask` (instead of the browser's confirm) before something that can't be undone. One <PopHost/> in the app shell, one in AuthFrame.
 import { useState, useSyncExternalStore } from "react";
 import { Dialog as D } from "radix-ui";
 

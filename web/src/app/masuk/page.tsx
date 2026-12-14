@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { AuthFrame, nextPath } from "@/components/AuthFrame";
+import { AuthFrame, GoogleButton, nextPath, OrLine } from "@/components/AuthFrame";
 import { Field, PasswordInput } from "@/components/kit";
 import { api } from "@/lib/api";
 import { startAccount, useRangkul } from "@/lib/store";
@@ -41,16 +41,18 @@ export default function Masuk() {
       scene="dusk"
       alert={!!error}
       title="Masuk ke Rangkul"
-      lead="Lanjutkan dari tugas dan cerita terakhirmu."
+      lead="Lanjutkan dari task dan cerita terakhirmu."
       aside={
         <>
-          <p className="font-display text-3xl font-medium leading-tight">Satu tempat untuk tugas, jadwal, dan perasaanmu.</p>
+          <p className="font-display text-3xl font-medium leading-tight">Satu tempat untuk task, jadwal, dan perasaanmu.</p>
           <p className="mt-4 max-w-sm text-ink-soft">Datamu hanya bisa dibaca dari akunmu sendiri.</p>
         </>
       }
     >
+      <GoogleButton />
+      <div className="my-5"><OrLine /></div>
       <form onSubmit={submit} onChange={() => error && setError("")} className="space-y-4">
-        <Field label="Email"><Input name="email" type="email" required autoComplete="email" defaultValue={user?.email} placeholder="nama@kampus.ac.id" /></Field>
+        <Field label="Email"><Input name="email" type="email" required autoComplete="email" defaultValue={user?.email} placeholder="nama@email.com" /></Field>
         <Field label="Kata sandi"><PasswordInput name="password" required autoComplete="current-password" /></Field>
         <Link href="/lupa-sandi" className="block text-right text-sm font-semibold text-pen hover:underline">Lupa kata sandi?</Link>
         {error && <p role="alert" className="text-sm font-semibold text-redink">{error}</p>}
