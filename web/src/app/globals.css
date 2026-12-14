@@ -4,6 +4,9 @@
 
 /* The desktop sidebar folded to its icon rail (AppShell; html[data-nav=slim], remembered in localStorage). */
 @custom-variant slim (&:where([data-nav=slim] *));
+/* The desktop sidebar tightens on short screens so everything fits without scrolling. */
+@custom-variant short (@media (max-height: 800px));
+@custom-variant tiny (@media (max-height: 660px));
 
 /* Rangkul, neumorphic. One warm-stone surface; depth comes from a light shadow up-left and a
    warm dark shadow down-right. Blue pen for actions, highlighter for "today", red ink for
