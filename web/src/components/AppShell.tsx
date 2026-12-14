@@ -1,5 +1,6 @@
 "use client";
 import { PopHost } from "./Pop";
+import { SlimeBuddy } from "./SlimeBuddy";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -136,11 +137,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
           <div className="mt-auto space-y-2 pt-6">
             <Link href="/bantuan" className="group relative flex items-center gap-3 rounded-2xl p-1.5 pr-3 text-sm font-medium text-redink transition hover:neu-raised-sm slim:justify-center slim:pr-1.5">
-              {/* the slime peeks over the help link and waves when you come near */}
-              {/* eslint-disable-next-line @next/next/no-img-element -- two tiny stills */}
-              <img src="/landing/slime/stills/idle.webp" alt="" className="pointer-events-none absolute -top-10 right-2 size-12 transition-opacity group-hover:opacity-0 slim:hidden" />
-              {/* eslint-disable-next-line @next/next/no-img-element -- two tiny stills */}
-              <img src="/landing/slime/stills/wave-bye.webp" alt="" loading="lazy" className="pointer-events-none absolute -top-10 right-2 size-12 opacity-0 transition-opacity group-hover:opacity-100 slim:hidden" />
               <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-redink-wash"><Icon name="phone" size={18} /></span>
               <span className={TIP}>Butuh bantuan sekarang</span>
             </Link>
@@ -193,6 +189,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div hidden={!(ready && user)} className="h-full">{children}</div>
       </main>
       <PopHost />
+      <SlimeBuddy />
 
       {/* Mobile bottom nav */}
       <nav aria-label="Navigasi utama" className="neu-raised fixed inset-x-3 bottom-3 z-30 grid grid-cols-6 rounded-2xl p-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] lg:hidden">
