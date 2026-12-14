@@ -183,7 +183,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
-      <main id="isi" className={path === "/curhat" ? "w-full min-w-0 lg:h-dvh lg:p-3" : "mx-auto w-full min-w-0 max-w-6xl px-4 pb-28 pt-6 sm:px-6 lg:px-10 lg:pb-12 lg:pt-9"}>
+      <main id="isi" className={path === "/curhat" ? "w-full min-w-0 lg:h-dvh lg:p-3" : "mx-auto w-full min-w-0 max-w-6xl px-4 pb-48 pt-6 sm:px-6 lg:px-10 lg:pb-32 lg:pt-9"}>
         {/* Page always renders (keeps the segment in the server render); shown once the store has loaded. */}
         {!(ready && user) && <div className="neu-inset h-64 animate-pulse rounded-2xl" aria-label="Memuat" />}
         <div hidden={!(ready && user)} className="h-full">{children}</div>

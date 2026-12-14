@@ -62,11 +62,11 @@ export function SlimeBuddy() {
   const talking = open || shownOn === path;
 
   return (
-    <div className="pointer-events-none fixed bottom-24 right-4 z-20 flex flex-col items-end gap-2 lg:bottom-6 lg:right-6">
+    <div className="pointer-events-none fixed bottom-22 right-3 z-20 flex flex-col items-end gap-1 lg:bottom-4 lg:right-5">
       <div
         role="status"
         aria-live="polite"
-        className={`neu-raised-sm pointer-events-auto relative max-w-64 origin-bottom-right rounded-2xl bg-background px-4 py-3 text-sm leading-snug transition-[opacity,transform] duration-300 ${talking ? "scale-100 opacity-100" : "pointer-events-none scale-90 opacity-0"}`}
+        className={`neu-raised-sm pointer-events-auto relative mr-3 max-w-64 origin-bottom-right rounded-2xl bg-background px-4 py-3 text-sm leading-snug transition-[opacity,transform] duration-300 ${talking ? "scale-100 opacity-100" : "pointer-events-none scale-90 opacity-0"}`}
       >
         <p>{talking ? say.text : ""}</p>
         {open && (
@@ -85,7 +85,7 @@ export function SlimeBuddy() {
         aria-label={open ? "Tutup sapaan Rangkul" : "Sapa Rangkul"}
         aria-expanded={open}
         onClick={() => { setOpen((o) => !o); setPokes((n) => n + 1); }}
-        className="neu-raised group pointer-events-auto relative grid size-16 place-items-center rounded-full transition-transform hover:-translate-y-0.5 active:scale-95"
+        className="group pointer-events-auto relative grid size-24 place-items-center rounded-full transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-pen active:scale-95"
       >
         <span className={talking ? "motion-safe:animate-[pop-bob_0.9s_ease-in-out_3]" : ""}>
           {/* eslint-disable-next-line @next/next/no-img-element -- a small still, swapped per mood */}
@@ -93,10 +93,9 @@ export function SlimeBuddy() {
             key={pokes}
             src={`/landing/slime/stills/${open ? "happy" : say.mood}.webp`}
             alt=""
-            className={`block size-14 object-contain ${pokes ? "motion-safe:animate-[slime-squish_0.45s_ease-out]" : ""}`}
+            className={`block size-24 object-contain drop-shadow-[0_8px_10px_rgb(27_35_51/0.18)] ${pokes ? "motion-safe:animate-[slime-squish_0.45s_ease-out]" : ""}`}
           />
         </span>
-        {!talking && <span aria-hidden="true" className="absolute right-0.5 top-0.5 size-3 rounded-full border-2 border-background bg-mint-deep" />}
       </button>
     </div>
   );
