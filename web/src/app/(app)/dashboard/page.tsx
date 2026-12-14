@@ -3,6 +3,7 @@ import { CountUp } from "@/components/ink";
 import Link from "next/link";
 import { useMemo } from "react";
 import { Icon } from "@/components/Icon";
+import { LogoMark } from "@/components/Logo";
 import { Slime } from "@/components/Slime";
 import { MOOD_REACTION, type SlimeMood } from "@/lib/emotion";
 import { WeekChart } from "@/components/WeekChart";
@@ -14,7 +15,7 @@ import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { MOODS, moodOf } from "@/lib/data";
-import { dueLabel, fmtDate, fmtDayLong, fmtDayShort, fmtTime, greeting, sameDay, startOfDay, streakDays } from "@/lib/format";
+import { dueLabel, fmtDate, fmtDayLong, fmtDayShort, fmtTime, greeting, sameDay, startOfDay, writingStreak } from "@/lib/format";
 import { proactiveGreeting } from "@/lib/mock-ai";
 import { act, uid, useRangkul } from "@/lib/store";
 import type { Mood, TaskStatus } from "@/lib/types";
@@ -35,7 +36,7 @@ const LEVEL = {
 };
 
 export default function Dashboard() {
-  const { user, tasks, courses, blocks, bookings, journals } = useRangkul();
+  const { user, tasks, courses, blocks, bookings, journals, sessions } = useRangkul();
   const load = useMemo(() => weekLoad(tasks), [tasks]);
   const color = (cid: string | null) => courses.find((c) => c.id === cid)?.color ?? "#8a93a6";
   const course = (cid: string | null) => courses.find((c) => c.id === cid)?.name;
@@ -64,7 +65,7 @@ export default function Dashboard() {
   const donePct = tasks.length ? Math.round((byStatus.done / tasks.length) * 100) : 0;
   const open = tasks.filter((t) => t.status !== "done");
   const subjects = [...new Set(open.map((t) => t.courseId))]
-    .map((cid) => ({ cid, name: course(cid) ?? "Tanpa pelajaran", n: open.filter((t) => t.courseId === cid).length }))
+    .map((cid) => ({ cid, name: course(cid) ?? "Tanpa topik", n: open.filter((t) => t.courseId === cid).length }))
     .sort((a, b) => b.n - a.n).slice(0, 5);
   const study = Array.from({ length: 7 }, (_, i) => {
     const day = startOfDay(now); day.setDate(day.getDate() + i);
@@ -73,7 +74,19 @@ export default function Dashboard() {
   });
   const studyTotal = Math.round(study.reduce((h, d) => h + d.hours, 0) * 10) / 10;
   const studyMax = Math.max(1, ...study.map((d) => d.hours));
-  const streak = streakDays(journals.map((j) => j.createdAt));
+  const streak = writingStreak(journals).current;
+
+  // The last seven days, for the curhat count and the advice for next week.
+  const inLastWeek = (iso: string) => +new Date() - +new Date(iso) < 7 * 864e5;
+  const weekJournals = journals.filter((j) => inLastWeek(j.createdAt));
+  const chats = sessions.filter((s) => inLastWeek(s.lastMessageAt) && s.messages.some((m) => m.role === "user")).length;
+  const heavyDays = weekJournals.filter((j) => j.mood === "berat" || j.mood === "lelah").length;
+  // ponytail: rule-based stand-in for the weekly AI summary (PRD P2); the AI text replaces this when it lands.
+  const advice =
+    weekJournals.length === 0 ? "Minggu ini belum ada catatan jurnal. Coba check-in mood setiap malam, cukup satu ketukan."
+    : heavyDays >= 3 ? `Kamu merasa lelah atau berat di ${heavyDays} hari. Minggu depan, coba sisihkan satu malam tanpa task dan cicil task besar lebih awal.`
+    : load.overdue.length > 0 ? `${load.overdue.length} task lewat tenggat. Minta Rangkul membagi waktu begitu task baru masuk, supaya tidak menumpuk di satu hari.`
+    : "Minggu yang cukup seimbang. Pertahankan ritme yang membuatmu merasa baik.";
 
   function checkMood(mood: Mood) {
     act((s) => {
@@ -99,7 +112,7 @@ export default function Dashboard() {
             </h1>
             <p className="mt-4 max-w-2xl font-serif text-lg leading-snug text-white/90 md:text-xl" aria-live="polite">{say}</p>
             <div className="mt-5 flex flex-wrap gap-2">
-              {checkIn && <Link href="/curhat?mulai=atur" className={buttonVariants({ size: "sm" })}>Bagi waktu tugasku</Link>}
+              {checkIn && <Link href="/curhat?mulai=atur" className={buttonVariants({ size: "sm" })}>Bagi waktu task-ku</Link>}
               <Link href="/curhat" className={checkIn ? GHOST : buttonVariants({ size: "sm" })}>{checkIn ? "Ceritakan dulu" : "Curhat ke Rangkul"}</Link>
             </div>
           </div>
@@ -107,15 +120,16 @@ export default function Dashboard() {
         </div>
       </section>
 
-      {/* At a glance: four numbers the student checks first */}
-      <dl className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      {/* At a glance: the numbers the student checks first (the fifth spans the row on small screens) */}
+      <dl className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-5">
         {[
-          { label: "Tugas terbuka", value: tasks.filter((t) => t.status !== "done").length, href: "/tugas", tone: "" },
-          { label: "Tenggat 7 hari", value: load.days.reduce((n, d) => n + d.tasks.length, 0), href: "/kalender", tone: "" },
+          { label: "Task terbuka", value: tasks.filter((t) => t.status !== "done").length, href: "/tugas", tone: "" },
+          { label: "Tenggat 7 hari", value: load.days.reduce((n, d) => n + d.tasks.length, 0), href: "/tugas?view=kalender", tone: "" },
           { label: "Lewat tenggat", value: load.overdue.length, href: "/tugas", tone: load.overdue.length ? "text-redink" : "" },
-          { label: "Agenda mendatang", value: agenda.length, href: "/kalender", tone: "text-pen" },
+          { label: "Agenda mendatang", value: agenda.length, href: "/tugas?view=kalender", tone: "text-pen" },
+          { label: "Curhat 7 hari", value: chats, href: "/curhat", tone: "" },
         ].map((k) => (
-          <Link key={k.label} href={k.href} className="neu-raised-sm rounded-2xl px-4 py-3 transition-transform duration-150 hover:-translate-y-px">
+          <Link key={k.label} href={k.href} className="neu-raised-sm rounded-2xl px-4 py-3 transition-transform duration-150 hover:-translate-y-px max-lg:last:col-span-2">
             <dt className="text-xs font-medium text-ink-soft">{k.label}</dt>
             <dd className={`mt-0.5 text-2xl font-medium tabular-nums ${k.tone}`}><CountUp value={k.value} /></dd>
           </Link>
@@ -141,7 +155,7 @@ export default function Dashboard() {
             />
             {load.overdue.length > 0 && (
               <p className="neu-inset-sm rounded-2xl px-4 py-2.5 text-sm font-medium text-redink">
-                {load.overdue.length} tugas sudah lewat tenggat. <Link href="/tugas" className="underline">Lihat di Tugas</Link>
+                {load.overdue.length} task sudah lewat tenggat. <Link href="/tugas" className="underline">Lihat di Task</Link>
               </p>
             )}
           </Card>
@@ -149,8 +163,8 @@ export default function Dashboard() {
           <div className="grid gap-5 sm:grid-cols-2">
             {/* One headline (share done), then the split by state as a stacked bar with direct labels */}
             <Card>
-              <CardHeader><CardTitle>Progres tugas</CardTitle></CardHeader>
-              <p className="flex items-baseline gap-2"><span className="font-display text-4xl font-medium tabular-nums"><CountUp value={donePct} suffix="%" /></span><span className="text-sm text-ink-soft">selesai dari {tasks.length} tugas</span></p>
+              <CardHeader><CardTitle>Progres task</CardTitle></CardHeader>
+              <p className="flex items-baseline gap-2"><span className="font-display text-4xl font-medium tabular-nums"><CountUp value={donePct} suffix="%" /></span><span className="text-sm text-ink-soft">selesai dari {tasks.length} task</span></p>
               <div className="flex h-3 gap-0.5 overflow-hidden rounded-full" role="img" aria-label={STEPS.map(([k]) => `${STATUS_LABEL[k]} ${byStatus[k]}`).join(", ")}>
                 {tasks.length ? STEPS.filter(([k]) => byStatus[k]).map(([k, c]) => (
                   <span key={k} title={`${STATUS_LABEL[k]}: ${byStatus[k]}`} className="h-full first:rounded-l-full last:rounded-r-full" style={{ width: `${(byStatus[k] / tasks.length) * 100}%`, background: c }} />
@@ -168,8 +182,8 @@ export default function Dashboard() {
 
             {/* Open tasks per subject: each bar wears its subject's colour, named and counted in text */}
             <Card>
-              <CardHeader><CardTitle>Tugas per pelajaran</CardTitle></CardHeader>
-              {subjects.length === 0 ? <p className="py-4 text-sm text-ink-soft">Tidak ada tugas terbuka.</p> : (
+              <CardHeader><CardTitle>Task per topik</CardTitle></CardHeader>
+              {subjects.length === 0 ? <p className="py-4 text-sm text-ink-soft">Tidak ada task terbuka.</p> : (
                 <ul className="space-y-3">
                   {subjects.map((s) => (
                     <li key={s.cid ?? "none"}>
@@ -187,10 +201,10 @@ export default function Dashboard() {
           <Card>
             <CardHeader>
               <CardTitle>Tenggat terdekat</CardTitle>
-              <Link href="/tugas" className={buttonVariants({ variant: "ghost", size: "sm" })}>Buka semua tugas</Link>
+              <Link href="/tugas" className={buttonVariants({ variant: "ghost", size: "sm" })}>Buka semua task</Link>
             </CardHeader>
             {upcoming.length === 0 ? (
-              <p className="py-6 text-center text-ink-soft">Tidak ada tugas terbuka. Nikmati jedanya.</p>
+              <p className="py-6 text-center text-ink-soft">Tidak ada task terbuka. Nikmati jedanya.</p>
             ) : (
               <ul className="space-y-2.5">
                 {upcoming.map((t) => {
@@ -201,7 +215,7 @@ export default function Dashboard() {
                       <span className="h-8 w-1 shrink-0 rounded-full" style={{ background: color(t.courseId) }} />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-medium">{t.title}</p>
-                        <p className="text-xs text-ink-soft">{course(t.courseId) ?? "Tanpa pelajaran"}</p>
+                        <p className="text-xs text-ink-soft">{course(t.courseId) ?? "Tanpa topik"}</p>
                       </div>
                       <span className={`shrink-0 text-xs font-medium ${late ? "text-redink" : "text-ink-soft"}`}>{dueLabel(t.deadline)}</span>
                     </li>
@@ -230,7 +244,7 @@ export default function Dashboard() {
             <div className="border-t border-line pt-3">
               <div className="flex items-center justify-between gap-2 text-sm">
                 <span className="font-medium">Mood 7 hari</span>
-                <span className="text-ink-soft">{streak ? `${streak} hari berturut-turut` : "Mulai catat hari ini"}</span>
+                <span className="text-ink-soft">{streak ? `Streak menulis ${streak} hari` : "Mulai streak menulismu hari ini"}</span>
               </div>
               <MoodChart journals={journals} days={7} width={340} />
               <Link href="/perasaan" className="text-sm font-medium text-pen hover:underline">Lihat perjalanan perasaan</Link>
@@ -259,7 +273,7 @@ export default function Dashboard() {
           <Card>
             <CardHeader>
               <CardTitle>Agenda</CardTitle>
-              <Link href="/kalender" className={buttonVariants({ variant: "ghost", size: "sm" })}>Buka kalender</Link>
+              <Link href="/tugas?view=kalender" className={buttonVariants({ variant: "ghost", size: "sm" })}>Buka kalender</Link>
             </CardHeader>
             {agenda.length === 0 ? (
               <p className="py-4 text-sm text-ink-soft">Belum ada blok belajar. Minta Rangkul membagi waktumu di Curhat.</p>
@@ -279,6 +293,16 @@ export default function Dashboard() {
                 ))}
               </ul>
             )}
+          </Card>
+
+          {/* Advice for next week, read from the last seven days (it was the weekly-summary page) */}
+          <Card>
+            <CardHeader><CardTitle>Saran untuk minggu depan</CardTitle></CardHeader>
+            <div className="flex items-start gap-3.5">
+              <span className="neu-inset-sm grid size-12 shrink-0 place-items-center rounded-2xl"><LogoMark size={30} /></span>
+              <p className="flex-1 leading-relaxed">{advice}</p>
+            </div>
+            {!checkIn && <Link href="/curhat?mulai=atur" className={`${buttonVariants({ size: "sm" })} self-start`}>Atur minggu depan</Link>}
           </Card>
 
           <Link href="/konsultasi" className="neu-raised flex items-center gap-3.5 rounded-2xl p-4 transition-transform duration-150 hover:-translate-y-0.5 active:neu-pressed">

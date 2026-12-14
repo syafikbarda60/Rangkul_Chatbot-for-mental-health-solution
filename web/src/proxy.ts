@@ -13,5 +13,5 @@ export function proxy(req: NextRequest) {
 
 // One entry per folder in src/app/(app); the matcher has to be a static list.
 export const config = {
-  matcher: ["/dashboard/:path*", "/tugas/:path*", "/kalender/:path*", "/curhat/:path*", "/jurnal/:path*", "/perasaan/:path*", "/napas/:path*", "/asesmen/:path*", "/konsultasi/:path*", "/ringkasan/:path*", "/notifikasi/:path*", "/profil/:path*"],
+  matcher: ["/dashboard/:path*", "/tugas/:path*", "/kalender/:path*", "/curhat/:path*", "/jurnal/:path*", "/perasaan/:path*", "/napas/:path*", "/asesmen/:path*", "/konsultasi/:path*", "/notifikasi/:path*", "/profil/:path*"],
 };
