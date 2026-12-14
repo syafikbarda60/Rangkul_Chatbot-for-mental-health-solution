@@ -4,7 +4,8 @@ export type Priority = "rendah" | "sedang" | "tinggi";
 export type Difficulty = "ringan" | "sedang" | "berat";
 export type Mood = "cerah" | "tenang" | "biasa" | "lelah" | "berat";
 
-export interface User { id?: string; name: string; email: string; campus?: string; consentAt: string }
+export type UserStatus = "pelajar" | "mahasiswa" | "umum";
+export interface User { id?: string; name: string; email: string; campus?: string; status?: UserStatus; consentAt: string }
 export interface Course { id: string; name: string; color: string }
 export interface Task {
   id: string;

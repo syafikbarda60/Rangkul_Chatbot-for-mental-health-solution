@@ -13,12 +13,12 @@ const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["nor
 export const metadata: Metadata = {
   // absolute URLs for the share images in src/app; set NEXT_PUBLIC_SITE_URL on deploy
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: { default: "Rangkul: planner tugas dan teman curhat AI untuk mahasiswa", template: "%s | Rangkul" },
+  title: { default: "Rangkul: planner task dan teman curhat AI", template: "%s | Rangkul" },
   description:
-    "Rangkul menyatukan tugas, kalender, jurnal, dan teman curhat AI untuk mahasiswa. Rangkul membaca beban mingguanmu dan menawarkan pembagian waktu sebelum kamu kewalahan.",
+    "Rangkul menyatukan task, kalender, jurnal, dan teman curhat AI untuk siapa saja yang minggunya sibuk. Rangkul membaca beban mingguanmu dan menawarkan pembagian waktu sebelum kamu kewalahan.",
   openGraph: {
-    title: "Rangkul: planner tugas dan teman curhat AI untuk mahasiswa",
-    description: "Tugas, kalender, jurnal, dan teman curhat AI dalam satu web app untuk mahasiswa.",
+    title: "Rangkul: planner task dan teman curhat AI",
+    description: "Task, kalender, jurnal, dan teman curhat AI dalam satu web app, untuk siapa saja.",
     type: "website",
     locale: "id_ID",
   },
@@ -46,7 +46,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             {/* eslint-disable-next-line @next/next/no-img-element -- self-drawing logo, the same one that opens the landing */}
             <img src="/landing/splash/logo-intro.svg" alt="" width={56} height={56} className="mt-2 size-14" />
             <p className="mt-2 text-2xl font-medium tracking-tight">Rangkul</p>
-            <p className="mt-1 font-serif text-lg italic text-ink-soft">Tugas tertata, hati lega.</p>
+            <p className="mt-1 text-base font-semibold tracking-tight text-ink-soft">Task tertata, <span className="bg-[linear-gradient(transparent_58%,var(--color-stabilo-wash)_58%)] px-0.5 text-pen">hati lega.</span></p>
           </div>
           <p className="absolute inset-x-6 bottom-8 mx-auto max-w-sm text-center text-xs text-ink-soft">{DISCLAIMER}</p>
         </div>

@@ -7,7 +7,7 @@ export function WeekChart({ days, compact = false }: { days: ChartDay[]; compact
   const rows = Math.max(4, ...days.map((d) => d.items.length));
   const block = compact ? 22 : 30;
   return (
-    <div role="img" aria-label={days.map((d) => `${d.label} ${d.date}: ${d.items.length} tugas`).join(", ")} className="grid grid-cols-7 gap-1.5 sm:gap-2.5">
+    <div role="img" aria-label={days.map((d) => `${d.label} ${d.date}: ${d.items.length} task`).join(", ")} className="grid grid-cols-7 gap-1.5 sm:gap-2.5">
       {days.map((d, i) => {
         const heavy = d.items.length >= PILE;
         return (

@@ -15,7 +15,7 @@ const RULES: [RegExp, Feeling][] = [
   [/\b(cemas|takut|panik|deg-?degan|khawatir|overthink\w*|gelisah|was-?was)\b/, { mood: "Calm_Breathing", heard: "cemas", line: "Tarik napas bareng aku, pelan-pelan." }],
   [/\b(peluk|pelukan|dipeluk|butuh teman)\b/, { mood: "Hug", heard: "butuh dipeluk", line: "Sini, aku peluk dulu." }],
   [/\b(sedih|nangis|menangis|kecewa|kesepian|sendirian|hampa|galau|patah hati|putus asa)\b/, { mood: "Empathy", heard: "sedih", line: "Aku di sini, nggak ke mana-mana." }],
-  [/\b(ngantuk|nguap|menguap)\b/, { mood: "Yawn", heard: "mengantuk", line: "Hoahm... tidur dulu, tugasnya nunggu besok." }],
+  [/\b(ngantuk|nguap|menguap)\b/, { mood: "Yawn", heard: "mengantuk", line: "Hoahm... tidur dulu, task-nya nunggu besok." }],
   [/\b(capek|cape|lelah|kurang tidur|begadang|burn ?out|letih|tepar)\b/, { mood: "Sleepy", heard: "lelah", line: "Kamu sudah berusaha. Boleh kok istirahat." }],
   [/\b(stres|stress|pusing|kesal|kesel|marah|bete|frustrasi|numpuk|menumpuk|keteteran|deadline)\b/, { mood: "Worried", heard: "tertekan", line: "Berat ya. Kita urai satu-satu." }],
   [/\b(makasih|terima ?kasih|thanks|thank you|sayang)\b/, { mood: "Love", heard: "berterima kasih", line: "Sama-sama. Aku senang menemanimu." }],
@@ -42,9 +42,9 @@ export function feel(text: string): Feeling {
 
 /** The slime's answer to the mood a student taps on the dashboard. */
 export const MOOD_REACTION: Record<"cerah" | "tenang" | "biasa" | "lelah" | "berat", Feeling> = {
-  cerah: { mood: "Excited", heard: "cerah", line: "Hari yang cerah! Pakai energinya buat satu tugas, yuk." },
+  cerah: { mood: "Excited", heard: "cerah", line: "Hari yang cerah! Pakai energinya buat satu task, yuk." },
   tenang: { mood: "Calm_Breathing", heard: "tenang", line: "Tenang itu enak. Pertahankan ritmenya." },
   biasa: { mood: "Idle", heard: "biasa saja", line: "Hari biasa juga boleh. Aku tetap di sini." },
-  lelah: { mood: "Sleepy", heard: "lelah", line: "Kamu capek. Satu tugas kecil saja, lalu istirahat." },
+  lelah: { mood: "Sleepy", heard: "lelah", line: "Kamu capek. Satu task kecil saja, lalu istirahat." },
   berat: { mood: "Empathy", heard: "berat", line: "Hari ini berat ya. Mau cerita ke aku?" },
 };

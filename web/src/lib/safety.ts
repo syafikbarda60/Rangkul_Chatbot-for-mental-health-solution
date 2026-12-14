@@ -11,10 +11,10 @@ export const NEARBY = [
   { label: "Psikolog", q: "psikolog" },
   { label: "Puskesmas", q: "puskesmas" },
   { label: "Rumah sakit jiwa", q: "rumah sakit jiwa" },
-  { label: "Konseling kampus", q: "layanan konseling mahasiswa" },
+  { label: "Layanan konseling", q: "layanan konseling" },
 ] as const;
 
-/** A Google Maps search for help near the student. Coordinates go only into the link they open. */
+/** A Google Maps search for help near the user. Coordinates go only into the link they open. */
 export function mapsUrl(q: string, at?: { lat: number; lng: number }): string {
   const base = `https://www.google.com/maps/search/${encodeURIComponent(q)}`;
   return at ? `${base}/@${at.lat.toFixed(4)},${at.lng.toFixed(4)},14z` : `${base}+terdekat`;

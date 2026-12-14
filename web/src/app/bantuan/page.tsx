@@ -21,7 +21,7 @@ export default function Bantuan() {
         <h2 className="text-base font-medium text-ink">Sambil menunggu tersambung</h2>
         <p>Pindah ke tempat yang aman dan ada orang lain di dekatmu. Jauhkan benda yang bisa melukai.</p>
         <p>Coba napas 4-7-8: tarik napas 4 hitungan, tahan 7, buang perlahan 8. Ulangi beberapa kali.</p>
-        <p>Kabari satu orang yang kamu percaya: teman, keluarga, atau dosen wali.</p>
+        <p>Kabari satu orang yang kamu percaya: teman, keluarga, guru, atau rekan kerja.</p>
       </div>
       <p className="mt-10 rounded-xl bg-stabilo/40 px-4 py-3 text-sm">{DISCLAIMER}</p>
       <Link href="/" className="mt-6 inline-block text-sm font-semibold text-pen hover:underline">Kembali ke Rangkul</Link>
