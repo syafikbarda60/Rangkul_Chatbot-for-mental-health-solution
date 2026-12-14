@@ -111,7 +111,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           items, its icon inked blue and its name underlined with the stabilo. Folds to an icon rail with
           name tips on hover ("[" or the arrow button), and stays as you left it. */}
       <aside className="sticky top-0 hidden h-dvh p-3 pr-0 lg:block" aria-label="Menu samping">
-        <div className="neu-raised no-scrollbar flex h-full flex-col overflow-y-auto rounded-[1.75rem] px-3 py-4 slim:overflow-visible slim:px-2.5">
+        {/* Folded, the name tips are position: fixed (the rail scrolls, so absolute ones would be clipped); each sits
+            at the height of the item under the pointer or focus. */}
+        <div onPointerOver={tipAt} onFocus={tipAt} className="neu-raised no-scrollbar flex h-full flex-col overflow-y-auto rounded-[1.75rem] px-3 py-4 slim:px-2.5">
           <div className="flex items-center gap-2 pl-2 slim:flex-col slim:gap-3 slim:pl-0">
             <span className="min-w-0 flex-1 slim:hidden"><Logo href="/dashboard" /></span>
             <Link href="/dashboard" className="hidden slim:block" aria-label="Rangkul, ke dashboard"><LogoMark size={36} /></Link>
@@ -210,7 +212,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 }
 
 /** In the folded rail the name becomes a tip beside the icon, shown on hover or keyboard focus. */
-const TIP = "truncate slim:pointer-events-none slim:absolute slim:left-[calc(100%+0.9rem)] slim:top-1/2 slim:z-50 slim:-translate-y-1/2 slim:whitespace-nowrap slim:rounded-lg slim:bg-ink slim:px-2.5 slim:py-1 slim:text-xs slim:font-medium slim:text-white slim:opacity-0 slim:shadow-lg slim:transition-opacity slim:group-hover:opacity-100 slim:group-focus-visible:opacity-100";
+function tipAt(e: React.SyntheticEvent) {
+  const a = (e.target as HTMLElement).closest("a");
+  if (!a) return;
+  const r = a.getBoundingClientRect();
+  a.style.setProperty("--tip-y", `${r.top + r.height / 2}px`);
+}
+
+const TIP = "truncate slim:pointer-events-none slim:fixed slim:left-[calc(var(--nav-w)+0.5rem)] slim:top-(--tip-y) slim:z-50 slim:-translate-y-1/2 slim:whitespace-nowrap slim:rounded-lg slim:bg-ink slim:px-2.5 slim:py-1 slim:text-xs slim:font-medium slim:text-white slim:opacity-0 slim:shadow-lg slim:transition-opacity slim:group-hover:opacity-100 slim:group-focus-visible:opacity-100";
 
 function NavItem({ n, on, badge = 0 }: { n: { href: string; label: string; icon: IconName }; on: boolean; badge?: number }) {
   return (
