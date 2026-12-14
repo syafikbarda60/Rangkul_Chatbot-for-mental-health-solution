@@ -233,6 +233,15 @@ test("chat task deadlines stay in the requested time zone and only clear command
   assert.equal(requestsTaskAddition("Tolong buatkan tugas coding saya."), false);
 });
 
+test("autofill: a page or question range is not a date", () => {
+  const today = new Date("2026-12-14T19:00:00");
+  const [d] = parseAnnouncement("PR Matematika: latihan halaman 45 nomor 1-10, dikumpulkan Jumat pukul 07.00.", ["Matematika"], today);
+  assert.equal(new Date(d.deadline).toDateString(), new Date("2026-12-18T07:00:00").toDateString()); // this Friday
+  assert.equal(new Date(d.deadline).getHours(), 7);
+  const [e] = parseAnnouncement("Kuis bab 3-4 tanggal 20/12 jam 10.00", [], today);
+  assert.equal(new Date(e.deadline).getDate(), 20);
+});
+
 test("chat commands accept the word task as well as tugas", () => {
   assert.equal(requestsTaskAddition("Tolong tambahkan ke menu task: Laporan. DL besok jam 21.00 WIB."), true);
   assert.equal(requestsTaskAddition("Jangan tambahkan task yang ini."), false);

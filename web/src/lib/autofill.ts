@@ -34,7 +34,8 @@ function findDate(text: string, today: Date): Date | null {
   const iso = t.match(/\b(\d{4})-(\d{2})-(\d{2})(?:t(\d{2}):(\d{2})(?::\d{2})?)?\b/);
 
   const named = t.match(new RegExp(`(\\d{1,2})\\s+(${[...MONTHS, ...MONTH_SHORT].join("|")})\\w*\\.?(?:\\s+(\\d{4}))?`));
-  const numeric = t.match(/(\d{1,2})[/-](\d{1,2})(?:[/-](\d{2,4}))?/);
+  // "nomor 1-10" or "halaman 3-5" is a range, not the 1st of October
+  const numeric = t.match(/(?<!\b(?:nomor|nomer|no|nmr|halaman|hal|hlm|bab|soal|latihan|pasal|ayat)\.?\s*)\b(\d{1,2})[/-](\d{1,2})(?:[/-](\d{2,4}))?\b/);
   const weekday = t.match(new RegExp(`\\b(${DAYS.join("|")}|jum'at)\\b`));
 
   if (iso) {
