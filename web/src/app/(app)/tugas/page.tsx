@@ -11,18 +11,23 @@ import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { dueLabel, fmtDate, fmtTime } from "@/lib/format";
 import { act, useRangkul } from "@/lib/store";
+import { requestAutoPlan } from "@/lib/auto-plan";
+import { AutoPlanCoach } from "@/components/AutoPlanCoach";
+import type { SlimeMood } from "@/lib/emotion";
 import type { Task, TaskStatus } from "@/lib/types";
 
 const COLUMNS: TaskStatus[] = ["todo", "doing", "done"];
 const PRIORITY_TONE = { tinggi: "bg-redink-wash text-redink", sedang: "bg-stabilo-wash text-[#6b5c00]", rendah: "bg-background text-ink-soft neu-inset-sm" };
 
 export default function Tugas() {
-  const { tasks, courses } = useRangkul();
+  const { tasks, courses, blocks, bookings, user } = useRangkul();
   const [view, setView] = useState<"board" | "tabel">("board");
   const [filter, setFilter] = useState<string>("semua");
   const [editing, setEditing] = useState<Task | "baru" | null>(null);
   const [pasting, setPasting] = useState(false);
   const [dragOver, setDragOver] = useState<TaskStatus | null>(null);
+  const [planning, setPlanning] = useState(false);
+  const [coach, setCoach] = useState<{ mood: SlimeMood; text: string } | null>(null);
 
   const shown = tasks
     .filter((t) => filter === "semua" || t.courseId === filter)
@@ -30,6 +35,27 @@ export default function Tugas() {
   const course = (id: string | null) => courses.find((c) => c.id === id);
   const move = (id: string, status: TaskStatus) => act((s) => { const t = s.tasks.find((x) => x.id === id); if (t) t.status = status; });
   const now = new Date();
+  async function autoArrange() {
+    if (!user?.id || planning) return;
+    setPlanning(true);
+    setCoach({ mood: "Thinking", text: "Aku sedang membaca beban tugas dan deadline-mu supaya pembagian waktunya tidak terlalu berat." });
+    try {
+      const plan = await requestAutoPlan({ userId: user.id, tasks, blocks, bookings, courses });
+      act((s) => {
+        for (const block of plan.blocks) s.blocks.push({ ...block, id: crypto.randomUUID() });
+        for (const target of plan.targets) {
+          const task = s.tasks.find((item) => item.id === target.taskId);
+          if (task && +new Date(target.at) < +new Date(task.deadline)) task.targetAt = target.at;
+        }
+        s.autoPlan = true;
+      });
+      setCoach({ mood: "Celebrate", text: "Sudah selesai. " + plan.blocks.length + " blok belajar baru sudah kutambahkan ke Kalender berdasarkan prioritas dan deadline." });
+    } catch (e) {
+      setCoach({ mood: "Worried", text: e instanceof Error ? e.message : "Jadwal otomatis belum bisa dibuat. Coba periksa lagi tugas dan deadline-mu." });
+    } finally {
+      setPlanning(false);
+    }
+  }
 
   return (
     <>
@@ -39,10 +65,14 @@ export default function Tugas() {
         actions={
           <>
             <Button variant="outline" onClick={() => setPasting(true)}><Icon name="paste" size={18} /> Tempel pengumuman</Button>
+            <Button variant="outline" onClick={() => void autoArrange()} disabled={planning || !user?.id}>
+              <Icon name="spark" size={18} /> {planning ? "Mengatur..." : "Atur otomatis"}
+            </Button>
             <Button onClick={() => setEditing("baru")}><Icon name="plus" size={18} /> Tambah tugas</Button>
           </>
         }
       />
+      {coach && <AutoPlanCoach mood={coach.mood} text={coach.text} />}
 
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <ToggleGroup type="single" size="sm" spacing={3} aria-label="Filter pelajaran" value={filter} onValueChange={(v) => v && setFilter(v)}>

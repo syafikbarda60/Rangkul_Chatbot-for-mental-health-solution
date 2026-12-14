@@ -5,6 +5,9 @@ import { Icon } from "@/components/Icon";
 import { Field, Modal, PageHeader, panel } from "@/components/kit";
 import { fmtDate, fmtTime, sameDay, startOfDay, toLocalInput } from "@/lib/format";
 import { act, uid, useRangkul } from "@/lib/store";
+import { requestAutoPlan } from "@/lib/auto-plan";
+import { AutoPlanCoach } from "@/components/AutoPlanCoach";
+import type { SlimeMood } from "@/lib/emotion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
@@ -24,11 +27,13 @@ function monday(d: Date) {
 }
 
 export default function Kalender() {
-  const { tasks, blocks, bookings, courses, autoPlan } = useRangkul();
+  const { tasks, blocks, bookings, courses, user, autoPlan } = useRangkul();
   const [mode, setMode] = useState<"minggu" | "bulan">("minggu");
   const [cursor, setCursor] = useState(() => new Date());
   const [adding, setAdding] = useState(false);
   const [picked, setPicked] = useState<Ev | null>(null);
+  const [planning, setPlanning] = useState(false);
+  const [coach, setCoach] = useState<{ mood: SlimeMood; text: string } | null>(null);
   // On a phone the week shows one day at a time, picked from a strip of the seven (Monday = 0).
   const [focus, setFocus] = useState(() => (new Date().getDay() + 6) % 7);
 
@@ -65,6 +70,27 @@ export default function Kalender() {
     setAdding(false);
     cheer("Blok belajar masuk kalender!", "Waktunya sudah kamu siapkan. Semangat!", "celebrate");
   }
+  async function autoArrange() {
+    if (!user?.id || planning) return;
+    setPlanning(true);
+    setCoach({ mood: "Thinking", text: "Aku sedang membaca beban tugas, deadline, dan agenda yang sudah ada. Tunggu sebentar, ya." });
+    try {
+      const plan = await requestAutoPlan({ userId: user.id, tasks, blocks, bookings, courses });
+      act((s) => {
+        for (const block of plan.blocks) s.blocks.push({ ...block, id: uid() });
+        s.autoPlan = true;
+        for (const target of plan.targets) {
+          const task = s.tasks.find((item) => item.id === target.taskId);
+          if (task && +new Date(target.at) < +new Date(task.deadline)) task.targetAt = target.at;
+        }
+      });
+      setCoach({ mood: "Celebrate", text: "Sudah selesai. Aku menambahkan " + plan.blocks.length + " blok belajar berdasarkan beban dan deadline, lalu memastikan waktunya tidak bentrok." });
+    } catch (e) {
+      setCoach({ mood: "Worried", text: e instanceof Error ? e.message : "Jadwal otomatis belum bisa dibuat. Coba periksa lagi tugas dan deadline-mu." });
+    } finally {
+      setPlanning(false);
+    }
+  }
   const defaultStart = new Date(); defaultStart.setHours(defaultStart.getHours() + 1, 0, 0, 0);
 
   return (
@@ -73,12 +99,13 @@ export default function Kalender() {
         title="Kalender"
         lead="Tenggat tugas, blok belajar dari saran AI, dan sesi konsultasi."
         actions={<>
-          <Button variant={autoPlan ? "default" : "outline"} aria-pressed={autoPlan} onClick={() => act((s) => { s.autoPlan = !s.autoPlan; })}>
-            <Icon name="spark" size={18} /> Atur otomatis{autoPlan ? ": aktif" : ""}
+          <Button variant={autoPlan ? "default" : "outline"} onClick={() => void autoArrange()} disabled={planning || !user?.id}>
+            <Icon name="spark" size={18} /> {planning ? "Mengatur..." : "Atur otomatis"}
           </Button>
           <Button onClick={() => setAdding(true)}><Icon name="plus" size={18} /> Blok belajar</Button>
         </>}
       />
+      {coach && <AutoPlanCoach mood={coach.mood} text={coach.text} />}
 
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-2">
