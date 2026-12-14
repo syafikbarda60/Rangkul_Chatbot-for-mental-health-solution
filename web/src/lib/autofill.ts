@@ -8,9 +8,9 @@ const MONTH_SHORT = ["jan", "feb", "mar", "apr", "mei", "jun", "jul", "agu", "se
 const DAYS = ["minggu", "senin", "selasa", "rabu", "kamis", "jumat", "sabtu"];
 const CUTS = /\s*(?:[,(]|\b(?:dikumpul\w*|deadline|paling lambat|maksimal|maks|sebelum|batas|tenggat|pukul|jam|via|melalui|lewat)\b).*$/i;
 const ADD_VERB = "(?:tambah(?:in|kan)?|catat(?:in|kan)?|masuk(?:in|kan)|buat(?:in|kan)?)";
-const TASK_DESTINATION = "(?:(?:ke|di)\\s+(?:(?:bagian|halaman|menu|daftar)\\s+)?tugas)";
-const ADD_TARGET = "(?:(?:tambah(?:in|kan)?|catat(?:in|kan)?|masuk(?:in|kan))\\s+tugas(?:nya)?|" +
-  ADD_VERB + "\\s+" + TASK_DESTINATION + "|buat(?:in|kan)?\\s+tugas\\s+baru)";
+const TASK_DESTINATION = "(?:(?:ke|di)\\s+(?:(?:bagian|halaman|menu|daftar)\\s+)?(?:tugas|task))";
+const ADD_TARGET = "(?:(?:tambah(?:in|kan)?|catat(?:in|kan)?|masuk(?:in|kan))\\s+(?:tugas|task)(?:-?nya)?|" +
+  ADD_VERB + "\\s+" + TASK_DESTINATION + "|buat(?:in|kan)?\\s+(?:tugas|task)\\s+baru)";
 const ADD_TASK = new RegExp("\\b" + ADD_TARGET + "\\b", "i");
 const DIRECT_ADD = new RegExp("^\\s*(?:(?:minta\\s+tolong|tolong|boleh|bisa(?:\\s+bantu)?)\\s+)?" + ADD_TARGET + "\\b", "i");
 const CANCEL_ADD = /\b(?:(?:jangan|(?:tidak|nggak|gak)\s+usah|belum)\s+(?:langsung\s+)?(?:tambah\w*|catat\w*|masuk\w*|buat\w*|simpan\w*)|cuma\s+saran)\b/i;

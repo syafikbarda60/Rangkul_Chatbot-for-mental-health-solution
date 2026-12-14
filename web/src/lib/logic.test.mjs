@@ -8,7 +8,8 @@ import { autoBlocks, proposeBlocks, respond } from "./mock-ai.ts";
 import { proposeTaskPlan } from "./server/schedule.ts";
 import { checkIns } from "./notifications.ts";
 import { lockedUntil, mapsUrl } from "./safety.ts";
-import { streakDays } from "./format.ts";
+import { streakDays, writingStreak } from "./format.ts";
+import { passwordStrength } from "./strength.ts";
 import { requestedTaskStatus, taskForStatusChange } from "./task-status.ts";
 
 test("upcoming study blocks follow the linked task status without deleting past or unrelated blocks", () => {
@@ -197,6 +198,29 @@ test("mood streak: counts back from today, or from yesterday while today is empt
   assert.equal(streakDays([], now), 0);
 });
 
+test("password strength: too short, weak, medium, strong", () => {
+  assert.equal(passwordStrength("abc12").label, "Terlalu pendek");
+  assert.equal(passwordStrength("password123").label, "Lemah"); // common start
+  assert.equal(passwordStrength("aaaaaaaaaa").label, "Lemah");
+  assert.equal(passwordStrength("kucingoren").label, "Lemah"); // one kind of character
+  assert.equal(passwordStrength("Kucingoren7").label, "Sedang");
+  assert.equal(passwordStrength("Kucing-oren7").label, "Kuat");
+  assert.equal(passwordStrength("kucing oren di atap 7").label, "Kuat"); // long and varied
+});
+
+test("writing streak counts only days with written words, and keeps the best run", () => {
+  const now = new Date("2027-03-10T20:00:00");
+  const j = (createdAt, content = "nulis") => ({ createdAt, content });
+  const s = writingStreak([j("2027-03-10T08:00:00"), j("2027-03-09T08:00:00"), j("2027-03-08T08:00:00", "  "),
+    j("2027-03-05T08:00:00"), j("2027-03-04T08:00:00"), j("2027-03-04T21:00:00"), j("2027-03-03T08:00:00"), j("2027-03-02T08:00:00")], now);
+  assert.equal(s.current, 2); // the 8th was only a mood check-in, so the run stops there
+  assert.equal(s.best, 4); // the 2nd to the 5th, two entries on the 4th count once
+  assert.equal(s.wroteToday, true);
+  assert.equal(s.next, 3);
+  assert.deepEqual(s.week.map((d) => d.wrote), [true, true, false, false, false, true, true]); // the 4th to the 10th
+  assert.equal(writingStreak([], now).next, 3);
+});
+
 test("chat task deadlines stay in the requested time zone and only clear commands auto-add", () => {
   const now = new Date("2026-12-09T18:00:00Z");
   const text = "Tolong tambahkan ke bagian tugas: Laporan. DL besok jam 21.00 WIB, matkul Biologi.";
@@ -206,6 +230,14 @@ test("chat task deadlines stay in the requested time zone and only clear command
   assert.equal(parseWibDeadline("2026-02-30T21:00:00+07:00", now), null);
   assert.equal(requestsTaskAddition("Jangan tambahkan tugas yang ini."), false);
   assert.equal(requestsTaskAddition("Tolong buatkan tugas coding saya."), false);
+});
+
+test("chat commands accept the word task as well as tugas", () => {
+  assert.equal(requestsTaskAddition("Tolong tambahkan ke menu task: Laporan. DL besok jam 21.00 WIB."), true);
+  assert.equal(requestsTaskAddition("Jangan tambahkan task yang ini."), false);
+  assert.equal(respond("tambah task baru dong", { tasks: [], courses: [] }).category, "tambah_tugas");
+  const a = { id: "a", title: "Laporan praktikum", status: "todo" };
+  assert.equal(taskForStatusChange("pindahkan task laporan praktikum ke done", [a], []), a);
 });
 
 test("a lighter study plan splits heavy tasks, leaves breaks, and proposes an earlier target", () => {

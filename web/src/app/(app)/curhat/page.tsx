@@ -37,7 +37,7 @@ type Topic = NonNullable<ChatMessage["category"]> | "jadwal_diterima";
 const REACT: Record<Topic, { mood: SlimeMood; line: string } | null> = {
   krisis: { mood: "Hug", line: "Aku di sini. Kamu tidak sendirian." },
   atur_tugas: { mood: "Nod", line: "Yuk, kita bagi pelan-pelan." },
-  tambah_tugas: { mood: "Happy", line: "Siap, kita catat tugasnya!" },
+  tambah_tugas: { mood: "Happy", line: "Siap, kita catat task-nya!" },
   ubah_status_tugas: null,
   di_luar_topik: { mood: "Shy", line: "Hehe, yang itu bukan bagianku." },
   sapaan: { mood: "Greet", line: "Hai! Senang kamu mampir." },
@@ -175,7 +175,7 @@ export default function Curhat() {
       else id = await newSession();
       if (!result.lockedUntil && new URLSearchParams(window.location.search).get("mulai") === "atur") {
         window.history.replaceState(null, "", "/curhat");
-        await send("Tolong bantu bagi waktu tugasku minggu ini.", id);
+        await send("Tolong bantu bagi waktu task-ku minggu ini.", id);
       }
     } catch (e) { fail(e); }
   }
@@ -250,7 +250,7 @@ export default function Curhat() {
       setJournalId("");
       setSendJournalNote(false);
       if (!statusConflict) reactTo(reply.category);
-      if (statusConflict) setNotice("Status tugas sudah berubah atau tugasnya sudah dihapus. Cek Tugas sebelum mencoba lagi.");
+      if (statusConflict) setNotice("Status task sudah berubah atau task-nya sudah dihapus. Cek Task sebelum mencoba lagi.");
       else if (reply.category === "curhat" && reply.source === "local") setNotice("Model AI sedang tidak tersedia. Rangkul memakai balasan dasar.");
     } catch (e) {
       act((s) => {
@@ -508,7 +508,7 @@ export default function Curhat() {
                     </div>
                     {m.card?.type === "crisis" && <div className="mt-2 space-y-3"><CrisisCard /><NearbyHelp campus={user?.campus} /></div>}
                     {statusSaved && (
-                      <p className="mt-1 flex items-center gap-1.5 px-1 text-xs font-medium text-mint-deep"><Icon name="check" size={14} /> Status tersimpan. <Link href="/tugas" className="underline">Lihat Tugas</Link></p>
+                      <p className="mt-1 flex items-center gap-1.5 px-1 text-xs font-medium text-mint-deep"><Icon name="check" size={14} /> Status tersimpan. <Link href="/tugas" className="underline">Lihat Task</Link></p>
                     )}
                     {taskCard && (
                       <div className="mt-1 rounded-xl bg-white p-4 shadow-sm">
@@ -521,11 +521,11 @@ export default function Curhat() {
                         ].filter(Boolean).join(" · ")}</p>
                         {taskCard.draft.description && <p className="mt-2 whitespace-pre-wrap break-words text-sm">{taskCard.draft.description}</p>}
                         {taskSaved ? (
-                          <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-mint-deep"><Icon name="check" size={18} /> Masuk ke Tugas. <Link href="/tugas" className="underline">Lihat atau ubah</Link></p>
+                          <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-mint-deep"><Icon name="check" size={18} /> Masuk ke Task. <Link href="/tugas" className="underline">Lihat atau ubah</Link></p>
                         ) : taskCard.draft.deadline && (
                           <Button className="mt-3" size="sm" onClick={() => act((s) => {
                             if (s.user?.id && s.user.id === user?.id) addTaskDraft(s, taskCard.draft, m.id);
-                          })}>Tambahkan ke Tugas</Button>
+                          })}>Tambahkan ke Task</Button>
                         )}
                       </div>
                     )}
@@ -549,7 +549,7 @@ export default function Curhat() {
                           </div>
                         )}
                         {m.card.accepted ? (
-                          <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-mint-deep"><Icon name="check" size={18} /> Masuk ke kalender. <Link href="/kalender" className="underline">Lihat</Link></p>
+                          <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-mint-deep"><Icon name="check" size={18} /> Masuk ke kalender. <Link href="/tugas?view=kalender" className="underline">Lihat</Link></p>
                         ) : (
                           <div className="mt-3 flex flex-wrap gap-2">
                             <Button size="sm" onClick={() => acceptSchedule(m.id)}>Terima jadwal</Button>

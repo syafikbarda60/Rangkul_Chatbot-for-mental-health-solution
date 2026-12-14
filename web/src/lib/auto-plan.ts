@@ -43,7 +43,7 @@ function validSchedule(card: Extract<ChatCard, { type: "schedule" }>, tasks: Tas
 
 export async function requestAutoPlan(input: AutoPlanInput) {
   const tasks = openTasks(input.tasks);
-  if (!tasks.length) throw new Error("Belum ada tugas terbuka yang bisa diatur.");
+  if (!tasks.length) throw new Error("Belum ada task terbuka yang bisa diatur.");
   const { session } = await api<{ session: { id: string } }>("/chat/sessions", "POST", {});
   const agenda = [...input.blocks, ...input.bookings]
     .filter((slot) => +new Date(slot.end) > Date.now())
