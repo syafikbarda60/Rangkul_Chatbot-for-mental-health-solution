@@ -204,16 +204,16 @@ export function OpeningScene({ chapters }: { chapters: Chapter[] }) {
         <motion.div style={{ opacity: cardOpacity, scale: cardScale, y: cardY, pointerEvents: cardEvents }} className="absolute inset-0 z-10 will-change-transform">
           <div className="op-title relative h-full [text-shadow:0_2px_28px_rgb(21_27_43/0.45)]">
             <div className="wrap pt-24 sm:pt-28">
-              <p className="text-xs font-medium uppercase tracking-[0.2em] text-white/85">Rangkul · web app untuk pelajar dan mahasiswa</p>
+              <p className="text-xs font-medium uppercase tracking-[0.2em] text-white/85">Rangkul · web app untuk minggu yang sibuk</p>
               <h1 id="hero-h" className="mt-3 text-[clamp(2.8rem,7.2vw,7.4rem)] font-medium leading-[0.92]">
-                <span className="block">Planner tugas</span>
+                <span className="block">Planner task</span>
                 <span className="block md:pr-[3vw] md:text-right">dan teman <em className="font-serif text-[1.14em] font-normal text-stabilo">curhat</em></span>
               </h1>
             </div>
             <div className="mt-5 md:absolute md:inset-x-0 md:bottom-[7vh] md:mt-0">
               <div className="wrap flex items-end justify-between gap-8">
                 <div className="max-w-sm rounded-2xl border border-white/25 bg-[#151b2b]/45 p-5 backdrop-blur-[3px] [text-shadow:none]">
-                  <p className="font-serif text-xl leading-tight text-white/90">Tugas, kalender, jurnal, dan teman curhat AI. Gratis untuk pelajar dan mahasiswa.</p>
+                  <p className="font-serif text-xl leading-tight text-white/90">Task, kalender, jurnal, dan teman curhat AI. Gratis untuk siapa saja.</p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     <Link href="/daftar" className={buttonVariants({ size: "sm" })}>Buat akun gratis</Link>
                     <Link href="/masuk" className="inline-flex h-8 items-center rounded-full border border-white/35 px-3 text-[0.8rem] font-medium transition-colors hover:bg-white/10">Masuk</Link>
@@ -279,22 +279,25 @@ export function ChapterRail({ chapters }: { chapters: Chapter[] }) {
   }, [chapters]);
 
   return (
-    <nav aria-label="Bab" className={`fixed bottom-6 left-0 top-24 z-30 hidden w-52 flex-col justify-between px-6 transition-opacity duration-500 lg:flex ${shown ? "opacity-100" : "pointer-events-none opacity-0"}`}>
-      <p className="text-lg font-medium leading-[1.05]">Tugas tertata,<br /><em className="font-serif text-[1.15em] font-normal">hati lega.</em></p>
-      <ol className="space-y-0.5">
+    <nav aria-label="Bab" className={`fixed inset-y-0 left-0 z-30 hidden w-64 flex-col justify-center gap-9 pl-8 pr-6 pt-16 transition-opacity duration-500 lg:flex ${shown ? "opacity-100" : "pointer-events-none opacity-0"}`}>
+      <p className="text-[1.7rem] font-semibold leading-[1.1] tracking-tight">Task tertata,<br /><span className="bg-[linear-gradient(transparent_58%,var(--color-stabilo-wash)_58%)] px-0.5 text-pen">hati lega.</span></p>
+      <div>
+      <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">Daftar isi</p>
+      <ol className="space-y-1.5">
         {chapters.map((c, i) => {
           const on = c.id === active;
           return (
             <li key={c.id}>
-              <a href={`#${c.id}`} aria-current={on ? "true" : undefined} className={`flex items-baseline gap-2 text-[0.95rem] font-medium transition-colors duration-300 ${on ? "text-ink" : "text-ink/35 hover:text-ink/70"}`}>
+              <a href={`#${c.id}`} aria-current={on ? "true" : undefined} className={`flex items-baseline gap-2.5 text-lg font-medium transition-[color,transform] duration-300 ${on ? "translate-x-1.5 text-ink" : "text-ink/40 hover:text-ink/75"}`}>
+                <span className={`font-serif text-base ${on ? "text-pen" : ""}`}>{ROMAN[i]}</span>
                 {c.label}
                 <span className={`flex-1 border-b border-dotted ${on ? "border-ink/40" : "border-transparent"}`} />
-                <span className="font-serif text-sm">{ROMAN[i]}</span>
               </a>
             </li>
           );
         })}
       </ol>
+      </div>
     </nav>
   );
 }

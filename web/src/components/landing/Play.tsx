@@ -108,7 +108,7 @@ export function TaskDemo({ tasks }: { tasks: [string, string, string, string][] 
           );
         })}
       </ul>
-      <p className="mt-3 text-xs text-ink-soft">Ketuk tugas untuk mencentangnya.</p>
+      <p className="mt-3 text-xs text-ink-soft">Ketuk task untuk mencentangnya.</p>
     </div>
   );
 }
@@ -137,7 +137,7 @@ export function WeekDemo() {
         </AnimatePresence>
       </div>
       <LayoutGroup>
-        <div role="img" aria-label={DAYS.map(([l, d], i) => `${l} ${d}: ${week[i].length} tugas`).join(", ")} className="mt-3 grid grid-cols-7 gap-1.5 sm:gap-2.5">
+        <div role="img" aria-label={DAYS.map(([l, d], i) => `${l} ${d}: ${week[i].length} task`).join(", ")} className="mt-3 grid grid-cols-7 gap-1.5 sm:gap-2.5">
           {DAYS.map(([label, date], i) => {
             const heavy = week[i].length >= 3;
             return (
@@ -170,7 +170,7 @@ const MOODS: [string, string, number, string][] = [
   ["Cerah", "#f5e663", 20, "Senang dengarnya! Simpan momen ini di jurnal."],
   ["Tenang", "#bfe6d3", 32, "Hari yang tenang. Pertahankan ritmenya."],
   ["Biasa saja", "#d6dcee", 50, "Hari biasa juga layak dicatat."],
-  ["Lelah", "#c9cff0", 64, "Istirahat dulu ya, tugasnya bisa menunggu sebentar."],
+  ["Lelah", "#c9cff0", 64, "Istirahat dulu ya, task-nya bisa menunggu sebentar."],
   ["Berat", "#efb8a8", 80, "Mau cerita? Rangkul ada di sini."],
 ];
 const PTS = [[10, 35], [58, 30], [106, 55], [154, 45], [202, 78], [250, 50]];

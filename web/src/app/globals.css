@@ -228,6 +228,19 @@ html[data-intro] .splash { display: none; }
 html[data-intro] .op-splash { display: block; }
 .site-head { transition: opacity 0.6s ease; }
 html[data-intro] .site-head { opacity: 0; pointer-events: none; }
+/* The landing navbar morphs with the scroll, from the solid paper bar into frosted glass over the first 240px
+   (and back on the way up). Scroll-driven CSS, no script; browsers without it keep the solid bar. */
+@supports (animation-timeline: scroll()) {
+  .site-nav { animation: nav-glass linear both; animation-timeline: scroll(root); animation-range: 0 240px; }
+}
+@keyframes nav-glass {
+  to {
+    background-color: color-mix(in oklab, var(--neu-bg) 58%, transparent);
+    border-color: rgb(255 255 255 / 0.55);
+    box-shadow: 0 10px 30px -12px rgb(27 35 51 / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.6);
+    backdrop-filter: blur(18px) saturate(1.6);
+  }
+}
 .op-blue { opacity: 0; transition: opacity 1.3s ease; }
 html[data-intro] .op-blue { animation: op-zoom 6s ease-out both; }
 .op-mid, .op-front, .op-title { transition: opacity 1.1s ease 0.1s, transform 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s; }

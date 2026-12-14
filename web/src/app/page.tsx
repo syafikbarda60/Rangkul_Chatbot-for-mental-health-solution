@@ -17,10 +17,10 @@ export const metadata: Metadata = {
 
 const CHAPTERS: Chapter[] = [
   { id: "curhat", label: "Curhat" },
-  { id: "tugas", label: "Tugas" },
+  { id: "tugas", label: "Task" },
   { id: "kalender", label: "Kalender" },
   { id: "jurnal", label: "Jurnal" },
-  { id: "ringkasan", label: "Ringkasan" },
+  { id: "ringkasan", label: "Dashboard" }, // id kept: it names the chapter's texture tile
   { id: "cara-kerja", label: "Cara kerja" },
   { id: "keamanan", label: "Keamanan" },
 ];
@@ -35,10 +35,10 @@ const M = (n: string) => `/models/${n}.glb`;
 type Obj = { src: string; loop?: string[]; intro?: string; tap?: string; every?: [string, number]; tilt?: number; zoom?: number };
 
 const FACTS: { k: string; d: string }[] = [
-  { k: "7 halaman", d: "Tugas, kalender, curhat, jurnal, asesmen, konsultasi, ringkasan" },
-  { k: "1 tempel", d: "Pengumuman guru atau dosen langsung jadi tugas dengan tenggat" },
+  { k: "7 halaman", d: "Dashboard, task, kalender, curhat, jurnal, asesmen, konsultasi" },
+  { k: "1 tempel", d: "Pengumuman guru, dosen, atau atasan langsung jadi task dengan tenggat" },
   { k: "20+ ekspresi", d: "Rangkul membaca perasaan dari kata-katamu" },
-  { k: "Gratis", d: "Untuk pelajar dan mahasiswa, tanpa iklan" },
+  { k: "Gratis", d: "Untuk siapa saja, tanpa iklan" },
 ];
 
 const SAFETY: { i: IconName; t: string; d: string }[] = [
@@ -187,7 +187,7 @@ export default function Landing() {
       <SmoothScroll />
       <header className="site-head fixed inset-x-0 top-3 z-40">
         <div className="wrap">
-          <div className="neu-raised -mx-2 flex items-center justify-between gap-3 rounded-2xl px-2 py-1.5">
+          <div className="site-nav neu-raised -mx-2 flex items-center justify-between gap-3 rounded-2xl border border-transparent px-2 py-1.5">
             <Logo />
             <nav aria-label="Halaman" className="hidden items-center gap-1 text-sm font-medium text-ink-soft lg:flex">
               {[["#curhat", "Curhat"], ["#tugas", "Fitur"], ["#cara-kerja", "Cara kerja"], ["#keamanan", "Keamanan"]].map(([h, l]) => (
@@ -208,7 +208,7 @@ export default function Landing() {
         <OpeningScene chapters={CHAPTERS} />
         <ChapterRail chapters={CHAPTERS} />
 
-        <div id="isi-bab" className="paper lg:pl-52">
+        <div id="isi-bab" className="paper lg:pl-64">
           <section aria-label="Rangkul dalam angka" className="offscreen-skip wrap pb-10 pt-6">
             <FactNotes facts={FACTS} looks={NOTE} />
           </section>
@@ -224,7 +224,7 @@ export default function Landing() {
             <Drift by={-40} className="lg:col-span-6 lg:col-start-7"><Reveal><SlimeDemo /></Reveal></Drift>
           </section>
 
-          <ObjectChapter flip id="tugas" title="Semua tenggat di satu board" mark="Rangkul mengubahnya jadi tugas" note="yang paling mepet naik ke atas" lead="Board dan tabel per pelajaran. Tempel pengumuman guru atau dosen, Rangkul mengubahnya jadi tugas." href="/daftar" obj={{ src: M("sticky-notes"), intro: "Add_Note", loop: ["Idle"], tap: "Shuffle" }}>
+          <ObjectChapter flip id="tugas" title="Semua tenggat di satu board" mark="Rangkul mengubahnya jadi task" note="yang paling mepet naik ke atas" lead="Board dan tabel per topik. Tempel pengumuman guru, dosen, atau atasan, Rangkul mengubahnya jadi task." href="/daftar" obj={{ src: M("sticky-notes"), intro: "Add_Note", loop: ["Idle"], tap: "Shuffle" }}>
             <TaskDemo tasks={[["Normalisasi tabel 3NF", "Basis Data", C.basdat, "lewat 1 hari"], ["Laporan praktikum uji-t", "Statistika", C.stat, "2 hari lagi"], ["Landing page responsif", "Pemrograman Web", C.web, "2 hari lagi"]]} />
           </ObjectChapter>
 
@@ -236,11 +236,11 @@ export default function Landing() {
             <MoodDemo />
           </ObjectChapter>
 
-          <ObjectChapter id="ringkasan" title="Minggumu dalam satu halaman" mark="bukti kamu tetap bergerak" note="kecil, tapi nyata" lead="Tugas selesai, jam belajar, dan mood rata-rata. Kecil, tapi bukti kamu tetap bergerak." href="/daftar" obj={{ src: M("plant-growth"), intro: "Grow_Pop", loop: ["Sway"], every: ["Butterfly_Visit", 9], tap: "Bloom" }}>
+          <ObjectChapter id="ringkasan" title="Minggumu dalam satu halaman" mark="bukti kamu tetap bergerak" note="kecil, tapi nyata" lead="Task selesai, jam belajar, dan mood rata-rata. Kecil, tapi bukti kamu tetap bergerak." href="/daftar" obj={{ src: M("plant-growth"), intro: "Grow_Pop", loop: ["Sway"], every: ["Butterfly_Visit", 9], tap: "Bloom" }}>
             <div className="neu-raised rounded-2xl p-4">
-              <p className="font-medium">Ringkasan minggu ini</p>
+              <p className="font-medium">Minggu ini</p>
               <dl className="mt-3 grid grid-cols-3 gap-2.5">
-                {[["Tugas selesai", "5", "dari 7"], ["Jam belajar", "9,5", "jam"], ["Mood", "Tenang", "rata-rata"]].map(([l, v, u]) => (
+                {[["Task selesai", "5", "dari 7"], ["Jam belajar", "9,5", "jam"], ["Mood", "Tenang", "rata-rata"]].map(([l, v, u]) => (
                   <div key={l} className="neu-inset-sm rounded-xl px-3 py-2.5"><dt className="text-xs text-ink-soft">{l}</dt><dd className="mt-0.5 text-xl font-medium tabular-nums">{/^\d+$/.test(v) ? <span data-count={v}>{v}</span> : v}</dd><dd className="text-xs text-ink-soft">{u}</dd></div>
                 ))}
               </dl>
@@ -255,7 +255,7 @@ export default function Landing() {
               <Thing o={{ src: M("laptop"), intro: "Open", loop: ["Typing"], tilt: 0.35 }} className="-ml-3 mb-1 size-36 sm:size-40 lg:ml-auto lg:-mr-3" />
               <Head id="cara-kerja" title="Dari pengumuman ke jadwal belajar" mark="jadi punya rencana" lead="Tempel, lihat, terima. Tiga langkah, dan minggu yang padat jadi punya rencana." />
               <ol data-steps className="mt-6 space-y-3">
-                {["Tempel pengumuman guru atau dosen, periksa tugasnya", "Lihat hari yang menumpuk di board dan kalender", "Terima blok belajar 90 menit dari Rangkul"].map((s, i) => (
+                {["Tempel pengumuman guru, dosen, atau atasan, periksa task-nya", "Lihat hari yang menumpuk di board dan kalender", "Terima blok belajar 90 menit dari Rangkul"].map((s, i) => (
                   <li key={s} className="flex items-baseline gap-3 text-[0.95rem]"><span className="font-serif text-lg text-pen">{ROMAN[i]}.</span>{s}</li>
                 ))}
               </ol>
@@ -308,7 +308,7 @@ export default function Landing() {
             <div className="grid gap-8 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-4">
               <div className="lg:col-span-2">
                 <Logo />
-                <p className="mt-3 max-w-sm text-sm text-ink-soft">Tugas tertata, hati lega. Rangkul bukan pengganti psikolog atau layanan darurat.</p>
+                <p className="mt-3 max-w-sm text-sm text-ink-soft">Task tertata, hati lega. Rangkul bukan pengganti psikolog atau layanan darurat.</p>
               </div>
               <nav aria-label="Produk" className="grid content-start gap-2 text-sm">
                 <p className="font-medium">Produk</p>
@@ -321,6 +321,7 @@ export default function Landing() {
                 <Link href="/bantuan" className="text-redink hover:underline">Layanan darurat</Link>
                 <a href="tel:112" className="text-ink-soft hover:text-ink">Darurat nasional 112</a>
                 <a href="#keamanan" className="text-ink-soft hover:text-ink">Keamanan data</a>
+                <Link href="/syarat" className="text-ink-soft hover:text-ink">Syarat dan Ketentuan</Link>
               </nav>
             </div>
             <p className="mt-8 text-xs text-ink-soft">Mendukung SDG 3: kehidupan sehat dan sejahtera. Dibuat untuk Techcomfest 2027. Ilustrasi dan model 3D dibuat khusus untuk Rangkul.</p>
