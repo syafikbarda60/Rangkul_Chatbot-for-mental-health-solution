@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
+import { CalendarView } from "@/components/CalendarView";
 import { AutoFill } from "@/components/AutoFill";
 import { Icon } from "@/components/Icon";
 import { PRIORITY_LABEL, STATUS_LABEL, TaskForm } from "@/components/TaskForm";
@@ -17,11 +18,18 @@ import type { SlimeMood } from "@/lib/emotion";
 import type { Task, TaskStatus } from "@/lib/types";
 
 const COLUMNS: TaskStatus[] = ["todo", "doing", "done"];
+type View = "board" | "tabel" | "kalender";
+const VIEWS: { id: View; icon: "board" | "table" | "calendar" }[] = [{ id: "board", icon: "board" }, { id: "tabel", icon: "table" }, { id: "kalender", icon: "calendar" }];
+const noop = () => () => {};
+// ?view=kalender opens the calendar (the old /kalender address and the dashboard links land here).
+const urlView = () => new URLSearchParams(window.location.search).get("view");
 const PRIORITY_TONE = { tinggi: "bg-redink-wash text-redink", sedang: "bg-stabilo-wash text-[#6b5c00]", rendah: "bg-background text-ink-soft neu-inset-sm" };
 
 export default function Tugas() {
   const { tasks, courses, blocks, bookings, user } = useRangkul();
-  const [view, setView] = useState<"board" | "tabel">("board");
+  const asked = useSyncExternalStore(noop, urlView, () => null);
+  const [picked, setView] = useState<View | null>(null);
+  const view: View = picked ?? (VIEWS.some((v) => v.id === asked) ? (asked as View) : "board");
   const [filter, setFilter] = useState<string>("semua");
   const [editing, setEditing] = useState<Task | "baru" | null>(null);
   const [pasting, setPasting] = useState(false);
@@ -38,7 +46,7 @@ export default function Tugas() {
   async function autoArrange() {
     if (!user?.id || planning) return;
     setPlanning(true);
-    setCoach({ mood: "Thinking", text: "Aku sedang membaca beban tugas dan deadline-mu supaya pembagian waktunya tidak terlalu berat." });
+    setCoach({ mood: "Thinking", text: "Aku sedang membaca beban task dan deadline-mu supaya pembagian waktunya tidak terlalu berat." });
     try {
       const plan = await requestAutoPlan({ userId: user.id, tasks, blocks, bookings, courses });
       act((s) => {
@@ -51,7 +59,7 @@ export default function Tugas() {
       });
       setCoach({ mood: "Celebrate", text: "Sudah selesai. " + plan.blocks.length + " blok belajar baru sudah kutambahkan ke Kalender berdasarkan prioritas dan deadline." });
     } catch (e) {
-      setCoach({ mood: "Worried", text: e instanceof Error ? e.message : "Jadwal otomatis belum bisa dibuat. Coba periksa lagi tugas dan deadline-mu." });
+      setCoach({ mood: "Worried", text: e instanceof Error ? e.message : "Jadwal otomatis belum bisa dibuat. Coba periksa lagi task dan deadline-mu." });
     } finally {
       setPlanning(false);
     }
@@ -60,22 +68,23 @@ export default function Tugas() {
   return (
     <>
       <PageHeader
-        title="Tugas"
-        lead="Semua tenggat di satu tempat. Seret kartu untuk mengubah status."
+        title="Task"
+        lead="Semua tenggat, blok belajar, dan sesi konsultasi di satu tempat. Seret kartu untuk mengubah status."
         actions={
           <>
             <Button variant="outline" onClick={() => setPasting(true)}><Icon name="paste" size={18} /> Tempel pengumuman</Button>
             <Button variant="outline" onClick={() => void autoArrange()} disabled={planning || !user?.id}>
               <Icon name="spark" size={18} /> {planning ? "Mengatur..." : "Atur otomatis"}
             </Button>
-            <Button onClick={() => setEditing("baru")}><Icon name="plus" size={18} /> Tambah tugas</Button>
+            <Button onClick={() => setEditing("baru")}><Icon name="plus" size={18} /> Tambah task</Button>
           </>
         }
       />
       {coach && <AutoPlanCoach mood={coach.mood} text={coach.text} />}
 
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <ToggleGroup type="single" size="sm" spacing={3} aria-label="Filter pelajaran" value={filter} onValueChange={(v) => v && setFilter(v)}>
+        {view === "kalender" ? <span /> : (
+        <ToggleGroup type="single" size="sm" spacing={3} aria-label="Filter topik" value={filter} onValueChange={(v) => v && setFilter(v)}>
           {[{ id: "semua", name: "Semua", color: "" }, ...courses].map((c) => (
             <ToggleGroupItem key={c.id} value={c.id} className="gap-2">
               {c.color && <span className="size-2.5 rounded-full" style={{ background: c.color }} />}
@@ -83,16 +92,19 @@ export default function Tugas() {
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
-        <ToggleGroup type="single" size="sm" spacing={2} aria-label="Tampilan" value={view} onValueChange={(v) => v && setView(v as "board" | "tabel")}>
-          {(["board", "tabel"] as const).map((v) => (
-            <ToggleGroupItem key={v} value={v} className="capitalize">
-              <Icon name={v === "board" ? "board" : "table"} size={16} /> {v}
+        )}
+        <ToggleGroup type="single" size="sm" spacing={2} aria-label="Tampilan" value={view} onValueChange={(v) => v && setView(v as View)}>
+          {VIEWS.map((v) => (
+            <ToggleGroupItem key={v.id} value={v.id} className="capitalize">
+              <Icon name={v.icon} size={16} /> {v.id}
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
       </div>
 
-      {view === "board" ? (
+      {view === "kalender" ? (
+        <CalendarView onTask={setEditing} />
+      ) : view === "board" ? (
         <div className="grid gap-5 md:grid-cols-3">
           {COLUMNS.map((col) => {
             const items = shown.filter((t) => t.status === col);
@@ -142,7 +154,7 @@ export default function Tugas() {
                       </li>
                     );
                   })}
-                  {items.length === 0 && <li className="rounded-2xl px-3 py-6 text-center text-sm text-ink-soft">Seret tugas ke sini</li>}
+                  {items.length === 0 && <li className="rounded-2xl px-3 py-6 text-center text-sm text-ink-soft">Seret task ke sini</li>}
                 </ul>
               </section>
             );
@@ -153,7 +165,7 @@ export default function Tugas() {
           <table className="w-full min-w-[720px] text-left text-sm">
             <thead className="text-ink-soft">
               <tr>
-                {["Tugas", "Pelajaran", "Prioritas", "Tenggat", "Status", ""].map((h) => <th key={h} className="px-4 py-3 font-medium">{h}</th>)}
+                {["Task", "Topik", "Prioritas", "Tenggat", "Status", ""].map((h) => <th key={h} className="px-4 py-3 font-medium">{h}</th>)}
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--neu-lo)]/40">
@@ -178,13 +190,13 @@ export default function Tugas() {
                   </tr>
                 );
               })}
-              {shown.length === 0 && <tr><td colSpan={6} className="px-4 py-10 text-center text-ink-soft">Belum ada tugas di filter ini.</td></tr>}
+              {shown.length === 0 && <tr><td colSpan={6} className="px-4 py-10 text-center text-ink-soft">Belum ada task di filter ini.</td></tr>}
             </tbody>
           </table>
         </Card>
       )}
 
-      <Modal open={editing !== null} onClose={() => setEditing(null)} title={editing === "baru" ? "Tambah tugas" : "Ubah tugas"}>
+      <Modal open={editing !== null} onClose={() => setEditing(null)} title={editing === "baru" ? "Tambah task" : "Ubah task"}>
         <TaskForm task={editing === "baru" || !editing ? undefined : editing} courses={courses} onDone={() => setEditing(null)} />
       </Modal>
       <Modal open={pasting} onClose={() => setPasting(false)} title="Tempel pengumuman" wide>
