@@ -1,4 +1,5 @@
 "use client";
+import { DateTimePicker } from "@/components/ui/date-time-picker";
 import { Suggest } from "@/components/ui/suggest";
 import { cheer } from "@/components/Pop";
 import { SUBJECT_IDEAS } from "@/lib/data";
@@ -34,7 +35,7 @@ export function AutoFill({ courses, onDone }: { courses: State["courses"]; onDon
     try {
       const { drafts } = await api<{ drafts: TaskDraft[] }>("/tasks/autofill", "POST", { text, courses: courses.map((c) => c.name) });
       if (drafts.length) setDrafts(drafts.map((d) => ({ ...d, keep: true })));
-      else setError("Tidak ada tugas yang terbaca dari pengumuman ini.");
+      else setError("Tidak ada task yang terbaca dari pengumuman ini.");
     } catch (e) { setError((e as Error).message); }
     finally {
       setReading(false);
@@ -53,19 +54,19 @@ export function AutoFill({ courses, onDone }: { courses: State["courses"]; onDon
       }
     });
     onDone();
-    if (kept.length) cheer(`${kept.length} tugas ditambahkan!`, "Semuanya sudah masuk ke board. Satu per satu, ya.", "excited");
+    if (kept.length) cheer(`${kept.length} task ditambahkan!`, "Semuanya sudah masuk ke board. Satu per satu, ya.", "excited");
   }
 
   if (!drafts) {
     return (
       <div className="space-y-4">
-        <p className="text-sm text-ink-soft">Tempel teks pengumuman dari guru, dosen, LMS, atau grup kelas. Pisahkan beberapa tugas dengan baris kosong.</p>
+        <p className="text-sm text-ink-soft">Tempel teks pengumuman dari guru, dosen, atasan, LMS, atau grup kelas dan kantor. Pisahkan beberapa task dengan baris kosong.</p>
         <Textarea value={text} onChange={(e) => setText(e.target.value)} rows={8} maxLength={4000} placeholder={EXAMPLE} aria-label="Teks pengumuman" />
         {error && <p role="alert" className="text-sm text-redink">{error}</p>}
         <div className="flex flex-wrap justify-between gap-2">
           <Button type="button" onClick={() => setText(EXAMPLE)} variant="ghost" size="sm">Pakai contoh</Button>
           <Button onClick={read} disabled={text.trim().length < 5 || reading}>
-            <Icon name="spark" size={18} /> {reading ? "Membaca..." : "Ubah jadi tugas"}
+            <Icon name="spark" size={18} /> {reading ? "Membaca..." : "Ubah jadi task"}
           </Button>
         </div>
       </div>
@@ -79,16 +80,16 @@ export function AutoFill({ courses, onDone }: { courses: State["courses"]; onDon
         <fieldset key={i} className={`space-y-3 rounded-2xl p-4 transition-opacity ${d.keep ? "neu-raised-sm" : "neu-inset-sm opacity-60"}`}>
           <label className="flex items-center gap-2.5 text-sm font-medium">
             <Checkbox checked={d.keep} onCheckedChange={(v) => edit(i, { keep: v === true })} />
-            Simpan tugas ini
+            Simpan task ini
           </label>
-          <Input value={d.title} onChange={(e) => edit(i, { title: e.target.value })} aria-label="Judul tugas" />
+          <Input value={d.title} onChange={(e) => edit(i, { title: e.target.value })} aria-label="Judul task" />
           <div className="grid gap-3 sm:grid-cols-3">
-            <Suggest value={d.courseName ?? ""} onValue={(v) => edit(i, { courseName: v })} placeholder="Pelajaran" aria-label="Pelajaran" options={[...new Set([...courses.map((c) => c.name), ...SUBJECT_IDEAS])]} />
-            <Input
-              type="datetime-local"
+            <Suggest value={d.courseName ?? ""} onValue={(v) => edit(i, { courseName: v })} placeholder="Topik" aria-label="Topik" options={[...new Set([...courses.map((c) => c.name), ...SUBJECT_IDEAS])]} />
+            <DateTimePicker
               value={d.deadline ? toLocalInput(d.deadline) : ""}
-              onChange={(e) => edit(i, { deadline: e.target.value ? new Date(e.target.value).toISOString() : null })}
-             
+              onValue={(v) => edit(i, { deadline: v ? new Date(v).toISOString() : null })}
+              optional
+              placeholder="Tenggat belum ada"
               aria-label="Tenggat"
             />
             <NativeSelect value={d.priority} onChange={(e) => edit(i, { priority: e.target.value as Priority })} aria-label="Prioritas">
@@ -101,7 +102,7 @@ export function AutoFill({ courses, onDone }: { courses: State["courses"]; onDon
       <div className="flex justify-between gap-2">
         <Button onClick={() => setDrafts(null)} variant="outline">Ubah teks</Button>
         <Button onClick={save} disabled={!drafts.some((d) => d.keep)}>
-          Simpan {drafts.filter((d) => d.keep).length} tugas
+          Simpan {drafts.filter((d) => d.keep).length} task
         </Button>
       </div>
     </div>

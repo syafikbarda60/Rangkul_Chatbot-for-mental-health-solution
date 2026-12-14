@@ -26,6 +26,24 @@ export function streakDays(dates: (Date | string)[], now = new Date()) {
   return n;
 }
 
+export const STREAK_MILESTONES = [3, 7, 14, 30, 60, 100];
+
+/** The journal-writing streak. Only days with written words count: a one-tap mood check-in does not. */
+export function writingStreak(journals: { content: string; createdAt: string }[], now = new Date()) {
+  const dates = journals.filter((j) => j.content.trim()).map((j) => j.createdAt);
+  const days = [...new Set(dates.map((d) => +startOfDay(new Date(d))))].sort((a, b) => a - b);
+  let best = 0, run = 0;
+  days.forEach((t, i) => { run = i && Math.round((t - days[i - 1]) / 864e5) === 1 ? run + 1 : 1; best = Math.max(best, run); });
+  const current = streakDays(dates, now);
+  const today = startOfDay(now);
+  const week = Array.from({ length: 7 }, (_, i) => {
+    const date = new Date(today);
+    date.setDate(today.getDate() - 6 + i);
+    return { date, wrote: days.includes(+date) };
+  });
+  return { current, best, wroteToday: days.includes(+today), week, next: STREAK_MILESTONES.find((m) => m > current) ?? null };
+}
+
 /** "hari ini", "besok", "3 hari lagi", "lewat 2 hari" */
 export function dueLabel(deadline: string, now = new Date()) {
   const days = Math.round((startOfDay(new Date(deadline)).getTime() - startOfDay(now).getTime()) / 864e5);

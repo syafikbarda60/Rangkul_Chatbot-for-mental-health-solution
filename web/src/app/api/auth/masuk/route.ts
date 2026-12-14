@@ -18,7 +18,10 @@ export async function POST(req: Request) {
   }
 
   const user = await db.user.findUnique({ where: { email } });
-  if (!user || !(await verifyPassword(password, user.passwordHz))) {
+  if (user && !user.passwordHz) {
+    return NextResponse.json({ error: "Akun ini memakai Login Google, silakan lanjutkan dengan Google." }, { status: 401 });
+  }
+  if (!user || !user.passwordHz || !(await verifyPassword(password, user.passwordHz))) {
     return NextResponse.json({ error: "Email atau kata sandi salah." }, { status: 401 });
   }
   if (!user.consentAt) {

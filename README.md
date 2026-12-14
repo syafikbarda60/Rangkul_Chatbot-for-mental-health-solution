@@ -29,7 +29,7 @@ Untuk menyiapkan `web/.env`, menjalankan MariaDB dengan Docker, dan menguji chat
 | --- | --- |
 | `/` | Landing page: masalah, cara kerja, keamanan |
 | `/daftar`, `/masuk`, `/lupa-sandi` | Auth, dengan layar persetujuan data saat daftar |
-| `/dashboard` | Sapaan proaktif saat minggu berat, grafik beban 7 hari, tenggat, mood, agenda |
+| `/dashboard` | Sapaan proaktif saat minggu berat, grafik beban 7 hari, tenggat, mood, agenda, jumlah curhat, saran untuk minggu depan |
 | `/tugas` | Board (To do, Doing, Done) dan tabel, filter mata kuliah, tempel pengumuman jadi tugas |
 | `/kalender` | Tampilan mingguan dan bulanan: tenggat, blok belajar dari AI, sesi konsultasi |
 | `/curhat` | Chat per sesi, deteksi krisis tanpa AI, saran jadwal yang bisa diterima ke kalender |
@@ -37,7 +37,6 @@ Untuk menyiapkan `web/.env`, menjalankan MariaDB dengan Docker, dan menguji chat
 | `/perasaan` | Perjalanan perasaan: mood hari ini, sebaran mood, kalender mood, grafik, dan linimasa semua catatan |
 | `/konsultasi` | Pilih psikolog atau konselor, pilih slot, konfirmasi |
 | `/asesmen` | Cek suasana hati (PHQ-9) dan kecemasan (GAD-7) |
-| `/ringkasan` | Ringkasan mingguan: tugas selesai, mood, saran |
 | `/notifikasi`, `/profil`, `/bantuan` | Pengingat, kendali data, hotline darurat (publik) |
 
 ## Struktur

@@ -14,17 +14,17 @@ export const CRISIS_TEXT =
 const OFF_TOPIC = /\b(kode|coding|ngoding|codingan|script|debug|sql|python|javascript|kerjain|kerjakan|buatin|buatkan|tuliskan|esai|essay|makalah|jawab(?:an)? soal|kunci jawaban|diagnos\w*|obat|resep|dosis)\b/i;
 const IDENTITY = /\b(kamu siapa|siapa kamu|kamu (?:itu )?(?:psikolog|manusia|robot|ai|bot)|apa itu rangkul)\b/i;
 const PLAN = /\b(bagi waktu|bagi(?:in)? waktunya|atur(?:in)? (?:jadwal|waktu)|jadwal(?:in)?|keteteran|numpuk|menumpuk|deadline|pomodoro|time ?block|prioritas)\b/i;
-const ADD = /\b(tambah(?:in|kan)? tugas|ada tugas baru|catat(?:in|kan)? tugas)\b/i;
+const ADD = /\b(tambah(?:in|kan)? (?:tugas|task)|ada (?:tugas|task) baru|catat(?:in|kan)? (?:tugas|task))\b/i;
 
 const pick = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)];
 
 function loadLine(load: WeekLoad, courses: Course[]) {
   if (!load.busiest || load.busiest.tasks.length === 0) return "";
   const n = load.days.reduce((a, d) => a + d.tasks.length, 0);
-  const course = (t: Task) => courses.find((c) => c.id === t.courseId)?.name ?? "tanpa mata kuliah";
+  const course = (t: Task) => courses.find((c) => c.id === t.courseId)?.name ?? "tanpa topik";
   const top = load.busiest;
-  const late = load.overdue.length ? ` Ada juga ${load.overdue.length} tugas yang sudah lewat tenggat.` : "";
-  return ` Aku lihat ada ${n} tugas dalam 7 hari ke depan, dan ${fmtDayLong(top.date)} paling padat (${top.tasks.map(course).join(", ")}).${late}`;
+  const late = load.overdue.length ? ` Ada juga ${load.overdue.length} task yang sudah lewat tenggat.` : "";
+  return ` Aku lihat ada ${n} task dalam 7 hari ke depan, dan ${fmtDayLong(top.date)} paling padat (${top.tasks.map(course).join(", ")}).${late}`;
 }
 
 // Two 90-minute evening slots per day: 19:00 and 20:45.
@@ -75,16 +75,16 @@ export function respond(text: string, ctx: { tasks: Task[]; blocks: ScheduleBloc
     return { category: "di_luar_topik", text: "Aku asisten AI di Rangkul, bukan psikolog. Aku bisa menemanimu bercerita dan membantu mengatur waktu. Kalau kamu butuh pendampingan profesional, buka menu Konsultasi untuk menjadwalkan sesi dengan psikolog atau konselor." };
   }
   if (OFF_TOPIC.test(text) && !PLAN.test(text)) {
-    return { category: "di_luar_topik", text: "Yang itu di luar hal yang bisa kubantu. Aku tidak mengerjakan tugas, menulis kode, atau memberi saran medis. Tapi kalau tugas itu bikin kamu tertekan, ceritakan saja, atau minta aku bantu membagi waktunya." };
+    return { category: "di_luar_topik", text: "Yang itu di luar hal yang bisa kubantu. Aku tidak mengerjakan task, menulis kode, atau memberi saran medis. Tapi kalau task itu bikin kamu tertekan, ceritakan saja, atau minta aku bantu membagi waktunya." };
   }
   if (ADD.test(text)) {
-    return { category: "tambah_tugas", text: "Siap. Buka menu Tugas lalu pilih \"Tempel pengumuman\". Tempel teks dari dosen atau grup, nanti aku ubah jadi tugas dan kamu tinggal memeriksanya sebelum disimpan." };
+    return { category: "tambah_tugas", text: "Siap. Buka menu Task lalu pilih \"Tempel pengumuman\". Tempel teks dari guru, dosen, atasan, atau grup, nanti aku ubah jadi task dan kamu tinggal memeriksanya sebelum disimpan." };
   }
 
   const load = weekLoad(ctx.tasks);
   if (PLAN.test(text)) {
     const blocks = proposeBlocks(ctx.tasks, ctx.blocks);
-    if (blocks.length === 0) return { category: "atur_tugas", text: "Tidak ada tugas terbuka dengan tenggat ke depan. Pakai waktu luangmu untuk istirahat, itu juga bagian dari rencana." };
+    if (blocks.length === 0) return { category: "atur_tugas", text: "Tidak ada task terbuka dengan tenggat ke depan. Pakai waktu luangmu untuk istirahat, itu juga bagian dari rencana." };
     const lines = blocks.map((b) => `${fmtDayShort(b.start)} ${fmtTime(b.start)}: ${b.title}`).join("; ");
     return {
       category: "atur_tugas",
@@ -112,7 +112,7 @@ export function respond(text: string, ctx: { tasks: Task[]; blocks: ScheduleBloc
       "Aku di sini menemanimu. Mau cerita apa yang paling berat dari hari ini?",
     ]);
   } else if (/males|malas|nunda|prokrastinasi|mager/.test(t)) {
-    body = "Menunda sering muncul karena tugasnya terasa terlalu besar. Coba pecah jadi langkah 10 menit pertama saja, misalnya membuka file dan menulis judul.";
+    body = "Menunda sering muncul karena task-nya terasa terlalu besar. Coba pecah jadi langkah 10 menit pertama saja, misalnya membuka file dan menulis judul.";
   } else if (/skripsi|dosen pembimbing|dospem|revisi/.test(t)) {
     body = "Skripsi memang panjang, dan progres kecil sering terasa tidak berarti padahal tetap maju. Apa satu bagian yang paling bikin kamu tertahan sekarang?";
   } else if (/makasih|terima kasih|thanks/.test(t)) {
@@ -146,7 +146,7 @@ export function stressLevel(messages: ChatMessage[]): number {
 }
 
 export const QUICK_REPLIES = {
-  awal: ["Minggu ini berat banget", "Bantu bagi waktu tugasku", "Aku cuma mau cerita", "Aku merasa cemas"],
+  awal: ["Minggu ini berat banget", "Bantu bagi waktu task-ku", "Aku cuma mau cerita", "Aku merasa cemas"],
   lanjut: ["Ceritanya masih panjang", "Ajari teknik napas", "Aku takut gagal", "Apa langkah kecil hari ini?"],
 };
 

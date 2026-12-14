@@ -91,6 +91,8 @@ export function ModelView({ src, label, fallback, loop = [], mood, intro, tap, e
       // A full-stage view (the hero slime) covers the whole screen, so it draws at 1.25x at most.
       let ratio = slow ? 1 : Math.min(devicePixelRatio, stageTop ? 1.25 : 1.5), frames = 0, spent = 0;
       renderer.setPixelRatio(ratio); // ponytail: 1.5 is sharp enough for soft toys and halves the fill cost of 2
+      // Only three's own built-in shaders run here; checking them makes every compile block the page while scrolling.
+      renderer.debug.checkShaderErrors = false;
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFShadowMap;
       renderer.toneMapping = THREE.NeutralToneMapping;
@@ -328,11 +330,10 @@ export function ModelView({ src, label, fallback, loop = [], mood, intro, tap, e
       };
     }
 
-    // Mount within a screen of the viewport, free the context beyond it; animate only while seen.
-    const near = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !unmount) mount();
-      else if (!e.isIntersecting && unmount) { unmount(); unmount = null; }
-    }, { rootMargin: "35% 0px" }); // fewer live WebGL contexts at once: only the views about to scroll in
+    // Mount when about to scroll in, then keep the view: off screen it only stops drawing. Freeing it and building
+    // it again on the way back (new context, model parse, shader compile) was the stall felt mid-scroll.
+    // ponytail: one context per view, fine for the landing's dozen models (Chrome allows 16); share one renderer if a page needs more.
+    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting && !unmount) mount(); }, { rootMargin: "35% 0px" });
     const seen = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; kick(); });
     near.observe(el);
     seen.observe(el);

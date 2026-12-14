@@ -7,9 +7,9 @@ const DESTINATION = "to[\\s_-]*do|belum (?:mulai|dikerjakan)|doing|in progress|s
 const MOVE = new RegExp(`\\b(?:${ACTION})\\b[^.!?\\n]{0,160}?\\b(?:ke|jadi|menjadi|sebagai)\\s+(${DESTINATION})\\b`, "i");
 const MARK = new RegExp(`\\b(?:tandai|jadikan|set)\\b[^.!?\\n]{0,160}?\\b(${DESTINATION})(?:\\s+(?:ya|dong|deh))?\\s*[.!?]?$`, "i");
 const INDIRECT = new RegExp(`\\b(?:jangan|tidak perlu|(?:gak|nggak|tidak) usah|cara|contoh)\\s+(?:(?:langsung|dulu)\\s+)?(?:${ACTION})\\b`, "i");
-const BARE_REFERENCE = new RegExp(`\\b(?:${ACTION})\\s+(?:(?:status\\s+)?tugas\\s+)?(?:ke|dari|yang|jadi|menjadi|sebagai)\\b`, "i");
+const BARE_REFERENCE = new RegExp(`\\b(?:${ACTION})\\s+(?:(?:status\\s+)?(?:tugas|task)\\s+)?(?:ke|dari|yang|jadi|menjadi|sebagai)\\b`, "i");
 const STATUS_OPTIONS = new RegExp(`\\b(?:${DESTINATION})\\s+atau\\s+(?:${DESTINATION})\\b`, "i");
-const REFERENCE = /\b(?:itu|ini|tadi|tugasnya|yang (?:masih|lagi|sedang|sudah|udah))\b/i;
+const REFERENCE = /\b(?:itu|ini|tadi|tugasnya|task-?nya|yang (?:masih|lagi|sedang|sudah|udah))\b/i;
 const ORIGINAL = new RegExp(`\\b(?:dari|masih|udah|sudah|lagi)\\s+(${DESTINATION})\\b`, "i");
 
 function statusOf(text: string): TaskStatus {
@@ -36,14 +36,14 @@ function namedTasks<T extends StatusTask>(text: string, tasks: T[]): T[] {
   const spoken = ` ${words(text)} `;
   return tasks.filter((task) => {
     const title = words(task.title);
-    return title.length >= 3 && !/^(?:tugas|to do|todo|doing|done|selesai)$/.test(title) && spoken.includes(` ${title} `);
+    return title.length >= 3 && !/^(?:tugas|task|to do|todo|doing|done|selesai)$/.test(title) && spoken.includes(` ${title} `);
   });
 }
 
 export function taskForStatusChange<T extends StatusTask>(text: string, tasks: T[], recent: ChatMessage[]): T | undefined {
   const named = namedTasks(text, tasks);
   if (named.length) return named.length === 1 ? named[0] : undefined;
-  const shortName = /\btugas\s+(?!itu\b|ini\b|tadi\b|tersebut\b|yang\b|dari\b|ke\b|jadi\b)(.+?)\s+(?:dari|ke|jadi|menjadi|sebagai)\b/i.exec(text)?.[1];
+  const shortName = /\b(?:tugas|task)\s+(?!itu\b|ini\b|tadi\b|tersebut\b|yang\b|dari\b|ke\b|jadi\b)(.+?)\s+(?:dari|ke|jadi|menjadi|sebagai)\b/i.exec(text)?.[1];
   if (shortName) {
     const title = words(shortName);
     const matching = title ? tasks.filter((task) => ` ${words(task.title)} `.includes(` ${title} `)) : [];

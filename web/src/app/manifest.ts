@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Rangkul",
     short_name: "Rangkul",
-    description: "Planner tugas dan teman curhat AI untuk mahasiswa.",
+    description: "Planner task dan teman curhat AI untuk siapa saja.",
     start_url: "/dashboard",
     display: "standalone",
     background_color: "#e9e5de",

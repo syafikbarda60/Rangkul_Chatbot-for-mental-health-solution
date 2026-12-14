@@ -90,7 +90,7 @@ function Ui({ f }: { f: number }) {
             {f < 122 && <span style={{ opacity: f % 16 < 8 ? 1 : 0, color: PEN }}>|</span>}
           </div>
           <div style={{ alignSelf: "flex-start", background: PEN, color: "#fff", borderRadius: 999, padding: "14px 28px", fontSize: 20, fontWeight: 500, boxShadow: readPress > 0 ? "inset 3px 3px 7px #2433a3" : raisedSm, transform: `scale(${1 - readPress * 0.05})` }}>
-            Ubah jadi tugas
+            Ubah jadi task
           </div>
           {/* trim path: a stroke that draws from the button down into the list */}
           <svg width={60} height={70} viewBox="0 0 60 70" style={{ position: "absolute", left: 90, top: 300 }}>
@@ -161,7 +161,7 @@ function EndCard({ f }: { f: number }) {
         <rect x="13" y="14" width="6" height="6" rx="1.6" fill="#fff" style={{ transformOrigin: "16px 17px", transform: `scale(${key(f, 312, 326)})` }} />
       </svg>
       <MaskedWords text="Rangkul" at={304} f={f} size={72} />
-      <MaskedWords text="Tugas tertata, hati lega." at={314} f={f} size={28} weight={400} color={SOFT} stagger={3} />
+      <MaskedWords text="Task tertata, hati lega." at={314} f={f} size={28} weight={400} color={SOFT} stagger={3} />
     </AbsoluteFill>
   );
 }
@@ -199,7 +199,7 @@ export function FlowVideo() {
   }, [reduced]);
 
   return (
-    <div ref={box} role="img" aria-label="Demo: pengumuman ditempel, Rangkul membuat tiga tugas yang semuanya jatuh di hari Kamis, lalu memindahkan blok belajarnya ke Senin sampai Rabu malam.">
+    <div ref={box} role="img" aria-label="Demo: pengumuman ditempel, Rangkul membuat tiga task yang semuanya jatuh di hari Kamis, lalu memindahkan blok belajarnya ke Senin sampai Rabu malam.">
       <Player
         ref={ref}
         component={Flow}

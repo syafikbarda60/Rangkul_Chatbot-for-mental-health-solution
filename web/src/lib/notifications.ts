@@ -10,7 +10,7 @@ export function notifications(s: State, now = new Date()): Notif[] {
   const open = s.tasks.filter((t) => t.status !== "done");
   for (const t of open) {
     const ms = +new Date(t.deadline) - +now;
-    if (ms < 0) out.push({ id: `late-${t.id}`, title: "Tugas lewat tenggat", body: `${t.title} (${dueLabel(t.deadline, now)})`, href: "/tugas", tone: "warn" });
+    if (ms < 0) out.push({ id: `late-${t.id}`, title: "Task lewat tenggat", body: `${t.title} (${dueLabel(t.deadline, now)})`, href: "/tugas", tone: "warn" });
     else if (ms < 864e5) out.push({ id: `due-${t.id}`, title: "Tenggat kurang dari 24 jam", body: `${t.title}, ${dueLabel(t.deadline, now)}`, href: "/tugas", tone: "info" });
   }
   const load = weekLoad(s.tasks, now);
@@ -24,7 +24,7 @@ export function notifications(s: State, now = new Date()): Notif[] {
   }
   const auto = s.blocks.filter((b) => b.auto && +new Date(b.start) > +now);
   if (auto.length) {
-    out.push({ id: `auto-${auto.map((b) => b.id).join("").slice(0, 64)}`, title: "Jadwal belajar diatur otomatis", body: `${auto.length} blok belajar menunggu di kalender.`, href: "/kalender", tone: "info" });
+    out.push({ id: `auto-${auto.map((b) => b.id).join("").slice(0, 64)}`, title: "Jadwal belajar diatur otomatis", body: `${auto.length} blok belajar menunggu di kalender.`, href: "/tugas?view=kalender", tone: "info" });
   }
   return [...checkIns(s, now), ...out];
 }

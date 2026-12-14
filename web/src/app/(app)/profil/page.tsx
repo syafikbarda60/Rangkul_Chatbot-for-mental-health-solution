@@ -1,4 +1,7 @@
 "use client";
+import { STATUS_LABEL } from "@/lib/data";
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
+import type { UserStatus } from "@/lib/types";
 import { ask, cheer } from "@/components/Pop";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/Icon";
@@ -21,7 +24,7 @@ export default function Profil() {
   function save(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
-    act((s) => { if (s.user) Object.assign(s.user, { name: String(f.get("name")).trim(), campus: String(f.get("campus")).trim() }); });
+    act((s) => { if (s.user) Object.assign(s.user, { name: String(f.get("name")).trim(), campus: String(f.get("campus")).trim(), status: f.get("status") as UserStatus }); });
     cheer("Profil tersimpan", undefined, "wink");
   }
   async function wipe(what: "sessions" | "journals") {
@@ -66,21 +69,26 @@ export default function Profil() {
           <form onSubmit={save} className="mt-4 space-y-4">
             <Field label="Nama panggilan"><Input name="name" required defaultValue={user?.name} /></Field>
             <Field label="Email"><Input value={user?.email ?? ""} disabled /></Field>
-            <Field label="Kampus"><Input name="campus" defaultValue={user?.campus} /></Field>
+            <Field label="Kamu seorang">
+              <NativeSelect name="status" defaultValue={user?.status ?? "umum"} className="w-full">
+                {(Object.keys(STATUS_LABEL) as UserStatus[]).map((k) => <NativeSelectOption key={k} value={k}>{STATUS_LABEL[k]}</NativeSelectOption>)}
+              </NativeSelect>
+            </Field>
+            <Field label="Kampus atau instansi (opsional)"><Input name="campus" autoComplete="organization" defaultValue={user?.campus} /></Field>
             <Button>Simpan</Button>
           </form>
           {user?.consentAt && <p className="mt-5 text-sm text-ink-soft">Persetujuan penggunaan data diberikan {fmtDayLong(user.consentAt)}.</p>}
         </section>
 
         <section className={`${panel} p-6`}>
-          <h2 className="text-base font-medium">Pelajaran dan kegiatan</h2>
-          <p className="mt-1 text-sm text-ink-soft">Pelajaran atau kegiatan baru otomatis dibuat saat kamu mengetik namanya di form tugas.</p>
+          <h2 className="text-base font-medium">Topik</h2>
+          <p className="mt-1 text-sm text-ink-soft">Kelompokkan task-mu per topik: pelajaran, proyek kerja, organisasi, atau urusan pribadi. Topik baru dibuat otomatis saat kamu mengetik namanya di form task.</p>
           <ul className="mt-4 divide-y divide-line">
             {courses.map((c) => (
               <li key={c.id} className="flex items-center gap-3 py-2.5">
                 <span className="size-3 rounded-full" style={{ background: c.color }} />
                 <span className="flex-1 font-semibold">{c.name}</span>
-                <span className="text-sm text-ink-soft">{tasks.filter((t) => t.courseId === c.id).length} tugas</span>
+                <span className="text-sm text-ink-soft">{tasks.filter((t) => t.courseId === c.id).length} task</span>
                 <button onClick={() => removeCourse(c.id)} className="rounded-lg p-1.5 text-ink-soft hover:text-redink" aria-label={`Hapus ${c.name}`}><Icon name="trash" size={16} /></button>
               </li>
             ))}
@@ -100,7 +108,7 @@ export default function Profil() {
             </div>
             <div className="rounded-2xl neu-inset-sm p-4">
               <p className="font-semibold">Penjadwalan otomatis</p>
-              <p className="text-sm text-ink-soft">Rangkul menaruh blok belajar 90 menit untuk tugas terbuka, dan menjadwalkan ulang yang terlewat.</p>
+              <p className="text-sm text-ink-soft">Rangkul menaruh blok belajar 90 menit untuk task terbuka, dan menjadwalkan ulang yang terlewat.</p>
               <Button onClick={() => act((s) => { s.autoPlan = !s.autoPlan; })} aria-pressed={autoPlan} variant={autoPlan ? "default" : "outline"} className="mt-3">
                 {autoPlan ? "Aktif" : "Nonaktif"}
               </Button>
@@ -124,7 +132,7 @@ export default function Profil() {
             </div>
             <div className="rounded-2xl bg-redink-wash p-4">
               <p className="font-semibold text-redink">Hapus akun</p>
-              <p className="text-sm text-ink/75">Akun, tugas, jurnal, dan curhat dihapus permanen.</p>
+              <p className="text-sm text-ink/75">Akun, task, jurnal, dan curhat dihapus permanen.</p>
               <Button variant="destructive" onClick={deleteAccount} className="mt-3 py-2">Hapus akun</Button>
             </div>
           </div>

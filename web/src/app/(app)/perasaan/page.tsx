@@ -10,7 +10,7 @@ import { MoodChart } from "@/components/MoodChart";
 import { Empty, PageHeader, panel } from "@/components/kit";
 import { buttonVariants } from "@/components/ui/button";
 import { MOODS, moodOf } from "@/lib/data";
-import { fmtDayLong, fmtDayShort, fmtTime, sameDay, streakDays } from "@/lib/format";
+import { fmtDayLong, fmtDayShort, fmtTime, sameDay, writingStreak } from "@/lib/format";
 import { act, uid, useRangkul } from "@/lib/store";
 import type { Journal, Mood } from "@/lib/types";
 
@@ -90,7 +90,7 @@ export default function Perasaan() {
         <section className="grid grid-cols-3 gap-3" aria-label="Ringkasan">
           {[
             [String(sorted.length), "catatan mood"],
-            [String(streakDays(sorted.map((j) => j.createdAt))), "hari berturut-turut"],
+            [String(writingStreak(sorted).current), "hari menulis berturut-turut"],
             [String(written.length), "jurnal ditulis"],
           ].map(([n, l]) => (
             <div key={l} className={`${panel} flex flex-col justify-center p-4`}>

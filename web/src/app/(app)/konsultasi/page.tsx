@@ -156,7 +156,7 @@ export default function Konsultasi() {
               <p className="text-sm capitalize text-ink-soft">{fmtDayLong(slot.start)}, {fmtTime(slot.start)} - {fmtTime(slot.end)}</p>
             </div>
             <Field label="Yang ingin kamu bicarakan" hint="Opsional. Hanya dibaca oleh konselor yang kamu pilih.">
-              <Textarea name="note" rows={3} maxLength={500} placeholder="Misalnya: sulit tidur sejak tugas menumpuk" />
+              <Textarea name="note" rows={3} maxLength={500} placeholder="Misalnya: sulit tidur sejak task menumpuk" />
             </Field>
             <div className="flex justify-end gap-2">
               <Button type="button" onClick={() => setSlot(null)} variant="outline">Batal</Button>

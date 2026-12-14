@@ -24,7 +24,7 @@ export function NearbyHelp({ campus }: { campus?: string }) {
         {NEARBY.map((n) => (
           <a
             key={n.q}
-            href={mapsUrl(n.label === "Konseling kampus" && campus ? `layanan konseling ${campus}` : n.q, at)}
+            href={mapsUrl(n.label === "Layanan konseling" && campus ? `layanan konseling ${campus}` : n.q, at)}
             target="_blank"
             rel="noopener noreferrer"
             className="neu-raised-sm flex min-h-11 items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium transition-colors hover:text-pen active:neu-pressed"

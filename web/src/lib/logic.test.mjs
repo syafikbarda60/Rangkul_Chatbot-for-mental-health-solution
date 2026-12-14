@@ -8,8 +8,10 @@ import { autoBlocks, proposeBlocks, respond } from "./mock-ai.ts";
 import { proposeTaskPlan } from "./server/schedule.ts";
 import { checkIns } from "./notifications.ts";
 import { lockedUntil, mapsUrl } from "./safety.ts";
-import { streakDays } from "./format.ts";
+import { streakDays, writingStreak } from "./format.ts";
+import { passwordStrength } from "./strength.ts";
 import { requestedTaskStatus, taskForStatusChange } from "./task-status.ts";
+import { buildStreakStatus, dayKey, restoresUsedInMonth, slimeForStreak } from "./streak.ts";
 
 test("upcoming study blocks follow the linked task status without deleting past or unrelated blocks", () => {
   const now = new Date("2026-12-09T12:00:00Z");
@@ -197,6 +199,29 @@ test("mood streak: counts back from today, or from yesterday while today is empt
   assert.equal(streakDays([], now), 0);
 });
 
+test("password strength: too short, weak, medium, strong", () => {
+  assert.equal(passwordStrength("abc12").label, "Terlalu pendek");
+  assert.equal(passwordStrength("password123").label, "Lemah"); // common start
+  assert.equal(passwordStrength("aaaaaaaaaa").label, "Lemah");
+  assert.equal(passwordStrength("kucingoren").label, "Lemah"); // one kind of character
+  assert.equal(passwordStrength("Kucingoren7").label, "Sedang");
+  assert.equal(passwordStrength("Kucing-oren7").label, "Kuat");
+  assert.equal(passwordStrength("kucing oren di atap 7").label, "Kuat"); // long and varied
+});
+
+test("writing streak counts only days with written words, and keeps the best run", () => {
+  const now = new Date("2027-03-10T20:00:00");
+  const j = (createdAt, content = "nulis") => ({ createdAt, content });
+  const s = writingStreak([j("2027-03-10T08:00:00"), j("2027-03-09T08:00:00"), j("2027-03-08T08:00:00", "  "),
+    j("2027-03-05T08:00:00"), j("2027-03-04T08:00:00"), j("2027-03-04T21:00:00"), j("2027-03-03T08:00:00"), j("2027-03-02T08:00:00")], now);
+  assert.equal(s.current, 2); // the 8th was only a mood check-in, so the run stops there
+  assert.equal(s.best, 4); // the 2nd to the 5th, two entries on the 4th count once
+  assert.equal(s.wroteToday, true);
+  assert.equal(s.next, 3);
+  assert.deepEqual(s.week.map((d) => d.wrote), [true, true, false, false, false, true, true]); // the 4th to the 10th
+  assert.equal(writingStreak([], now).next, 3);
+});
+
 test("chat task deadlines stay in the requested time zone and only clear commands auto-add", () => {
   const now = new Date("2026-12-09T18:00:00Z");
   const text = "Tolong tambahkan ke bagian tugas: Laporan. DL besok jam 21.00 WIB, matkul Biologi.";
@@ -206,6 +231,14 @@ test("chat task deadlines stay in the requested time zone and only clear command
   assert.equal(parseWibDeadline("2026-02-30T21:00:00+07:00", now), null);
   assert.equal(requestsTaskAddition("Jangan tambahkan tugas yang ini."), false);
   assert.equal(requestsTaskAddition("Tolong buatkan tugas coding saya."), false);
+});
+
+test("chat commands accept the word task as well as tugas", () => {
+  assert.equal(requestsTaskAddition("Tolong tambahkan ke menu task: Laporan. DL besok jam 21.00 WIB."), true);
+  assert.equal(requestsTaskAddition("Jangan tambahkan task yang ini."), false);
+  assert.equal(respond("tambah task baru dong", { tasks: [], courses: [] }).category, "tambah_tugas");
+  const a = { id: "a", title: "Laporan praktikum", status: "todo" };
+  assert.equal(taskForStatusChange("pindahkan task laporan praktikum ke done", [a], []), a);
 });
 
 test("a lighter study plan splits heavy tasks, leaves breaks, and proposes an earlier target", () => {
@@ -241,4 +274,62 @@ test("autofill: school wording, a mapel subject and an ulangan priority", () => 
   const [ex] = parseAnnouncement("PR Matematika: latihan halaman 45 nomor 1-10, dikumpulkan Jumat pukul 07.00.", ["Matematika"], today);
   assert.equal(ex.courseName, "Matematika");
   assert.ok(ex.deadline);
+});
+
+const WIB = "Asia/Jakarta";
+// 09:00 WIB on the given December 2026 day, as a UTC instant.
+const wib = (day, hour = 9) => new Date(Date.UTC(2026, 11, day, hour - 7, 0, 0));
+
+test("streak: consecutive journal days grow the count, gaps break it", () => {
+  const now = wib(10, 15); // Dec 10 15:00 WIB
+  const s = buildStreakStatus({ journalAts: [wib(8), wib(9), wib(10)], now, tz: WIB });
+  assert.equal(s.state, "active");
+  assert.equal(s.count, 3);
+  assert.equal(s.todayWritten, true);
+  assert.equal(s.milestone, true);
+  assert.equal(s.slime.mood, "Excited");
+  const gapped = buildStreakStatus({ journalAts: [wib(6), wib(7), wib(10)], now, tz: WIB });
+  assert.equal(gapped.state, "active");
+  assert.equal(gapped.count, 1);
+});
+
+test("streak: a quiet today is at-risk, two quiet days end it with a restore window", () => {
+  const atRisk = buildStreakStatus({ journalAts: [wib(8), wib(9)], now: wib(10, 15), tz: WIB });
+  assert.equal(atRisk.state, "at-risk");
+  assert.equal(atRisk.count, 2);
+  assert.equal(atRisk.todayWritten, false);
+  const ended = buildStreakStatus({ journalAts: [wib(7)], now: wib(10, 9), tz: WIB });
+  assert.equal(ended.state, "ended");
+  assert.equal(ended.count, 0);
+  assert.equal(ended.lastStreak, 1);
+  assert.equal(ended.endedAt, "2026-12-08T17:00:00.000Z"); // start of Dec 9 WIB
+  assert.equal(ended.restoreDeadline, "2026-12-10T17:00:00.000Z");
+  assert.equal(ended.restoreEligible, true);
+  assert.equal(ended.restoresLeft, 2);
+  const expired = buildStreakStatus({ journalAts: [wib(7)], now: wib(12, 9), tz: WIB });
+  assert.equal(expired.state, "ended");
+  assert.equal(expired.restoreEligible, false);
+});
+
+test("streak: restores are capped per calendar month", () => {
+  const used = restoresUsedInMonth([wib(2), wib(5)], wib(10), WIB);
+  assert.equal(used, 2);
+  const s = buildStreakStatus({ journalAts: [wib(7)], restoreAts: [wib(2), wib(5)], now: wib(10, 9), tz: WIB });
+  assert.equal(s.restoresLeft, 0);
+  assert.equal(s.restoreEligible, false);
+  const lastMonth = buildStreakStatus({ journalAts: [wib(7)], restoreAts: [new Date(Date.UTC(2026, 10, 28, 2))], now: wib(10, 9), tz: WIB });
+  assert.equal(lastMonth.restoresUsedThisMonth, 0);
+  assert.equal(lastMonth.restoreEligible, true);
+});
+
+test("streak: day boundaries follow the given timezone, slime stays supportive", () => {
+  assert.equal(dayKey("2026-12-09T18:00:00.000Z", WIB), "2026-12-10"); // 01:00 WIB
+  assert.equal(dayKey("2026-12-09T18:00:00.000Z", "UTC"), "2026-12-09");
+  assert.equal(dayKey("2026-12-09T18:00:00.000Z", "Bukan/Zona"), "2026-12-10"); // invalid tz falls back
+  assert.equal(slimeForStreak(0, "ended").mood, "Empathy");
+  assert.equal(slimeForStreak(30, "active").mood, "Celebrate");
+  assert.equal(slimeForStreak(0, "none").mood, "Idle");
+  const empty = buildStreakStatus({ journalAts: [], now: wib(10), tz: WIB });
+  assert.equal(empty.state, "none");
+  assert.equal(empty.count, 0);
 });

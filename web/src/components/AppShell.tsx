@@ -14,8 +14,7 @@ import { Badge } from "./ui/badge";
 
 export const NAV: { href: string; label: string; icon: IconName }[] = [
   { href: "/dashboard", label: "Dashboard", icon: "dashboard" },
-  { href: "/tugas", label: "Tugas", icon: "tasks" },
-  { href: "/kalender", label: "Kalender", icon: "calendar" },
+  { href: "/tugas", label: "Task", icon: "tasks" },
   { href: "/curhat", label: "Curhat", icon: "chat" },
   { href: "/jurnal", label: "Jurnal", icon: "journal" },
   { href: "/konsultasi", label: "Konsultasi", icon: "consult" },
@@ -25,7 +24,6 @@ const MORE: { href: string; label: string; icon: IconName }[] = [
   { href: "/perasaan", label: "Perjalanan perasaan", icon: "mood" },
   { href: "/napas", label: "Latihan napas", icon: "heart" },
   { href: "/asesmen", label: "Asesmen", icon: "check" },
-  { href: "/ringkasan", label: "Ringkasan mingguan", icon: "spark" },
   { href: "/notifikasi", label: "Notifikasi", icon: "bell" },
 ];
 

@@ -1,5 +1,5 @@
 // Static content and demo seed. Dates are relative to "now" so the demo week always looks lived-in.
-import type { Booking, ChatSession, Counselor, Course, Hotline, Journal, Mood, ScheduleBlock, Slot, Task } from "./types";
+import type { Booking, ChatSession, Counselor, Course, Hotline, Journal, Mood, ScheduleBlock, Slot, Task, UserStatus } from "./types";
 
 export const MOODS: { key: Mood; label: string; score: number; color: string }[] = [
   { key: "cerah", label: "Cerah", score: 5, color: "#f5e663" },
@@ -22,7 +22,7 @@ export const HOTLINES: Hotline[] = [
 
 export const PROMPTS = [
   "Apa satu hal yang berjalan baik hari ini?",
-  "Tugas mana yang paling bikin kepikiran, dan kenapa?",
+  "Task mana yang paling bikin kepikiran, dan kenapa?",
   "Kalau besok boleh ringan, apa yang mau kamu lepas?",
   "Siapa yang membuatmu merasa ditemani minggu ini?",
 ];
@@ -38,7 +38,9 @@ let n = 0;
 const id = (p: string) => `${p}-seed-${++n}`;
 
 /** Suggestions in the task forms after the user's own subjects, for school and college students alike. */
-export const SUBJECT_IDEAS = ["Matematika", "Bahasa Indonesia", "Bahasa Inggris", "IPA", "IPS", "Organisasi", "Ekskul", "Les", "Pribadi"];
+export const STATUS_LABEL: Record<UserStatus, string> = { pelajar: "Pelajar", mahasiswa: "Mahasiswa", umum: "Umum" };
+
+export const SUBJECT_IDEAS = ["Matematika", "Bahasa Indonesia", "Bahasa Inggris", "IPA", "IPS", "Organisasi", "Ekskul", "Les", "Pekerjaan", "Proyek", "Rumah", "Pribadi"];
 
 export const COURSES: Course[] = [
   { id: "c-basdat", name: "Basis Data", color: "#3346d3" },
@@ -48,8 +50,8 @@ export const COURSES: Course[] = [
 ];
 
 export const COUNSELORS: Counselor[] = [
-  { id: "k-1", name: "Rina Kartikasari, M.Psi., Psikolog", type: "psikolog", bio: "Psikolog klinis yang terbiasa mendampingi mahasiswa dengan kecemasan akademik.", focus: ["Kecemasan", "Burnout", "Skripsi"] },
-  { id: "k-2", name: "Bagus Adiwijaya, S.Psi.", type: "konselor", bio: "Konselor kampus. Fokus pada manajemen waktu dan penyesuaian diri mahasiswa baru.", focus: ["Manajemen waktu", "Motivasi"] },
+  { id: "k-1", name: "Rina Kartikasari, M.Psi., Psikolog", type: "psikolog", bio: "Psikolog klinis yang terbiasa mendampingi pelajar, mahasiswa, dan pekerja dengan kecemasan dan beban kerja.", focus: ["Kecemasan", "Burnout", "Skripsi"] },
+  { id: "k-2", name: "Bagus Adiwijaya, S.Psi.", type: "konselor", bio: "Konselor. Fokus pada manajemen waktu dan penyesuaian diri di sekolah, kampus, atau tempat kerja baru.", focus: ["Manajemen waktu", "Motivasi"] },
   { id: "k-3", name: "Maya Puspitasari, M.Psi., Psikolog", type: "psikolog", bio: "Mendampingi masalah relasi, keluarga, dan suasana hati yang menurun.", focus: ["Relasi", "Suasana hati"] },
 ];
 

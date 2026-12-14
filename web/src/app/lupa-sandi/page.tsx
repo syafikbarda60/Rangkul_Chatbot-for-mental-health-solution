@@ -25,7 +25,7 @@ export default function LupaSandi() {
       mood="Thinking"
       title={step === "selesai" ? "Kata sandi diperbarui" : "Lupa kata sandi"}
       lead={step === "email" ? "Kami kirim kode 6 angka ke emailmu." : step === "kode" ? `Kode dikirim ke ${email}. Berlaku 10 menit.` : "Silakan masuk dengan kata sandi baru."}
-      aside={<p className="font-display text-3xl font-medium leading-tight">Tenang, tugas dan ceritamu tetap aman.</p>}
+      aside={<p className="font-display text-3xl font-medium leading-tight">Tenang, task dan ceritamu tetap aman.</p>}
     >
       {step === "email" && (
         <form onSubmit={(e) => { e.preventDefault(); setStep("kode"); }} className="space-y-4">

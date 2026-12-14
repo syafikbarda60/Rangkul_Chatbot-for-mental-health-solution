@@ -1,7 +1,7 @@
 "use client";
 // Browser task/calendar state and server-backed chat displayed in memory.
 import { useMemo, useSyncExternalStore } from "react";
-import { seed } from "./data";
+import { seed, seedSlots } from "./data";
 import type { Assessment, Booking, ChatSession, Course, Journal, ScheduleBlock, Slot, Task, User } from "./types";
 import { visibleScheduleBlocks } from "./workload";
 
@@ -41,7 +41,8 @@ function load(): State {
     if (state && loadedKey === key) return state;
     loadedKey = key;
     const raw = localStorage.getItem(key);
-    state = raw ? { ...EMPTY, ...(JSON.parse(raw) as Partial<State>) } : { ...EMPTY, ...seed() };
+    // A signed-in account starts empty (only the counsellors' open slots); the demo data is for the signed-out preview.
+    state = raw ? { ...EMPTY, ...(JSON.parse(raw) as Partial<State>) } : key === KEY ? { ...EMPTY, ...seed() } : { ...EMPTY, slots: seedSlots() };
   } catch {
     state = { ...EMPTY, ...seed() };
   }
@@ -75,7 +76,8 @@ export function startAccount(user: User & { id: string }) {
   localStorage.setItem(ACCOUNT, user.id);
   state = null;
   act((s) => {
-    s.user = { ...user, campus: user.campus ?? undefined };
+    // The API does not keep `status` yet: hold on to the one this browser already knows.
+    s.user = { ...user, campus: user.campus ?? undefined, status: user.status ?? s.user?.status };
     s.sessions = [];
     if (legacy?.user?.email === user.email) {
       s.tasks = legacy.tasks ?? s.tasks;
