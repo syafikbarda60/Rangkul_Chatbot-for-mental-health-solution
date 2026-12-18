@@ -34,6 +34,21 @@ export interface ModelProps {
 
 const FADE = 0.35;
 
+// The landing splash builds every view while it holds (landing/preload), one at a time so each build has the
+// main thread to itself, and none is left to build mid-scroll. A view that takes over 1.5 s is not waited for.
+// Views still loading their code join the line when they mount; it is done once nothing new joins for 300 ms.
+const builders = new Set<() => Promise<void>>();
+let line: Promise<void> | null = null;
+const join = (build: () => Promise<void>) => { line = line!.then(build); };
+export async function buildAllViews() {
+  if (!line) { line = Promise.resolve(); builders.forEach(join); }
+  for (let seen = null; seen !== line; ) {
+    seen = line;
+    await seen;
+    await new Promise((r) => setTimeout(r, 300));
+  }
+}
+
 export function ModelView({ src, label, fallback, loop = [], mood, intro, tap, every, tilt = 0.2, lift = 0, zoom = 1, hold = false, stage, eyes = "open", look = false, turn = false, className = "size-full" }: ModelProps) {
   const host = useRef<HTMLDivElement>(null);
   const api = useRef<{ tap: () => void; mood: (m: string) => void; release: () => void; face: () => void } | null>(null);
@@ -304,7 +319,8 @@ export function ModelView({ src, label, fallback, loop = [], mood, intro, tap, e
         mixer.update(reduced ? 1 : 0);
         draw();
         kick();
-      }, undefined, () => setFailed(true));
+        built();
+      }, undefined, () => { setFailed(true); built(); });
 
       unmount = () => {
         alive = false;
@@ -333,6 +349,15 @@ export function ModelView({ src, label, fallback, loop = [], mood, intro, tap, e
     // Mount when about to scroll in, then keep the view: off screen it only stops drawing. Freeing it and building
     // it again on the way back (new context, model parse, shader compile) was the stall felt mid-scroll.
     // ponytail: one context per view, fine for the landing's dozen models (Chrome allows 16); share one renderer if a page needs more.
+    let built = () => {};
+    const ready = new Promise<void>((r) => { built = r; });
+    const build = () => {
+      if (!builders.has(build)) return Promise.resolve(); // unmounted while waiting in line
+      if (!unmount) mount();
+      return Promise.race([ready, new Promise<void>((r) => setTimeout(r, 1500))]);
+    };
+    builders.add(build);
+    if (line) join(build);
     const near = new IntersectionObserver(([e]) => { if (e.isIntersecting && !unmount) mount(); }, { rootMargin: "35% 0px" });
     const seen = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; kick(); });
     near.observe(el);
@@ -340,6 +365,7 @@ export function ModelView({ src, label, fallback, loop = [], mood, intro, tap, e
     document.addEventListener("visibilitychange", kick);
 
     return () => {
+      builders.delete(build);
       near.disconnect();
       seen.disconnect();
       document.removeEventListener("visibilitychange", kick);

@@ -11,6 +11,7 @@ import { Slime } from "../Slime";
 import { ModelView } from "./Motion";
 import { Fireflies } from "./Play";
 import { buttonVariants } from "../ui/button";
+import { preloadLanding } from "./preload";
 
 export interface Chapter { id: string; label: string }
 export const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
@@ -112,6 +113,7 @@ export function OpeningScene({ chapters }: { chapters: Chapter[] }) {
   const [mode, setMode] = useState<"intro" | "plain" | null>(null);
   const [phase, setPhase] = useState<Phase>("logo");
   const [anchor, setAnchor] = useState<{ x: number; y: number } | null>(null);
+  const [loaded, setLoaded] = useState(0);
   const skipRef = useRef(() => {});
   useEffect(() => {
     const html = document.documentElement;
@@ -119,16 +121,32 @@ export function OpeningScene({ chapters }: { chapters: Chapter[] }) {
     // One-time read of the head script's mark, an external flag, so setState here is intended.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMode(intro ? "intro" : "plain");
-    if (!intro) { setPhase("done"); return; }
+    if (!intro) {
+      setPhase("done");
+      const later = setTimeout(() => void preloadLanding(), 1200); // no splash this time: load the rest quietly
+      return () => clearTimeout(later);
+    }
     try { sessionStorage.setItem("rk-splash", "1"); } catch { /* storage off: it simply plays again */ }
-    const timers = T.map(([ms, ph]) => setTimeout(() => setPhase(ph), ms));
-    const skip = () => { timers.forEach(clearTimeout); setPhase("done"); };
+    // The logo holds on its wordmark until the whole page has loaded (at least the usual beat, at most 8 s),
+    // then the rest of the opener plays on the same timings.
+    const [[wordAt], ...rest] = T;
+    const timers = [setTimeout(() => setPhase("word"), wordAt)];
+    let started = false;
+    const play = () => {
+      if (started) return;
+      started = true;
+      rest.forEach(([ms, ph]) => timers.push(setTimeout(() => setPhase(ph), ms - rest[0][0])));
+    };
+    Promise.all([preloadLanding(setLoaded), new Promise((r) => setTimeout(r, rest[0][0]))]).then(play);
+    timers.push(setTimeout(play, 8000));
+    const skip = () => { started = true; timers.forEach(clearTimeout); setPhase("done"); };
     const keys = (e: KeyboardEvent) => { if (["ArrowDown", "PageDown", " ", "End"].includes(e.key)) skip(); };
     addEventListener("wheel", skip, { passive: true });
     addEventListener("touchmove", skip, { passive: true });
     addEventListener("keydown", keys);
     skipRef.current = skip;
     return () => {
+      started = true;
       timers.forEach(clearTimeout);
       removeEventListener("wheel", skip);
       removeEventListener("touchmove", skip);
@@ -243,6 +261,9 @@ export function OpeningScene({ chapters }: { chapters: Chapter[] }) {
               <LogoDraw drop={at("drop")} />
               {/* eslint-disable-next-line @next/next/no-img-element -- the outlined wordmark, part of the splash */}
               <img src="/landing/brand/wordmark-white.svg" alt="" className={`op-word absolute left-1/2 top-full mt-5 w-[clamp(150px,15vw,210px)] max-w-none -translate-x-1/2 ${at("word") && !at("drop") ? "opacity-100" : "opacity-0"}`} />
+            </div>
+            <div aria-hidden="true" className={`absolute bottom-12 left-1/2 h-0.5 w-40 -translate-x-1/2 overflow-hidden rounded-full bg-white/15 transition-opacity duration-500 ${at("drop") ? "opacity-0" : "opacity-100"}`}>
+              <div className="h-full origin-left bg-[#f5e663] transition-transform duration-300" style={{ transform: `scaleX(${loaded})` }} />
             </div>
             <button type="button" onClick={() => skipRef.current()} className="absolute right-4 top-4 min-h-11 rounded-full border border-white/35 bg-[#151b2b]/35 px-4 text-sm font-medium backdrop-blur-sm sm:right-8 sm:top-6">Lewati</button>
           </div>
