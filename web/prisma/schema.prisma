@@ -56,6 +56,7 @@ model User {
   assessments Assessment[]
   crisisLogs CrisisLog[]
   streakRestores StreakRestore[]
+  passwordResets PasswordReset[]
 
   @@map("users")
 }
@@ -181,6 +182,19 @@ model StreakRestore {
 
   @@index([userId, createdAt])
   @@map("streak_restores")
+}
+
+model PasswordReset {
+  id        String    @id @default(uuid())
+  email     String    @db.VarChar(190)
+  codeHash  String    @map("code_hash") @db.Char(64)
+  attempts  Int       @default(0)
+  expiresAt DateTime  @map("expires_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+  user      User      @relation(fields: [email], references: [email], onDelete: Cascade)
+
+  @@index([email, expiresAt])
+  @@map("password_resets")
 }
 
 model Hotline {
