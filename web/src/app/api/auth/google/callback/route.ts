@@ -105,7 +105,8 @@ export async function GET(req: Request) {
     res.cookies.set(OAUTH_STATE_COOKIE, "", { path: "/", maxAge: 0 });
     res.cookies.set(OAUTH_NEXT_COOKIE, "", { path: "/", maxAge: 0 });
     return res;
-  } catch {
+  } catch (error) {
+    console.error("[google-oauth] callback failed:", error instanceof Error ? error.message : error);
     return fail(origin, "Login Google gagal, coba lagi.");
   }
 }
