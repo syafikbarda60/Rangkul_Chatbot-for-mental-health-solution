@@ -16,7 +16,7 @@ import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Button } from "@/components/ui/button";
 
 const IPK_SEARCH = "https://data.ipkindonesia.or.id/cari-psikolog/";
-const PAGE_SIZE = 6;
+const PAGE_SIZE = 4;
 
 const STEPS = [
   { n: "1", title: "Mulai dari psikolog", text: "Psikolog klinis di rumah sakit, puskesmas, atau biro psikologi. Untuk konsultasi dan terapi." },
