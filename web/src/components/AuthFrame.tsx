@@ -2,7 +2,7 @@
 import { useRef, useState } from "react";
 import type { SlimeMood } from "@/lib/emotion";
 import { Logo } from "./Logo";
-import { cheer, PopHost } from "./Pop";
+import { PopHost } from "./Pop";
 import { Slime } from "./Slime";
 
 // Masuk, daftar and lupa sandi: one centred composition in the landing's painted garden. Rangkul peeks
@@ -77,14 +77,11 @@ export function AuthFrame({ title, lead, children, aside, scene = "dusk", mood =
 }
 
 /** Where to go after login: the page the guard bounced from, if it is ours. */
-/** "Masuk dengan Google". The backend route (/api/auth/google) is not built yet: until NEXT_PUBLIC_GOOGLE_LOGIN=1,
- *  the button says so instead of leading to a missing page. */
+/** Starts the server-side Google OAuth flow. */
 export function GoogleButton({ label = "Masuk dengan Google" }: { label?: string }) {
-  const ready = process.env.NEXT_PUBLIC_GOOGLE_LOGIN === "1";
   return (
     <a
       href={`/api/auth/google?lanjut=${encodeURIComponent(typeof window === "undefined" ? "/dashboard" : nextPath())}`}
-      onClick={(e) => { if (!ready) { e.preventDefault(); cheer("Segera hadir", "Masuk dengan Google sedang disiapkan. Untuk sekarang, pakai email dulu ya.", "shy"); } }}
       className="neu-raised-sm flex h-11 w-full items-center justify-center gap-3 rounded-full text-sm font-semibold transition-transform duration-150 hover:-translate-y-px active:neu-pressed"
     >
       <svg viewBox="0 0 48 48" className="size-5" aria-hidden="true">
