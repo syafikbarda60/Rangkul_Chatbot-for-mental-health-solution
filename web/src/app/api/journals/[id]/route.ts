@@ -11,7 +11,6 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
     const patch: Record<string, unknown> = {};
     if (body?.content !== undefined) {
       const content = body.content.trim().slice(0, 5000);
-      if (!content) return NextResponse.json({ error: "Isi tidak boleh kosong." }, { status: 400 });
       patch.contentEnc = encryptText(content);
     }
     if (body?.mood !== undefined) {

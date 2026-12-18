@@ -13,6 +13,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
     const body = (await req.json().catch(() => null)) as {
       title?: string; description?: string; status?: string; priority?: string;
       deadline?: string; course?: string; courseId?: string | null;
+      targetAt?: string | null; difficulty?: string | null; estimateMinutes?: number | null;
     } | null;
     const patch: Record<string, unknown> = {};
     if (body?.title !== undefined) {
@@ -33,6 +34,15 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
       const deadline = new Date(body.deadline);
       if (Number.isNaN(+deadline)) return NextResponse.json({ error: "Tenggat tidak valid." }, { status: 400 });
       patch.deadline = deadline;
+    }
+    if (body?.targetAt !== undefined) {
+      const targetAt = body.targetAt ? new Date(body.targetAt) : null;
+      if (targetAt && Number.isNaN(+targetAt)) return NextResponse.json({ error: "Target selesai tidak valid." }, { status: 400 });
+      patch.targetAt = targetAt;
+    }
+    if (body?.difficulty !== undefined) patch.difficulty = body.difficulty && ["ringan", "sedang", "berat"].includes(body.difficulty) ? body.difficulty : null;
+    if (body?.estimateMinutes !== undefined) {
+      patch.estimateMinutes = Number.isInteger(body.estimateMinutes) && body.estimateMinutes! > 0 ? Math.min(body.estimateMinutes!, 6000) : null;
     }
     if (body?.courseId !== undefined) {
       if (body.courseId === null) patch.courseId = null;

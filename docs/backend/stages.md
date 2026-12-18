@@ -35,6 +35,16 @@ Auth/crypto rules: `docs/backend/auth.md`. Courses rule: `docs/backend/db-course
 - `messages/route.ts`: `atur_tugas` computes `proposeBlocks` server-side, AI phrases it, card attached. Env (server-only): `AI_BASE_URL`, `AI_API_KEY`, `AI_MODEL`, `AI_FALLBACK_MODEL` — see `web/.env.example`.
 - `close` summary still stub (shape matches frontend `summarize()`).
 
-## Follow-up (FE stage, not BE)
+## Stage 6 — Frontend on the API (no local data)
 
-- `curhat/page.tsx` still uses local `mock-ai respond()` + `lib/store.ts` localStorage. Swap: `send()` → `POST /api/chat/sessions/.../messages`, sessions list → `GET /api/chat/sessions`, accept → `POST /api/schedule/accept`, greeting → `proactiveGreeting` from API workload. `daftar/masuk` pages → `act()` → API + cookie session.
+- `lib/store.ts`: no localStorage, no demo seed. `hydrate()` loads `/me`, `/tasks`, `/blocks`, `/courses`, `/journals`, `/assessments` after sign-in. Pages still call `act(fn)`; `act` diffs before/after and sends the POST/PATCH/DELETE calls in order (courses → tasks → blocks → journals → assessments → `PATCH /me`, deletes in reverse), one at a time. A failed call reloads from the API and shows a toast (`syncError`).
+- Creates take a client UUID `id` (`lib/server/ids.ts`): the same id twice returns the existing row, so a retried create is safe. Courses, tasks, blocks, journals, assessments.
+- New fields: user `status`, `auto_plan`, `read_notifs`; task `target_at`, `difficulty`, `estimate_minutes`. `PATCH /api/me` (name, campus, status, autoPlan, readNotifs), `PATCH /api/blocks/:id`. Journals may be empty (mood-only check-in).
+- Removed from the frontend: counselor bookings and slots (fake data). Konsultasi is now the help finder below.
+
+## Stage 7 — Help directory (Konsultasi)
+
+- Tables `help_cities` (city, province, count of registered clinical psychologists, centre point) and `help_services` (hospital, puskesmas, clinic, biro: name, kind, address, maps link, point). Public `GET /api/help` (cached 1h).
+- Source: IPK Indonesia's per-city pages (`data.ipkindonesia.or.id/psikolog-klinis-di-…`). `node --experimental-strip-types prisma/import-ipk.ts` fetches each city slowly, keeps only institution names and counts (no psychologists' names), geocodes with Nominatim (1 req/s, cache `prisma/data/.geocode-cache.json`, git-ignored) and writes `prisma/data/help-services.json`. `npx prisma db seed` loads it; a geocode more than 60 km from its city centre is dropped (the service falls back to the city centre, shown as approximate).
+- IPK gave permission to use this data (December 2026). Keep the source credit on the page.
+- The page sorts by distance in the browser (`lib/help.ts`); the student's location is never sent. Map: Leaflet + OpenStreetMap tiles.

@@ -5,9 +5,9 @@ export type OpenTask = {
   status: string;
   deadline: Date | string;
   priority?: string;
-  difficulty?: string;
-  estimateMinutes?: number;
-  targetAt?: Date | string;
+  difficulty?: string | null;
+  estimateMinutes?: number | null;
+  targetAt?: Date | string | null;
 };
 export type Taken = { start: Date | string; end: Date | string; taskId?: string | null };
 type PlanBlock = { taskId: string; title: string; start: Date; end: Date; createdBy: "ai" };

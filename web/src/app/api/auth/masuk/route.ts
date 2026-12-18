@@ -29,7 +29,7 @@ export async function POST(req: Request) {
   }
 
   const res = NextResponse.json({
-    user: { id: user.id, name: user.name, email: user.email, campus: user.campus, consentAt: user.consentAt },
+    user: { id: user.id, name: user.name, email: user.email, campus: user.campus, status: user.status, consentAt: user.consentAt },
   });
   res.cookies.set(SESSION_COOKIE, signSession(user.id), {
     httpOnly: true, sameSite: "lax", path: "/", maxAge: 24 * 3600, secure: process.env.NODE_ENV === "production",

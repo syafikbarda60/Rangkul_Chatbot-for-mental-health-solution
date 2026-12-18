@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# geocoder lookups made by prisma/import-ipk.ts (help-services.json is the checked-in result)
+/prisma/data/.geocode-cache.json

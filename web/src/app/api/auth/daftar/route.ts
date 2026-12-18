@@ -13,7 +13,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Terlalu banyak pendaftaran, coba lagi nanti." }, { status: 429 });
   }
   const body = (await req.json().catch(() => null)) as {
-    name?: string; email?: string; campus?: string; password?: string; consent?: boolean;
+    name?: string; email?: string; campus?: string; password?: string; consent?: boolean; status?: string;
   } | null;
   const name = (body?.name ?? "").trim().slice(0, 100);
   const email = (body?.email ?? "").trim().toLowerCase();
@@ -29,8 +29,9 @@ export async function POST(req: Request) {
   if (existing) return NextResponse.json({ error: "Email sudah terdaftar, silakan masuk." }, { status: 409 });
 
   const user = await db.user.create({
-    data: { name, email, campus, passwordHz: await hashPassword(password), consentAt: new Date() },
-    select: { id: true, name: true, email: true, campus: true, consentAt: true },
+    data: { name, email, campus, passwordHz: await hashPassword(password), consentAt: new Date(),
+      status: ["pelajar", "mahasiswa", "umum"].includes(body?.status ?? "") ? body!.status : null },
+    select: { id: true, name: true, email: true, campus: true, status: true, consentAt: true },
   });
 
   const res = NextResponse.json({ user }, { status: 201 });

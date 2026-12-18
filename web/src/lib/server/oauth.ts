@@ -69,7 +69,7 @@ export function safeNextPath(raw: string | null): string {
   }
 }
 
-/** Final landing after OAuth: bridge page hydrates the localStorage demo store. */
+/** Final landing after OAuth: the bridge page loads the account from the API. */
 export function bridgePath(finalNext: string): string {
   const inner = finalNext.startsWith("/") && !finalNext.startsWith("//") ? finalNext : "/dashboard";
   return `/oauth-sukses?lanjut=${encodeURIComponent(inner)}`;

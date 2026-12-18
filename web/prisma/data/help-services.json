@@ -1,0 +1,5572 @@
+{
+ "source": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/",
+ "checkedAt": "2026-12-18T07:06:11.035Z",
+ "cities": [
+  {
+   "slug": "aceh-tamiang",
+   "name": "Aceh Tamiang",
+   "province": "",
+   "psychologists": 2,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/aceh-tamiang/",
+   "lat": 4.2122625,
+   "lng": 97.9146797,
+   "services": []
+  },
+  {
+   "slug": "aceh-tengah",
+   "name": "Aceh Tengah",
+   "province": "",
+   "psychologists": 6,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/aceh-tengah/",
+   "lat": 4.564267,
+   "lng": 96.9618926,
+   "services": [
+    {
+     "name": "RSUD Datu Beru Takengon",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/d9JYTff8bLS7yJ1JA",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "aceh-tenggara",
+   "name": "Aceh Tenggara",
+   "province": "",
+   "psychologists": 2,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/aceh-tenggara/",
+   "lat": 3.338918,
+   "lng": 97.7455684,
+   "services": []
+  },
+  {
+   "slug": "aceh-timur",
+   "name": "Aceh Timur",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/aceh-timur/",
+   "lat": 4.701663,
+   "lng": 97.645039,
+   "services": []
+  },
+  {
+   "slug": "pidie",
+   "name": "Pidie",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/pidie/",
+   "lat": 5.1143002,
+   "lng": 95.9412834,
+   "services": []
+  },
+  {
+   "slug": "banda-aceh",
+   "name": "Banda Aceh",
+   "province": "",
+   "psychologists": 7,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/banda-aceh/",
+   "lat": 5.5528455,
+   "lng": 95.3192908,
+   "services": [
+    {
+     "name": "RSUD Meuraxa",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/2LDrNLxcxrQAYzJa9",
+     "address": "RSUD MEURAXA, Jalan Soekarno-Hatta, Lam Ara, Banda Raya, Banda Aceh, Darul Imarah, Aceh Besar, Aceh, 23242, Indonesia",
+     "phone": null,
+     "lat": 5.5176092,
+     "lng": 95.3178589
+    },
+    {
+     "name": "RSJ Aceh",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "langsa",
+   "name": "Langsa",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/langsa/",
+   "lat": 4.4730892,
+   "lng": 97.9681841,
+   "services": []
+  },
+  {
+   "slug": "asahan",
+   "name": "Asahan",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/asahan/",
+   "lat": 2.8518,
+   "lng": 99.6233008,
+   "services": []
+  },
+  {
+   "slug": "langkat",
+   "name": "Langkat",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/langkat/",
+   "lat": 1.1427537,
+   "lng": 102.0829907,
+   "services": []
+  },
+  {
+   "slug": "tapanuli-selatan",
+   "name": "Tapanuli Selatan",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/tapanuli-selatan/",
+   "lat": 1.5506328,
+   "lng": 99.2103853,
+   "services": []
+  },
+  {
+   "slug": "toba-samosir",
+   "name": "Toba Samosir",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/toba-samosir/",
+   "lat": -2.657232,
+   "lng": 140.7724499,
+   "services": []
+  },
+  {
+   "slug": "medan",
+   "name": "Medan",
+   "province": "",
+   "psychologists": 18,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/medan/",
+   "lat": 3.5894617,
+   "lng": 98.6741623,
+   "services": [
+    {
+     "name": "RSJ Prof. DR. Muhammad Ildrem",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://g.page/RSJIldrem?share",
+     "address": "RSJ Prof DR Muhammad Ildrem, Jalan Tali Air, Mangga, Medan Tuntungan, Kota Medan, Sumatera Utara, 20135, Indonesia",
+     "phone": null,
+     "lat": 3.5209425,
+     "lng": 98.6296027
+    },
+    {
+     "name": "RSUP H. Adam Malik",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/VqqNiDSVWBeGfzo16",
+     "address": "RSUP H. Adam Malik, 17, Jalan Bunga Lau, Kemenangan Tani, Medan Tuntungan, Kota Medan, Sumatera Utara, 20136, Indonesia",
+     "phone": null,
+     "lat": 3.5182345,
+     "lng": 98.6085337
+    },
+    {
+     "name": "RS Columbia Asia Medan",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Adenin Adenan",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Hermina Medan",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS Hermina Medan, Jalan Ampera II, Sei Sikambing C II, Medan Helvetia, Kota Medan, Sumatera Utara, 20123, Indonesia",
+     "phone": null,
+     "lat": 3.5952606,
+     "lng": 98.6281374
+    },
+    {
+     "name": "RSJ Bina Atma",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Santa Elisabeth",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "Rumah Sakit Santa Elisabeth Medan, Jalan Slamet Riyadi, Jati, Medan Maimun, Kota Medan, Sumatera Utara, 20152, Indonesia",
+     "phone": null,
+     "lat": 3.574919,
+     "lng": 98.6766603
+    },
+    {
+     "name": "RS Universitas Sumatera Utara",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS Universitas Sumatera Utara, Jalan Dokter Mansyur, Merdeka, Medan Baru, Kota Medan, Sumatera Utara, 20154, Indonesia",
+     "phone": null,
+     "lat": 3.5680016,
+     "lng": 98.6575291
+    }
+   ]
+  },
+  {
+   "slug": "pematang-siantar",
+   "name": "Pematang Siantar",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/pematang-siantar/",
+   "lat": 2.9588631,
+   "lng": 99.0653646,
+   "services": []
+  },
+  {
+   "slug": "tebing-tinggi",
+   "name": "Tebing Tinggi",
+   "province": "",
+   "psychologists": 2,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/tebing-tinggi/",
+   "lat": 3.3273686,
+   "lng": 99.1623025,
+   "services": []
+  },
+  {
+   "slug": "sijunjung",
+   "name": "Sijunjung",
+   "province": "",
+   "psychologists": 2,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/sijunjung/",
+   "lat": -0.6513131,
+   "lng": 101.070761,
+   "services": []
+  },
+  {
+   "slug": "tanah-datar",
+   "name": "Tanah Datar",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/tanah-datar/",
+   "lat": -0.468996,
+   "lng": 100.6361603,
+   "services": []
+  },
+  {
+   "slug": "bukittinggi",
+   "name": "Bukittinggi",
+   "province": "",
+   "psychologists": 2,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/bukittinggi/",
+   "lat": -0.3051954,
+   "lng": 100.3694921,
+   "services": [
+    {
+     "name": "RSUD dr. Achmad Mochtar",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/S9KtWEHEtmPfFqS68",
+     "address": "RSUD Dr. Achmad Mochtar, Jalan Dr. A. Rivai, Tembok, Puhun Tembok, Bukittinggi, Sumatera Barat, 26136, Indonesia",
+     "phone": null,
+     "lat": -0.2996482,
+     "lng": 100.3657715
+    }
+   ]
+  },
+  {
+   "slug": "padang",
+   "name": "Padang",
+   "province": "",
+   "psychologists": 10,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/padang/",
+   "lat": -0.9247587,
+   "lng": 100.3632561,
+   "services": [
+    {
+     "name": "RSJ Prof. HB. Saanin",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/H99hd1mcXHcQVcet6",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSUP dr. M. Djamil",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/oBBEkYBaE7u1m4oF6",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSUD Padang Panjang",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/8B82QHDMrFaYu1et5",
+     "address": "RSUD Padang Panjang, Jalan By Pass Padang Panjang, Komplek Amanah, Ganting, Padang Panjang Timur, Padang Panjang, X Koto, Tanah Datar, Sumatera Barat, 27111, Indonesia",
+     "phone": null,
+     "lat": -0.4603519,
+     "lng": 100.4185215
+    },
+    {
+     "name": "RSIA Cicik",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RSIA CICIK, Jalan Dokter Soetomo, Kubu Marapalam, Padang, Sumatera Barat, 25126, Indonesia",
+     "phone": null,
+     "lat": -0.9500541,
+     "lng": 100.385834
+    }
+   ]
+  },
+  {
+   "slug": "payakumbuh",
+   "name": "Payakumbuh",
+   "province": "",
+   "psychologists": 2,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/payakumbuh/",
+   "lat": -0.2242687,
+   "lng": 100.6319419,
+   "services": []
+  },
+  {
+   "slug": "indragiri-hulu",
+   "name": "Indragiri Hulu",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/indragiri-hulu/",
+   "lat": -0.4978978,
+   "lng": 102.3008136,
+   "services": []
+  },
+  {
+   "slug": "kampar",
+   "name": "Kampar",
+   "province": "",
+   "psychologists": 3,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/kampar/",
+   "lat": 0.3199733,
+   "lng": 101.0617123,
+   "services": []
+  },
+  {
+   "slug": "kepulauan-meranti",
+   "name": "Kepulauan Meranti",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/kepulauan-meranti/",
+   "lat": 1.0613049,
+   "lng": 102.7018829,
+   "services": []
+  },
+  {
+   "slug": "d-u-m-a-i",
+   "name": "D U M A I",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/d-u-m-a-i/",
+   "lat": -2.4833826,
+   "lng": 117.8902853,
+   "services": []
+  },
+  {
+   "slug": "pekanbaru",
+   "name": "Pekanbaru",
+   "province": "",
+   "psychologists": 24,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/pekanbaru/",
+   "lat": 0.5262455,
+   "lng": 101.4515727,
+   "services": [
+    {
+     "name": "RSUD Petala Bumi",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/hx4uweTPZz2hUQ1X9",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Jiwa Tampan",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/auydkvMcCASGu7NB9",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Awal Bros A. Yani",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Eka Hospital",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Santa Maria",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS Santa Maria, Jalan Ahmad Yani, Pulau Karomah, Pekanbaru, Sukajadi, Riau, 28127, Indonesia",
+     "phone": null,
+     "lat": 0.5273236,
+     "lng": 101.4419106
+    },
+    {
+     "name": "RS Prima",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS Prima Pekanbaru, Jalan Rajawali Sakti, Rajawali Residence, Delima, Binawidya, Pekanbaru, Payung Sekaki, Riau, 28111, Indonesia",
+     "phone": null,
+     "lat": 0.4966601,
+     "lng": 101.4003114
+    }
+   ]
+  },
+  {
+   "slug": "batang-hari",
+   "name": "Batang Hari",
+   "province": "",
+   "psychologists": 2,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/batang-hari/",
+   "lat": -1.3837137,
+   "lng": 102.4331438,
+   "services": [
+    {
+     "name": "RSUD H. Adoel Madjid Batoe",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/dskXEe2sPvqhiYuw6",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "bungo",
+   "name": "Bungo",
+   "province": "",
+   "psychologists": 2,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/bungo/",
+   "lat": -1.5161123,
+   "lng": 101.9847534,
+   "services": []
+  },
+  {
+   "slug": "tanjung-jabung-barat",
+   "name": "Tanjung Jabung Barat",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/tanjung-jabung-barat/",
+   "lat": -1.0490699,
+   "lng": 103.1097116,
+   "services": []
+  },
+  {
+   "slug": "tanjung-jabung-timur",
+   "name": "Tanjung Jabung Timur",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/tanjung-jabung-timur/",
+   "lat": -1.209687,
+   "lng": 104.2198576,
+   "services": []
+  },
+  {
+   "slug": "tebo",
+   "name": "Tebo",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/tebo/",
+   "lat": -1.3878363,
+   "lng": 102.4174177,
+   "services": []
+  },
+  {
+   "slug": "jambi",
+   "name": "Jambi",
+   "province": "",
+   "psychologists": 10,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/jambi/",
+   "lat": -1.7069965,
+   "lng": 102.7140041,
+   "services": [
+    {
+     "name": "RSUD Raden Mattaher",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/uA4kbGeKTX6bCDrw9",
+     "address": "RSUD Raden Mattaher Jambi, 31, Jalan RM Noer Atmadibrata, Telanaipura, Jambi, 36361, Indonesia",
+     "phone": null,
+     "lat": -1.602807,
+     "lng": 103.5793262
+    },
+    {
+     "name": "RS Siloam Jambi",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Sungai Kambang Jambi",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSJD Jambi",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "sungai-penuh",
+   "name": "Sungai Penuh",
+   "province": "",
+   "psychologists": 2,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/sungai-penuh/",
+   "lat": -2.0706799,
+   "lng": 101.3961054,
+   "services": []
+  },
+  {
+   "slug": "lahat",
+   "name": "Lahat",
+   "province": "",
+   "psychologists": 3,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/lahat/",
+   "lat": -3.7853859,
+   "lng": 103.5392171,
+   "services": []
+  },
+  {
+   "slug": "muara-enim",
+   "name": "Muara Enim",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/muara-enim/",
+   "lat": -3.8467067,
+   "lng": 103.9615719,
+   "services": [
+    {
+     "name": "RSUD dr. H. Mohamad Rabain",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/SvAExgpwVKHLoiY66",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "musi-banyuasin",
+   "name": "Musi Banyuasin",
+   "province": "",
+   "psychologists": 2,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/musi-banyuasin/",
+   "lat": -2.490934,
+   "lng": 103.7048186,
+   "services": []
+  },
+  {
+   "slug": "ogan-komering-ulu",
+   "name": "Ogan Komering Ulu",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/ogan-komering-ulu/",
+   "lat": -4.1101012,
+   "lng": 104.0082838,
+   "services": [
+    {
+     "name": "RS dr. Ibnu Sutowo Baturaja",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/YRpomE8B1Msn9S556",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "lubuklinggau",
+   "name": "Lubuklinggau",
+   "province": "",
+   "psychologists": 3,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/lubuklinggau/",
+   "lat": -3.2916967,
+   "lng": 102.8701865,
+   "services": [
+    {
+     "name": "RS dr Sobirin",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "pagar-alam",
+   "name": "Pagar Alam",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/pagar-alam/",
+   "lat": -4.0212202,
+   "lng": 103.2516784,
+   "services": []
+  },
+  {
+   "slug": "palembang",
+   "name": "Palembang",
+   "province": "",
+   "psychologists": 20,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/palembang/",
+   "lat": -2.9888243,
+   "lng": 104.7568507,
+   "services": [
+    {
+     "name": "RS dr. Ernaldi Bahar",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/qG4TGvwNAkzTqc2C7",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSUD Palembang Bari",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/KFzhVunKscgCWyFc8",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSUP dr. Mohammad Hoesin",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/QmrfciW3Xi9C17Gu6",
+     "address": "RSUP Dr. Mohammad Hoesin Palembang, Jalan Rawa Jaya, Kemuning, Palembang, Sumatera Selatan, 30128, Indonesia",
+     "phone": null,
+     "lat": -2.9662628,
+     "lng": 104.7498217
+    },
+    {
+     "name": "RSI Siti Khadijah Palembang",
+     "kind": "lainnya",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSIA Hermina Palembang",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSU Bunda Palembang",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RSU Bunda, Jalan Demang Lebar Daun, Ilir Barat I, Palembang, Sumatera Selatan, 30137, Indonesia",
+     "phone": null,
+     "lat": -2.9679889,
+     "lng": 104.734392
+    },
+    {
+     "name": "RS Siloam Sriwijaya",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS Siloam Sriwijaya, Jalan POM IX, Ilir Barat I, Palembang, Sumatera Selatan, 30121, Indonesia",
+     "phone": "+627115229100",
+     "lat": -2.9776129,
+     "lng": 104.7422702
+    },
+    {
+     "name": "RS RK Charitas",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS RK. Charitas, Jalan Kapten A. Rivai, Ilir Timur I, Palembang, Sumatera Selatan, 30113, Indonesia",
+     "phone": null,
+     "lat": -2.9759693,
+     "lng": 104.7528599
+    }
+   ]
+  },
+  {
+   "slug": "prabumulih",
+   "name": "Prabumulih",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/prabumulih/",
+   "lat": -3.4382688,
+   "lng": 104.2310181,
+   "services": []
+  },
+  {
+   "slug": "bengkulu-selatan",
+   "name": "Bengkulu Selatan",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/bengkulu-selatan/",
+   "lat": -4.3589877,
+   "lng": 103.0020389,
+   "services": []
+  },
+  {
+   "slug": "seluma",
+   "name": "Seluma",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/seluma/",
+   "lat": -4.0768265,
+   "lng": 102.6717867,
+   "services": []
+  },
+  {
+   "slug": "bengkulu",
+   "name": "Bengkulu",
+   "province": "",
+   "psychologists": 10,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/bengkulu/",
+   "lat": -4.0035183,
+   "lng": 101.8393474,
+   "services": [
+    {
+     "name": "RSKJ Soeprapto",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://g.page/rskj_bkl?share",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Tiara Sella",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "lampung-tengah",
+   "name": "Lampung Tengah",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/lampung-tengah/",
+   "lat": -4.8728473,
+   "lng": 105.3260129,
+   "services": []
+  },
+  {
+   "slug": "tulang-bawang-barat",
+   "name": "Tulang Bawang Barat",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/tulang-bawang-barat/",
+   "lat": -4.4323025,
+   "lng": 105.1424734,
+   "services": []
+  },
+  {
+   "slug": "bandar-lampung",
+   "name": "Bandar Lampung",
+   "province": "",
+   "psychologists": 16,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/bandar-lampung/",
+   "lat": -5.4293858,
+   "lng": 105.2626169,
+   "services": [
+    {
+     "name": "RSJ Provinsi Lampung",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/kPYNGK17m2p5qrAz8",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSUD dr. H. Abdul Moeloek",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/Tc8U2FcuEr6fPBHF6",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "metro",
+   "name": "Metro",
+   "province": "",
+   "psychologists": 3,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/metro/",
+   "lat": -5.1147017,
+   "lng": 105.3081646,
+   "services": []
+  },
+  {
+   "slug": "bangka",
+   "name": "Bangka",
+   "province": "",
+   "psychologists": 13,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/bangka/",
+   "lat": -2.3081245,
+   "lng": 106.0281521,
+   "services": [
+    {
+     "name": "RSJD Kepulauan Bangka Belitung",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/MURrFVKa5urhUQyeA",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSUD Syarifah Ambami Rato Ebu",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/Lypn6Hg2dC47aAWX8",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "bangka-selatan",
+   "name": "Bangka Selatan",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/bangka-selatan/",
+   "lat": -2.7768975,
+   "lng": 106.2939584,
+   "services": []
+  },
+  {
+   "slug": "bangka-tengah",
+   "name": "Bangka Tengah",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/bangka-tengah/",
+   "lat": -2.4305155,
+   "lng": 106.1001553,
+   "services": []
+  },
+  {
+   "slug": "belitung",
+   "name": "Belitung",
+   "province": "",
+   "psychologists": 4,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/belitung/",
+   "lat": -2.8842812,
+   "lng": 107.6631596,
+   "services": []
+  },
+  {
+   "slug": "belitung-timur",
+   "name": "Belitung Timur",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/belitung-timur/",
+   "lat": -2.9164574,
+   "lng": 108.0037218,
+   "services": []
+  },
+  {
+   "slug": "pangkal-pinang",
+   "name": "Pangkal Pinang",
+   "province": "",
+   "psychologists": 5,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/pangkal-pinang/",
+   "lat": -2.1206733,
+   "lng": 106.1134604,
+   "services": []
+  },
+  {
+   "slug": "bintan",
+   "name": "Bintan",
+   "province": "",
+   "psychologists": 2,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/bintan/",
+   "lat": 1.0196577,
+   "lng": 104.5698189,
+   "services": [
+    {
+     "name": "RSUD Bintan",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/gz2EGcopZWGekZok9",
+     "address": "RSUD Kabupaten Bintan, Jalan Kesehatan, Kp. Jati, Kijang, Bintan, Kepulauan Riau, 29151, Indonesia",
+     "phone": "+62771-463512",
+     "lat": 0.8473273,
+     "lng": 104.6040672
+    }
+   ]
+  },
+  {
+   "slug": "karimun",
+   "name": "Karimun",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/karimun/",
+   "lat": 0.7653871,
+   "lng": 103.4287445,
+   "services": []
+  },
+  {
+   "slug": "batam",
+   "name": "Batam",
+   "province": "",
+   "psychologists": 9,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/batam/",
+   "lat": 1.1030815,
+   "lng": 104.0383696,
+   "services": [
+    {
+     "name": "RS Awal Bros",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS Awal Bros, Perumahan Cendana, Belian, Batam Kota, Batam, Kepulauan Riau, 29464, Indonesia",
+     "phone": null,
+     "lat": 1.1072844,
+     "lng": 104.0896538
+    }
+   ]
+  },
+  {
+   "slug": "tanjung-pinang",
+   "name": "Tanjung Pinang",
+   "province": "",
+   "psychologists": 10,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/tanjung-pinang/",
+   "lat": 0.9236915,
+   "lng": 104.446094,
+   "services": [
+    {
+     "name": "RSUD Raja Ahmad Thabib",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/PSiWDZiTmWpePQzN7",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "jakarta-barat",
+   "name": "Jakarta Barat",
+   "province": "",
+   "psychologists": 29,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/jakarta-barat/",
+   "lat": -6.161569,
+   "lng": 106.7438905,
+   "services": [
+    {
+     "name": "RS Pelni",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/nT1LdSHTq5Jm3XHn9",
+     "address": "RS Pelni, Jalan Aipda Karel Satsuit Tubun, RW 01, Slipi, Palmerah, Jakarta Barat, Daerah Khusus Ibukota Jakarta, 10260, Indonesia",
+     "phone": null,
+     "lat": -6.1930317,
+     "lng": 106.80542
+    },
+    {
+     "name": "RSJ Dr. Soeharto Heerdjan",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://g.page/rsjsh?share",
+     "address": "RSJ Dr Soeharto Heerdjan, Jalan Profesor Dokter Latumeten, RW 04, Jelambar, Grogol Petamburan, Jakarta Barat, Daerah Khusus Ibukota Jakarta, 11450, Indonesia",
+     "phone": null,
+     "lat": -6.162636,
+     "lng": 106.78956
+    },
+    {
+     "name": "Puskesmas Taman Sari",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/DWRcYVz7cCTFNqbaA",
+     "address": "Puskesmas Kecamatan Taman Sari, Jalan Glodok Plaza, RW 06, Mangga Besar, Taman Sari, Jakarta Barat, Daerah Khusus Ibukota Jakarta, 11120, Indonesia",
+     "phone": null,
+     "lat": -6.1432024,
+     "lng": 106.8172143
+    },
+    {
+     "name": "Puskesmas Kembangan",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/iaMeXJ8A3zyBkxKq7",
+     "address": "Puskesmas Kembangan Selatan, Jalan Gang Family, RW 01, Kembangan Selatan, Kembangan, Jakarta Barat, Daerah Khusus Ibukota Jakarta, 15211, Indonesia",
+     "phone": null,
+     "lat": -6.1898007,
+     "lng": 106.7236473
+    },
+    {
+     "name": "Puskesmas Palmerah",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/z9q87oGohqxctAZT9",
+     "address": "Puskesmas Kecamatan Palmerah, Jalan Palmerah Barat, RW 14, Palmerah, Jakarta Barat, Daerah Khusus Ibukota Jakarta, 11540, Indonesia",
+     "phone": null,
+     "lat": -6.208101,
+     "lng": 106.7888911
+    },
+    {
+     "name": "RS Anak dan Bunda Harapan Kita",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/We4SheFqt9s3TjHM6",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Kanker Dharmais",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/ct55BjXcvUXXftUB7",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "Royal Taruma Hospital",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "Rumah Sakit Royal Taruma, Jalan Daan Mogot, RW 01, Tanjung Duren Utara, Grogol Petamburan, Jakarta Barat, Daerah Khusus Ibukota Jakarta, 11450, Indonesia",
+     "phone": null,
+     "lat": -6.1668116,
+     "lng": 106.7854227
+    }
+   ]
+  },
+  {
+   "slug": "jakarta-pusat",
+   "name": "Jakarta Pusat",
+   "province": "",
+   "psychologists": 19,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/jakarta-pusat/",
+   "lat": -6.1823399,
+   "lng": 106.8428715,
+   "services": [
+    {
+     "name": "RSUPN Dr. Cipto Mangunkusumo",
+     "kind": "lainnya",
+     "mapsUrl": "https://goo.gl/maps/hTWgjGtn2pksgCQq6",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Saint Carolus",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/tkcoRCJckHAm5rq57",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSUD Tarakan",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/JBAhTjXEUdoWS6Mt5",
+     "address": "RSUD Tarakan, 7, Jalan Raden Ismail, RW 04, Cideng, Gambir, Jakarta Pusat, Daerah Khusus Ibukota Jakarta, 10150, Indonesia",
+     "phone": "+62 21 3503 003",
+     "lat": -6.1715755,
+     "lng": 106.8103367
+    },
+    {
+     "name": "Puskesmas Kemayoran",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/Pt8QXb7jguWthP2K9",
+     "address": "Puskesmas Kecamatan Kemayoran, Jalan Sumur Batu Raya, RW 01, Sumur Batu, Kemayoran, Jakarta Pusat, Daerah Khusus Ibukota Jakarta, 10640, Indonesia",
+     "phone": null,
+     "lat": -6.1635289,
+     "lng": 106.8655059
+    },
+    {
+     "name": "Puskesmas Johar Baru",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/2FT4ebF5xqDKTs7CA",
+     "address": "Puskesmas Kelurahan Galur, Rawa Tengah IX, RW 06, Galur, Johar Baru, Jakarta Pusat, Daerah Khusus Ibukota Jakarta, 10550, Indonesia",
+     "phone": null,
+     "lat": -6.1775825,
+     "lng": 106.8568922
+    },
+    {
+     "name": "Puskesmas Tanah Abang",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/zESgSrMa7rfbFrGdA",
+     "address": "Puskesmas Tanah Abang, Jalan PAM Baru II, RW 06, Bendungan Hilir, Tanah Abang, Jakarta Pusat, Daerah Khusus Ibukota Jakarta, 10210, Indonesia",
+     "phone": null,
+     "lat": -6.2021521,
+     "lng": 106.8106761
+    },
+    {
+     "name": "Puskesmas Gambir",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/SwxEd6PSYf5AgQyK6",
+     "address": "Puskesmas Kecamatan Gambir, Jalan Tanah Abang I, RW 08, Petojo Selatan, Gambir, Jakarta Pusat, Daerah Khusus Ibukota Jakarta, 10160, Indonesia",
+     "phone": null,
+     "lat": -6.1708873,
+     "lng": 106.8192342
+    },
+    {
+     "name": "RSPAD Gatot Soebroto",
+     "kind": "lainnya",
+     "mapsUrl": null,
+     "address": "RSPAD Gatot Soebroto, 24, Jalan Abdulrahman Saleh Raya, RW 05, Senen, Jakarta Pusat, Daerah Khusus Ibukota Jakarta, 10410, Indonesia",
+     "phone": "+62 21 3441008;+62 21 3840702",
+     "lat": -6.1767288,
+     "lng": 106.8368782
+    },
+    {
+     "name": "RS Mitra Keluarga Kemayoran",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS MITRA KELUARGA KEMAYORAN, Jalan Sunter Kemayoran, RW 11, Kebon Kosong, Kemayoran, Jakarta Pusat, Daerah Khusus Ibukota Jakarta, 10630, Indonesia",
+     "phone": null,
+     "lat": -6.1521122,
+     "lng": 106.8585957
+    },
+    {
+     "name": "RS Husada",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS HUSADA, Jalan Mangga Besar Raya, RW 01, Mangga Dua Selatan, Sawah Besar, Jakarta Pusat, Daerah Khusus Ibukota Jakarta, 10740, Indonesia",
+     "phone": null,
+     "lat": -6.1474995,
+     "lng": 106.829499
+    }
+   ]
+  },
+  {
+   "slug": "jakarta-selatan",
+   "name": "Jakarta Selatan",
+   "province": "",
+   "psychologists": 35,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/jakarta-selatan/",
+   "lat": -6.2838694,
+   "lng": 106.8048297,
+   "services": [
+    {
+     "name": "RSUD Pasar Minggu",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/c6wGqepXUDFAZcG88",
+     "address": "RSUD Pasar Minggu, Jalan Tahi Bonar Simatupang, RW 04, Ragunan, Pasar Minggu, Jakarta Selatan, Daerah Khusus Ibukota Jakarta, 12610, Indonesia",
+     "phone": null,
+     "lat": -6.2935479,
+     "lng": 106.8208853
+    },
+    {
+     "name": "RSUP Fatmawati",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/c9j2PAo9jQbwXQXF6",
+     "address": "RSUP Fatmawati, Jalan Lingkar RSUP Fatmawati, RW 09, Cilandak Barat, Cilandak, Jakarta Selatan, Daerah Khusus Ibukota Jakarta, 12430, Indonesia",
+     "phone": null,
+     "lat": -6.2950564,
+     "lng": 106.7964535
+    },
+    {
+     "name": "Puskesmas Mampang Prapatan",
+     "kind": "puskesmas",
+     "mapsUrl": "https://g.page/PuskesmasMampang?share",
+     "address": "Puskesmas Mampang Prapatan, Jalan Tegal Parang Utara I, RW 04, Mampang Prapatan, Jakarta Selatan, Daerah Khusus Ibukota Jakarta, 12790, Indonesia",
+     "phone": null,
+     "lat": -6.2449001,
+     "lng": 106.8348118
+    },
+    {
+     "name": "Puskesmas Pancoran",
+     "kind": "puskesmas",
+     "mapsUrl": "https://g.page/puskesmas-pancoran?share",
+     "address": "Puskesmas Kecamatan Pancoran II, Jalan Potlot II, RW 06, Duren Tiga, Pancoran, Jakarta Selatan, Daerah Khusus Ibukota Jakarta, 12760, Indonesia",
+     "phone": null,
+     "lat": -6.2549117,
+     "lng": 106.8395564
+    },
+    {
+     "name": "Puskesmas Kebayoran Baru",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/f3R8A7zGPzmLsDJ29",
+     "address": "Puskesmas Kebayoran Baru, Jalan Iskandarsyah Raya, Blok O, Melawai, Kebayoran Baru, Jakarta Selatan, Daerah Khusus Ibukota Jakarta, 12160, Indonesia",
+     "phone": null,
+     "lat": -6.2472673,
+     "lng": 106.805749
+    },
+    {
+     "name": "Puskesmas Kebayoran Lama",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/HdveFJsd97nDWS979",
+     "address": "Jalan Puskesmas, RW 12, Kebayoran Lama Selatan, Kebayoran Lama, Jakarta Selatan, Daerah Khusus Ibukota Jakarta, 12240, Indonesia",
+     "phone": null,
+     "lat": -6.2502705,
+     "lng": 106.7854816
+    },
+    {
+     "name": "Puskesmas Tebet",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/bGH2TTZWXQ1YHt3E9",
+     "address": "Puskesmas Kecamatan Tebet, Jalan Tebet Timur II, RW 05, Tebet Timur, Tebet, Jakarta Selatan, Daerah Khusus Ibukota Jakarta, 12820, Indonesia",
+     "phone": "+62 21 8350 632",
+     "lat": -6.2354291,
+     "lng": 106.8567566
+    },
+    {
+     "name": "Puskesmas Cilandak",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/DvLh1U1bf4mLbmo88",
+     "address": "Puskesmas Cilandak, Jalan Kelurahan, RW 07, Pondok Labu, Cilandak, Jakarta Selatan, Daerah Khusus Ibukota Jakarta, 12450, Indonesia",
+     "phone": null,
+     "lat": -6.3067219,
+     "lng": 106.7932374
+    },
+    {
+     "name": "RSUD Jagakarsa",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/e8CfDskur2F4MFn37",
+     "address": "RSUD JAGAKARSA, Jalan Mohammad Kahfi I, RW 06, Jagakarsa, Jakarta Selatan, Daerah Khusus Ibukota Jakarta, 12620, Indonesia",
+     "phone": null,
+     "lat": -6.3161758,
+     "lng": 106.8113627
+    },
+    {
+     "name": "RS dr. Suyoto",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS Dr Suyoto, Jalan RC. Veteran, RW 03, Bintaro, Pesanggrahan, Jakarta Selatan, Daerah Khusus Ibukota Jakarta, 12330, Indonesia",
+     "phone": null,
+     "lat": -6.267779,
+     "lng": 106.76599
+    },
+    {
+     "name": "Mayapada Hospital",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "Mayapada Hospital, Jalan Lebak Bulus V, RW 04, Cilandak Barat, Cilandak, Jakarta Selatan, Daerah Khusus Ibukota Jakarta, 12450, Indonesia",
+     "phone": null,
+     "lat": -6.2980957,
+     "lng": 106.786078
+    },
+    {
+     "name": "RSIA Brawijaya Duren Tiga",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "Rumah Sakit Gandaria",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "Rumah Sakit Gandaria, Jalan Gandaria Tengah II, RW 01, Kramat Pela, Kebayoran Baru, Jakarta Selatan, Daerah Khusus Ibukota Jakarta, 12120, Indonesia",
+     "phone": null,
+     "lat": -6.2439209,
+     "lng": 106.7907449
+    },
+    {
+     "name": "RS Mayapada",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS Mayapada Kuningan, Jalan Haji Cokong, RW 05, Karet Kuningan, Setiabudi, Jakarta Selatan, Daerah Khusus Ibukota Jakarta, 12920, Indonesia",
+     "phone": null,
+     "lat": -6.2185397,
+     "lng": 106.8318996
+    },
+    {
+     "name": "RSIA Kemang Medical Care",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "jakarta-timur",
+   "name": "Jakarta Timur",
+   "province": "",
+   "psychologists": 25,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/jakarta-timur/",
+   "lat": -6.2628908,
+   "lng": 106.8822289,
+   "services": [
+    {
+     "name": "RSKD Duren Sawit",
+     "kind": "lainnya",
+     "mapsUrl": "https://goo.gl/maps/cyVxwGKpVDEhcjgq6",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSUP Persahabatan",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/1sDwgNEHjRCdLFfc9",
+     "address": "RSUP Persahabatan, Jalan Wisma Jaya, RW 13, Pisangan Timur, Pulo Gadung, Jakarta Timur, Daerah Khusus Ibukota Jakarta, 13220, Indonesia",
+     "phone": null,
+     "lat": -6.2026878,
+     "lng": 106.8847484
+    },
+    {
+     "name": "RSUD Budhi Asih",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://g.page/RSBA200?share",
+     "address": "RSUD BUDHI ASIH, Jalan Taman Harapan, RW 03, Cawang, Kramat Jati, Jakarta Timur, Daerah Khusus Ibukota Jakarta, 13640, Indonesia",
+     "phone": null,
+     "lat": -6.2560273,
+     "lng": 106.862978
+    },
+    {
+     "name": "Puskesmas Pasar Rebo",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/LaNmrUotCC4PcBYA9",
+     "address": "Puskesmas Pasar Rebo, Jalan Kalisari, RW 01, Pekayon, Pasar Rebo, Jakarta Timur, Daerah Khusus Ibukota Jakarta, 13790, Indonesia",
+     "phone": null,
+     "lat": -6.3390608,
+     "lng": 106.861475
+    },
+    {
+     "name": "Puskesmas Kramat Jati",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/McLKpCecfA3Bk3qZ9",
+     "address": "Puskesmas Kramat Jati, Depan Puskesmas, RW 10, Kramat Jati, Jakarta Timur, Daerah Khusus Ibukota Jakarta, 13570, Indonesia",
+     "phone": null,
+     "lat": -6.2779106,
+     "lng": 106.8719706
+    },
+    {
+     "name": "Puskesmas Duren Sawit",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/v6w4YQux93xzLipP8",
+     "address": "Puskesmas Duren Sawit, Jalan Duren Sawit Baru, RW 01, Duren Sawit, Jakarta Timur, Daerah Khusus Ibukota Jakarta, 13450, Indonesia",
+     "phone": null,
+     "lat": -6.2308913,
+     "lng": 106.9149787
+    },
+    {
+     "name": "Puskesmas Matraman",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/Tyg3pXLnGX2MD5vS6",
+     "address": "Puskesmas Kecamatan Matraman, 2A, Jalan Pisangan Baru Timur, RW 09, Pisangan Baru, Matraman, Jakarta Timur, Daerah Khusus Ibukota Jakarta, 13110, Indonesia",
+     "phone": "+62 21 21011622",
+     "lat": -6.2142522,
+     "lng": 106.8723886
+    },
+    {
+     "name": "Puskesmas Ciracas",
+     "kind": "puskesmas",
+     "mapsUrl": "https://g.page/PKMCiracas?share",
+     "address": "Puskesmas Kecamatan Ciracas, Jalan Haji Baping, RW 06, Susukan, Ciracas, Jakarta Timur, Daerah Khusus Ibukota Jakarta, 13740, Indonesia",
+     "phone": null,
+     "lat": -6.3111502,
+     "lng": 106.8738867
+    },
+    {
+     "name": "RS Pusat Otak Nasional",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/D3ScHzW7WpTnLFFZ7",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSUD Pasar Rebo",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/TjYqYrdT1Zz1qSY57",
+     "address": "RSUD Pasar Rebo, Gang Prayitno, RW 02, Gedong, Pasar Rebo, Jakarta Timur, Daerah Khusus Ibukota Jakarta, 13670, Indonesia",
+     "phone": null,
+     "lat": -6.3036469,
+     "lng": 106.8621963
+    },
+    {
+     "name": "RS R. Said Sukanto",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSAU dr Esnawan Antariksa",
+     "kind": "lainnya",
+     "mapsUrl": null,
+     "address": "RSAU DR. ESNAWAN ANTARIKSA, Rajawali Timur, RW 11, Halim Perdana Kusuma, Makasar, Jakarta Timur, Daerah Khusus Ibukota Jakarta, 13620, Indonesia",
+     "phone": null,
+     "lat": -6.2573733,
+     "lng": 106.8918558
+    },
+    {
+     "name": "RSIA Bunda Aliyah",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RSIA Bunda Aliyah, 100, Jalan Pahlawan Revolusi, RW 03, Pondok Bambu, Duren Sawit, Jakarta Timur, Daerah Khusus Ibukota Jakarta, 13430, Indonesia",
+     "phone": "+62 21 86602525",
+     "lat": -6.2332883,
+     "lng": 106.8974541
+    },
+    {
+     "name": "RS Columbia Asia Pulomas",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "jakarta-utara",
+   "name": "Jakarta Utara",
+   "province": "",
+   "psychologists": 8,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/jakarta-utara/",
+   "lat": -6.1351965,
+   "lng": 106.893488,
+   "services": [
+    {
+     "name": "RS Hermina Podomoro",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://g.page/rumah-sakit-hermina-podomoro?share",
+     "address": "RS HERMINA PODOMORO, Jalan Danau Agung 2, RW 16, Sunter Agung, Tanjung Priok, Jakarta Utara, Daerah Khusus Ibukota Jakarta, 14350, Indonesia",
+     "phone": null,
+     "lat": -6.1455694,
+     "lng": 106.8613627
+    },
+    {
+     "name": "RS Pondok Indah Puri Indah",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://g.page/rspondokindahpuriindah?share",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Hermina Podomoro",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS HERMINA PODOMORO, Jalan Danau Agung 2, RW 16, Sunter Agung, Tanjung Priok, Jakarta Utara, Daerah Khusus Ibukota Jakarta, 14350, Indonesia",
+     "phone": null,
+     "lat": -6.1455694,
+     "lng": 106.8613627
+    }
+   ]
+  },
+  {
+   "slug": "bandung-barat",
+   "name": "Bandung Barat",
+   "province": "",
+   "psychologists": 2,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/bandung-barat/",
+   "lat": -6.897754,
+   "lng": 107.4124294,
+   "services": [
+    {
+     "name": "RSJ Provinsi Jawa Barat",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/3UG77sUjtm1dpETRA",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "bekasi",
+   "name": "Bekasi",
+   "province": "",
+   "psychologists": 22,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/bekasi/",
+   "lat": -6.2349858,
+   "lng": 106.9945444,
+   "services": [
+    {
+     "name": "RSUD Bekasi",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/GdcocXANNkGggBg97",
+     "address": "Gedung E RSUD Kota Bekasi, Jalan Mayor Oking, Villa Taman Kartini, Proyek, Margajaya, Bekasi, Jawa Barat, 17141, Indonesia",
+     "phone": null,
+     "lat": -6.2423362,
+     "lng": 107.002282
+    },
+    {
+     "name": "RS Ananda Bekasi",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS Ananda Tambun Selatan, Jalan Hm Embo, Perum. Jatimulya Bekasi, Jatimulya, Lambangsari, Kab Bekasi, Jawa Barat, 17168, Indonesia",
+     "phone": null,
+     "lat": -6.2714835,
+     "lng": 107.0262704
+    },
+    {
+     "name": "RS Hermina Grand Wisata",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Bella Bekasi",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS Bella Bekasi, 141, Margahayu, Bekasi Kaum, Villa Taman Kartini, Proyek, Margahayu, Bekasi, Jawa Barat, 17111, Indonesia",
+     "phone": null,
+     "lat": -6.2471625,
+     "lng": 107.0105409
+    }
+   ]
+  },
+  {
+   "slug": "bogor",
+   "name": "Bogor",
+   "province": "",
+   "psychologists": 30,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/bogor/",
+   "lat": -6.5963564,
+   "lng": 106.7973188,
+   "services": [
+    {
+     "name": "RS Dr. H. Marzoeki Mahdi",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/WEnGXn6bb8bsQ2J46",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Permata Jonggol",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS Permata Jonggol, Jalan Raya Cileungsi - Jonggol, Sukamanah, Jonggol, Bogor, Jawa Barat, 16830, Indonesia",
+     "phone": null,
+     "lat": -6.4383512,
+     "lng": 107.0535629
+    },
+    {
+     "name": "RS Azra Bogor",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS Azra, 219, Jalan Raya Pajajaran, Bantarjati, Bogor Utara, Bogor, Jawa Barat, 16153, Indonesia",
+     "phone": "+622518318456",
+     "lat": -6.5791788,
+     "lng": 106.8080928
+    },
+    {
+     "name": "RS Hermina Mekarsari",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Ummi Bogor",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS Ummi, 2, Jalan Empang, Empang, Bogor Selatan, Bogor, Jawa Barat, 16132, Indonesia",
+     "phone": null,
+     "lat": -6.6088559,
+     "lng": 106.7945951
+    }
+   ]
+  },
+  {
+   "slug": "ciamis",
+   "name": "Ciamis",
+   "province": "",
+   "psychologists": 3,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/ciamis/",
+   "lat": -7.3131593,
+   "lng": 108.4048938,
+   "services": []
+  },
+  {
+   "slug": "cianjur",
+   "name": "Cianjur",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/cianjur/",
+   "lat": -7.0539936,
+   "lng": 107.0692399,
+   "services": [
+    {
+     "name": "RSUD Cianjur",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/UPwXhWzsWPdsnzEDA",
+     "address": "RSUD Cianjur, 1, Jalan Pasirgede, Cianjur, Jawa Barat, 43215, Indonesia",
+     "phone": null,
+     "lat": -6.8095053,
+     "lng": 107.1403881
+    }
+   ]
+  },
+  {
+   "slug": "cirebon",
+   "name": "Cirebon",
+   "province": "",
+   "psychologists": 6,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/cirebon/",
+   "lat": -6.7137044,
+   "lng": 108.5608483,
+   "services": [
+    {
+     "name": "RSD Gunung Jati",
+     "kind": "lainnya",
+     "mapsUrl": "https://goo.gl/maps/qdVj7iTbXPD4A1Vd9",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Ciremai",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "Rumah Sakit Putera Bahagia, 114, Jalan Ciremai Raya, Larangan, Harjamukti, Cirebon, Jawa Barat, 45142, Indonesia",
+     "phone": "+62-0231-4990",
+     "lat": -6.7466815,
+     "lng": 108.5627662
+    }
+   ]
+  },
+  {
+   "slug": "garut",
+   "name": "Garut",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/garut/",
+   "lat": -7.2162774,
+   "lng": 107.9014912,
+   "services": []
+  },
+  {
+   "slug": "indramayu",
+   "name": "Indramayu",
+   "province": "",
+   "psychologists": 2,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/indramayu/",
+   "lat": -6.4418182,
+   "lng": 108.1764705,
+   "services": [
+    {
+     "name": "RS Bhayangkara Indramayu",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "karawang",
+   "name": "Karawang",
+   "province": "",
+   "psychologists": 6,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/karawang/",
+   "lat": -6.3021906,
+   "lng": 107.3046116,
+   "services": [
+    {
+     "name": "RSUD Karawang",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Sentra Medika Cikarang",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "kuningan",
+   "name": "Kuningan",
+   "province": "",
+   "psychologists": 2,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/kuningan/",
+   "lat": -6.9869841,
+   "lng": 108.5538158,
+   "services": []
+  },
+  {
+   "slug": "majalengka",
+   "name": "Majalengka",
+   "province": "",
+   "psychologists": 3,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/majalengka/",
+   "lat": -6.8073627,
+   "lng": 108.278786,
+   "services": []
+  },
+  {
+   "slug": "purwakarta",
+   "name": "Purwakarta",
+   "province": "",
+   "psychologists": 3,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/purwakarta/",
+   "lat": -6.5607313,
+   "lng": 107.4439799,
+   "services": []
+  },
+  {
+   "slug": "subang",
+   "name": "Subang",
+   "province": "",
+   "psychologists": 3,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/subang/",
+   "lat": -6.5689807,
+   "lng": 107.7587397,
+   "services": [
+    {
+     "name": "RSUD Subang",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/F1cbzgp3rT92jxKPA",
+     "address": "RSUD Kabupaten Subang, Jalan Brigjen Katamso, Dangdeur, Subang, Jawa Barat, 41231, Indonesia",
+     "phone": null,
+     "lat": -6.5573015,
+     "lng": 107.7471045
+    }
+   ]
+  },
+  {
+   "slug": "sukabumi",
+   "name": "Sukabumi",
+   "province": "",
+   "psychologists": 3,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/sukabumi/",
+   "lat": -7.0764508,
+   "lng": 106.7346608,
+   "services": [
+    {
+     "name": "RS Hermina Sukabumi",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS. Hermina Sukabumi, Jalan Letnan Jenderal Kosasih, Sukaraja, Sukabumi, Jawa Barat, 43116, Indonesia",
+     "phone": null,
+     "lat": -6.9177199,
+     "lng": 106.9614267
+    },
+    {
+     "name": "RS Asyifa",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "sumedang",
+   "name": "Sumedang",
+   "province": "",
+   "psychologists": 4,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/sumedang/",
+   "lat": -6.8597179,
+   "lng": 107.9207066,
+   "services": []
+  },
+  {
+   "slug": "bandung",
+   "name": "Bandung",
+   "province": "",
+   "psychologists": 38,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/bandung/",
+   "lat": -6.9218457,
+   "lng": 107.6070833,
+   "services": [
+    {
+     "name": "RSJ Provinsi Jawa Barat",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/3UG77sUjtm1dpETRA",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSUP Dr. Hasan Sadikin",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/DNRZWZFXEMLZ5RuR9",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSUD Al Ihsan",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/QofjX4hyoSQLzuSJA",
+     "address": "Simpang RSUD Al-Ihsan, Jalan Adipati Agung, Andir, Kabupaten Bandung, Jawa Barat, 40375, Indonesia",
+     "phone": null,
+     "lat": -7.0071824,
+     "lng": 107.6231872
+    },
+    {
+     "name": "RS Unggul Karsa Medika",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "Santosa Hospital Bandung Central",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Santo Borromeus",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "Rumah Sakit Santo Borromeus, Cisaranten Kidul, Gedebage, Kota Bandung, Jawa Barat, Indonesia",
+     "phone": null,
+     "lat": -6.9554721,
+     "lng": 107.7015739
+    },
+    {
+     "name": "RS Al Islam Bandung",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS Al Islam, Jalan Soekarno-Hatta, Margahayu Raya, Manjahlega, Rancasari, Kota Bandung, Jawa Barat, 40286, Indonesia",
+     "phone": null,
+     "lat": -6.9388706,
+     "lng": 107.6693348
+    },
+    {
+     "name": "RS Advent Bandung",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS Advent, Jalan Raden Adipati Aria Wiranatakusumah, Cipaganti, Coblong, Kota Bandung, Jawa Barat, 40131, Indonesia",
+     "phone": null,
+     "lat": -6.8916549,
+     "lng": 107.6025685
+    }
+   ]
+  },
+  {
+   "slug": "banjar",
+   "name": "Banjar",
+   "province": "",
+   "psychologists": 24,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/banjar/",
+   "lat": -3.3187496,
+   "lng": 114.5925828,
+   "services": [
+    {
+     "name": "RSJ Sambang Lihum",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/hCcRavku7k9QgzyR8",
+     "address": "Rumah Sakit Jiwa Sambang Lihum, Jalan Gubernur Syarkawi, Banjar, Kalimantan Selatan, 70723, Indonesia",
+     "phone": null,
+     "lat": -3.401567,
+     "lng": 114.7060939
+    },
+    {
+     "name": "RSUD Hj. Anna Lasmanah",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/X8LieT8iqfQgb1eF7",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSUD Sultan Suriansyah",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/6ZpuRzRpMa3ZqPuT8",
+     "address": "RSUD Sultan Suriansyah Banjarmasin, 4, Jalan Rantauan Darat, Kelayan Selatan, Banjarmasin Selatan, Banjarmasin, Kalimantan Selatan, 70234, Indonesia",
+     "phone": "+62 511 678 2000;+62 812 8866 6684",
+     "lat": -3.3328748,
+     "lng": 114.5850367
+    },
+    {
+     "name": "RSUD Idaman Banjarbaru",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/Kw2DqezhxmPJaCpJ6",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSUD H. Moch. Ansari Saleh",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/BYk7HSrH5pjLqXRY8",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSUD Ratu Zalecha",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/6HKPfZ98Z81pSb1G9",
+     "address": "RSUD Ratu Zalecha, Jalan Menteri Empat, Keraton, Banjar, Kalimantan Selatan, 70714, Indonesia",
+     "phone": "+62 511 4789449; +62 511 4789454",
+     "lat": -3.41884,
+     "lng": 114.8458261
+    },
+    {
+     "name": "RSUD Ulin Banjarmasin",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/SgpbdKbEtUbBytU88",
+     "address": "Rumah Sakit Umum Daerah Ulin, 43, Jalan Jenderal Achmad Yani, Sungai Baru, Banjarmasin Tengah, Banjarmasin, Kalimantan Selatan, 70233, Indonesia",
+     "phone": "+62 511 3252 180",
+     "lat": -3.322295,
+     "lng": 114.6007167
+    },
+    {
+     "name": "Ciputra Mitra Hospital",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS Umum Ciputra Mitra Hospital, Jalan Intan, Banjarmasin, Banjar, Kalimantan Selatan, 70654, Indonesia",
+     "phone": "+62 511 6743999",
+     "lat": -3.3613488,
+     "lng": 114.6299219
+    },
+    {
+     "name": "RSIA Mutiara Bunda",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "cimahi",
+   "name": "Cimahi",
+   "province": "",
+   "psychologists": 4,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/cimahi/",
+   "lat": -6.8731527,
+   "lng": 107.5423099,
+   "services": []
+  },
+  {
+   "slug": "depok",
+   "name": "Depok",
+   "province": "",
+   "psychologists": 25,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/depok/",
+   "lat": -6.40719,
+   "lng": 106.8158371,
+   "services": [
+    {
+     "name": "RS Puri Cinere",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Permata Depok",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS Permata Depok, 22, Jalan Sawangan Raya, Rangkapan Jaya, Pancoran Mas, Depok, Jawa Barat, 16511, Indonesia",
+     "phone": null,
+     "lat": -6.401663,
+     "lng": 106.7702671
+    },
+    {
+     "name": "RSIA Hermina Depok",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Mitra Keluarga Depok",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS Mitra Keluarga Depok, Jalan Raya Margonda, Depok, Pancoran Mas, Depok, Jawa Barat, 16431, Indonesia",
+     "phone": "+62 21 77210700",
+     "lat": -6.394554,
+     "lng": 106.8245046
+    },
+    {
+     "name": "RS Bunda",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "tasikmalaya",
+   "name": "Tasikmalaya",
+   "province": "",
+   "psychologists": 2,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/tasikmalaya/",
+   "lat": -7.3262484,
+   "lng": 108.2201154,
+   "services": []
+  },
+  {
+   "slug": "banjarnegara",
+   "name": "Banjarnegara",
+   "province": "",
+   "psychologists": 3,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/banjarnegara/",
+   "lat": -7.3558733,
+   "lng": 109.6600728,
+   "services": [
+    {
+     "name": "RSUD Hj. Anna Lasmanah",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/X8LieT8iqfQgb1eF7",
+     "address": "RSUD Hj. Anna Lasmanah Kolopaking, Jalan Panglima Besar Sudirman, Banjarnegara, Jawa Tengah, 53418, Indonesia",
+     "phone": null,
+     "lat": -7.3932213,
+     "lng": 109.6932363
+    }
+   ]
+  },
+  {
+   "slug": "banyumas",
+   "name": "Banyumas",
+   "province": "",
+   "psychologists": 10,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/banyumas/",
+   "lat": -7.4550716,
+   "lng": 109.1167465,
+   "services": [
+    {
+     "name": "RSUD Prof. Dr. Margono Soekarjo",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/svH6qhMqpGrA2NMA7",
+     "address": "RSUD Prof. Dr. Margono Soekarjo, 1, Jalan Dokter Gumbreg, Desa Pamijen Kecamatan Sokaraja, Sokaraja, Banyumas, Jawa Tengah, 53146, Indonesia",
+     "phone": null,
+     "lat": -7.4373037,
+     "lng": 109.2673241
+    },
+    {
+     "name": "RSUD Banyumas",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://g.page/rsudbanyumas?share",
+     "address": "RSUD Banyumas, 1, Jalan Pramuka, Banyumas, Jawa Tengah, 53192, Indonesia",
+     "phone": "+62 281 796031",
+     "lat": -7.5300051,
+     "lng": 109.2923802
+    },
+    {
+     "name": "RS Ananda",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Hermina Purwokerto",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/uFtz2iim6yozo8SB6",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "batang",
+   "name": "Batang",
+   "province": "",
+   "psychologists": 3,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/batang/",
+   "lat": -7.0323546,
+   "lng": 109.867953,
+   "services": [
+    {
+     "name": "RSUD H. Adoel Madjid Batoe",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/dskXEe2sPvqhiYuw6",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "blora",
+   "name": "Blora",
+   "province": "",
+   "psychologists": 2,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/blora/",
+   "lat": -7.110613,
+   "lng": 111.4204319,
+   "services": [
+    {
+     "name": "RSUD dr. R. Soetijono",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/BtCotZr9tfe5hU3h6",
+     "address": "RSUD dr R Soetijono Blora, Jalan Dokter Sutomo, Blora, Jawa Tengah, Indonesia",
+     "phone": null,
+     "lat": -6.9671155,
+     "lng": 111.4204914
+    }
+   ]
+  },
+  {
+   "slug": "boyolali",
+   "name": "Boyolali",
+   "province": "",
+   "psychologists": 5,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/boyolali/",
+   "lat": -7.3872118,
+   "lng": 110.7038691,
+   "services": [
+    {
+     "name": "RSUD Kota Surakarta",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/qxfx25Ehcuvy8BYA7",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSUD Simo",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/ZUmN7fm7AZFcZ9RY8",
+     "address": "RSUD SIMO KABUPATEN BOYOLALI, Jalan Singoprono Raya, Kleben, Walen, Boyolali, Jawa Tengah, 57376, Indonesia",
+     "phone": null,
+     "lat": -7.44954,
+     "lng": 110.6792775
+    }
+   ]
+  },
+  {
+   "slug": "brebes",
+   "name": "Brebes",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/brebes/",
+   "lat": -7.0520711,
+   "lng": 108.888136,
+   "services": []
+  },
+  {
+   "slug": "cilacap",
+   "name": "Cilacap",
+   "province": "",
+   "psychologists": 6,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/cilacap/",
+   "lat": -7.461671,
+   "lng": 108.8046146,
+   "services": [
+    {
+     "name": "RSUD Cilacap",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/Yv9kmLTc3WY6fG2C6",
+     "address": "RSUD Cilacap, Jalan Jenderal Gatot Subroto, RW 10 Kelurahan Sidanegara, Sidanegara, Kelurahan Sidanegara Kecamatan Cilacap, Cilacap, Jawa Tengah, 53223, Indonesia",
+     "phone": null,
+     "lat": -7.7173197,
+     "lng": 109.0158343
+    },
+    {
+     "name": "RS Pertamina Cilacap",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "grobogan",
+   "name": "Grobogan",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/grobogan/",
+   "lat": -7.0964605,
+   "lng": 110.8948834,
+   "services": []
+  },
+  {
+   "slug": "jepara",
+   "name": "Jepara",
+   "province": "",
+   "psychologists": 5,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/jepara/",
+   "lat": -6.5994983,
+   "lng": 110.7832207,
+   "services": [
+    {
+     "name": "RSUD Rehatta Kelet",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/mNKuJvxZFGSFzN526",
+     "address": "RSUD Rehatta Kelet, KM 33, Jl. Bangsri-Kelet, Sambungoyot, Bengko, Keling, Jepara, Jawa Tengah, 59454, Indonesia",
+     "phone": null,
+     "lat": -6.5021076,
+     "lng": 110.9075637
+    },
+    {
+     "name": "RSUD RA. Kartini",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/Lu5qQtETboH2TWCZ9",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "karanganyar",
+   "name": "Karanganyar",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/karanganyar/",
+   "lat": -7.6196965,
+   "lng": 111.0698003,
+   "services": [
+    {
+     "name": "RSUD Karanganyar",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/zysPLwgLDNdGTfpR6",
+     "address": "RSUD Karanganyar, Jalan Raden Patah IV, Kayangan, Karanganyar, Jawa Tengah, 57713, Indonesia",
+     "phone": null,
+     "lat": -7.5915777,
+     "lng": 110.9497566
+    }
+   ]
+  },
+  {
+   "slug": "kebumen",
+   "name": "Kebumen",
+   "province": "",
+   "psychologists": 2,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/kebumen/",
+   "lat": -7.6439744,
+   "lng": 109.6077921,
+   "services": []
+  },
+  {
+   "slug": "kendal",
+   "name": "Kendal",
+   "province": "",
+   "psychologists": 2,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/kendal/",
+   "lat": -7.0190965,
+   "lng": 110.1374757,
+   "services": []
+  },
+  {
+   "slug": "klaten",
+   "name": "Klaten",
+   "province": "",
+   "psychologists": 5,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/klaten/",
+   "lat": -7.6732387,
+   "lng": 110.6284785,
+   "services": [
+    {
+     "name": "RSJD Dr. RM Soedjarwadi",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://g.page/rsj-klaten?share",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "kudus",
+   "name": "Kudus",
+   "province": "",
+   "psychologists": 5,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/kudus/",
+   "lat": -6.7978494,
+   "lng": 110.8679109,
+   "services": [
+    {
+     "name": "RSUD dr. Loekmono Hadi",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/sNe11K2U9i56tvMM9",
+     "address": "RSUD dr. Loekmono Hadi Kudus, Jalan Jenderal Ahmad Yani, Cobowo, Kudus, Jawa Tengah, 59348, Indonesia",
+     "phone": null,
+     "lat": -6.8185566,
+     "lng": 110.836236
+    },
+    {
+     "name": "RS Mardi Rahayu",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS Mardi Rahayu, Jalan AKBP. R. Agil Kusumadya, Cobowo, Jatirejo, Kudus, Jawa Tengah, 59347, Indonesia",
+     "phone": null,
+     "lat": -6.8296229,
+     "lng": 110.8307904
+    },
+    {
+     "name": "RSI Sunan Kudus",
+     "kind": "lainnya",
+     "mapsUrl": null,
+     "address": "RSI Sunan Kudus, Jalan Raya Kudus - Kalinyamatan, Krajan, Mijen, Kudus, Jawa Tengah, 59332, Indonesia",
+     "phone": null,
+     "lat": -6.7981863,
+     "lng": 110.8148283
+    }
+   ]
+  },
+  {
+   "slug": "magelang",
+   "name": "Magelang",
+   "province": "",
+   "psychologists": 9,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/magelang/",
+   "lat": -7.5136144,
+   "lng": 110.2145133,
+   "services": [
+    {
+     "name": "RSJ Prof. Dr. Soerojo",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/mWgGMgwDsLxBqST36",
+     "address": "RSJ Prof. Dr. Soerojo, Jl. A. Yani 169 Magelang, Kota Magelang, Jawa Tengah, 56114, Indonesia",
+     "phone": null,
+     "lat": -7.4412305,
+     "lng": 110.2244242
+    },
+    {
+     "name": "RSUD Muntilan",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/MwSrE5Ed5XXTNGhY8",
+     "address": "RSUD Muntilan, 13, Jalan Kartini, Muntilan, Magelang, Jawa Tengah, 56411, Indonesia",
+     "phone": null,
+     "lat": -7.5832713,
+     "lng": 110.2912099
+    }
+   ]
+  },
+  {
+   "slug": "pati",
+   "name": "Pati",
+   "province": "",
+   "psychologists": 8,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/pati/",
+   "lat": -6.7534144,
+   "lng": 111.0399982,
+   "services": [
+    {
+     "name": "RSUD RAA Soewondo",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/oJmLpChRLrjZ38gk7",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Keluarga Sehat",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS KELUARGA SEHAT, Jalan Raya Pati, Margorejo, Pati, Jawa Tengah, 59163, Indonesia",
+     "phone": null,
+     "lat": -6.7604053,
+     "lng": 111.0144903
+    },
+    {
+     "name": "RS AS-Suyuthiyyah",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS. Fastabiq",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Mitra Bangsa",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS MITRA BANGSA, Jalan Kolonel Sugiono, Pati, Jawa Tengah, 59112, Indonesia",
+     "phone": null,
+     "lat": -6.7420651,
+     "lng": 111.0294341
+    }
+   ]
+  },
+  {
+   "slug": "pekalongan",
+   "name": "Pekalongan",
+   "province": "",
+   "psychologists": 5,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/pekalongan/",
+   "lat": -6.8905065,
+   "lng": 109.6761489,
+   "services": [
+    {
+     "name": "RSUD Bendan",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/XujutVVHteyEMgMQ7",
+     "address": "RSUD Bendan Kota Pekalongan, 2, Jalan Sriwijaya, Podosugih, Pekalongan, Jawa Tengah, 51119, Indonesia",
+     "phone": null,
+     "lat": -6.8914796,
+     "lng": 109.6619431
+    },
+    {
+     "name": "RSIA Anugerah",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Hermina Pekalongan",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSIA Anugerah",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSU H. A. Zaky Djunaid",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "pemalang",
+   "name": "Pemalang",
+   "province": "",
+   "psychologists": 3,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/pemalang/",
+   "lat": -7.0110802,
+   "lng": 109.3914037,
+   "services": [
+    {
+     "name": "RSUD dr. M. Ashar",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/CZchmgjXthYqEUVy8",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "purbalingga",
+   "name": "Purbalingga",
+   "province": "",
+   "psychologists": 4,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/purbalingga/",
+   "lat": -7.32733,
+   "lng": 109.3998987,
+   "services": [
+    {
+     "name": "RSUD Purbalingga",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/CHmnmiuADyK79XGFA",
+     "address": "RSUD dr R. Goeteng Taroenadibrata, Jalan. Veteran, Gunung Sumbul, Wirasana, Purbalingga, Jawa Tengah, 53319, Indonesia",
+     "phone": "+62 281 891016",
+     "lat": -7.3787709,
+     "lng": 109.3613888
+    }
+   ]
+  },
+  {
+   "slug": "purworejo",
+   "name": "Purworejo",
+   "province": "",
+   "psychologists": 4,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/purworejo/",
+   "lat": -7.7075157,
+   "lng": 109.9664914,
+   "services": [
+    {
+     "name": "RSUD dr. Tjitrowardojo",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/188hcPQM7pH9QJta9",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "rembang",
+   "name": "Rembang",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/rembang/",
+   "lat": -6.7698635,
+   "lng": 111.4556709,
+   "services": [
+    {
+     "name": "RSUD Dr. R. Soetrasno",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/CvzrVUmGkde1JG6s8",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "semarang",
+   "name": "Semarang",
+   "province": "",
+   "psychologists": 38,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/semarang/",
+   "lat": -6.9903988,
+   "lng": 110.4229104,
+   "services": [
+    {
+     "name": "RSJD dr. Amino Gondohutomo",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/VBB1WekZ2xm4Q4UH8",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSUD Tugurejo",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://g.page/rsudtugurejo?share",
+     "address": "RSUD Tugurejo, Jalan Walisongo, RW 02, Tugurejo, Tugu, Kota Semarang, Jawa Tengah, 50151, Indonesia",
+     "phone": null,
+     "lat": -6.984323,
+     "lng": 110.35667
+    },
+    {
+     "name": "RSUD Ungaran",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/Taju7izLXGHq5M84A",
+     "address": "Mushola RSUD Ungaran, Jalan Diponegoro, Putatan, Genuk Barat, Kabupaten Semarang, Jawa Tengah, 50512, Indonesia",
+     "phone": null,
+     "lat": -7.1385089,
+     "lng": 110.4058321
+    },
+    {
+     "name": "RSUP Dr. Kariadi",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/jQudQq6eSZn3vUmHA",
+     "address": "RSUP Dr. Kariadi, Jalan Dokter Sutomo, RW 06, Randusari, Semarang Selatan, Kota Semarang, Jawa Tengah, 50237, Indonesia",
+     "phone": null,
+     "lat": -6.9933098,
+     "lng": 110.4066378
+    },
+    {
+     "name": "RS Hermina Banyumanik",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Ken Saras",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS Ken Saras, 20, Tegalrejo, Bergas, Kabupaten Semarang, Jawa Tengah, 50552, Indonesia",
+     "phone": null,
+     "lat": -7.2027437,
+     "lng": 110.4223435
+    },
+    {
+     "name": "RS Columbia Asia",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS St. Elisabeth",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS St.Elisabeth Semarang, Jalan Genuk Sari Atas, RW 10, Tegalsari, Candisari, Kota Semarang, Jawa Tengah, 50252, Indonesia",
+     "phone": null,
+     "lat": -7.0076075,
+     "lng": 110.4195976
+    }
+   ]
+  },
+  {
+   "slug": "sragen",
+   "name": "Sragen",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/sragen/",
+   "lat": -7.3924563,
+   "lng": 110.9530232,
+   "services": [
+    {
+     "name": "RSUD dr. Soehadi Prijonegoro",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/poxfX1Nsox2Nywwc8",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "sukoharjo",
+   "name": "Sukoharjo",
+   "province": "",
+   "psychologists": 11,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/sukoharjo/",
+   "lat": -7.6814994,
+   "lng": 110.8700287,
+   "services": [
+    {
+     "name": "RS Universitas Sebelas Maret",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/WS6dJ7KqJVXDXR6aA",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Ortopedi Prof. Dr. R. Soeharso",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/bjnTqTzyY5agEHT7A",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Indriati Solo Baru",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Ortopedi Prof. Dr. R. Soeharso",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "tegal",
+   "name": "Tegal",
+   "province": "",
+   "psychologists": 5,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/tegal/",
+   "lat": -6.8674488,
+   "lng": 109.1378271,
+   "services": [
+    {
+     "name": "RSUD Dr. Soeselo",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/bbn5xf33qXCW9HwZ9",
+     "address": "RSUD H.R.M Dr. Soeselo, 63, Dokter Sutomo, Slawi Wetan, Tegal, Jawa Tengah, 52419, Indonesia",
+     "phone": "+62283 491016",
+     "lat": -6.993776,
+     "lng": 109.137683
+    },
+    {
+     "name": "RSUD Suradadi",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/rAnQwsQHmXQbSK1i9",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Mitra Siaga",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSIA Pala Raya",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RSIA Pala Raya, 11A, Jalan Pala Raya , Mejasem Timur, Tegal, Jawa Tengah, 52181, Indonesia",
+     "phone": "+62 283 356009",
+     "lat": -6.884161,
+     "lng": 109.1514052
+    }
+   ]
+  },
+  {
+   "slug": "temanggung",
+   "name": "Temanggung",
+   "province": "",
+   "psychologists": 2,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/temanggung/",
+   "lat": -7.2397576,
+   "lng": 110.1216648,
+   "services": []
+  },
+  {
+   "slug": "wonogiri",
+   "name": "Wonogiri",
+   "province": "",
+   "psychologists": 3,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/wonogiri/",
+   "lat": -7.9620507,
+   "lng": 110.9575733,
+   "services": []
+  },
+  {
+   "slug": "wonosobo",
+   "name": "Wonosobo",
+   "province": "",
+   "psychologists": 4,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/wonosobo/",
+   "lat": -7.3997999,
+   "lng": 109.9209645,
+   "services": [
+    {
+     "name": "RSUD KRT Setjonegoro",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/bUuRQeeFrXU6aVC3A",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS PKU Muhamaddiyah Wonosobo",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "salatiga",
+   "name": "Salatiga",
+   "province": "",
+   "psychologists": 3,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/salatiga/",
+   "lat": -7.3302642,
+   "lng": 110.4995353,
+   "services": []
+  },
+  {
+   "slug": "surakarta",
+   "name": "Surakarta",
+   "province": "",
+   "psychologists": 22,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/surakarta/",
+   "lat": -7.5692489,
+   "lng": 110.828448,
+   "services": [
+    {
+     "name": "RSJD Surakarta",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/a1ewNkTUsv13M2Yk9",
+     "address": "RSJD SURAKARTA, Jl. Antariksa 3, Jebres, Surakarta, Jawa Tengah, 57126, Indonesia",
+     "phone": null,
+     "lat": -7.5570148,
+     "lng": 110.8634747
+    },
+    {
+     "name": "RSUD Dr. Moewardi",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/K1LcT4kZrnDd3Ahm9",
+     "address": "RSUD Dr. Moewardi Surakarta, 132, Jalan Kolonel Sutarto, Jebres, Surakarta, Jawa Tengah, 57126, Indonesia",
+     "phone": null,
+     "lat": -7.5585443,
+     "lng": 110.8422076
+    },
+    {
+     "name": "RS JIH Solo",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSU PKU Muhammadiyah Surakarta",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSU PKU Muhammadiyah",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "bantul",
+   "name": "Bantul",
+   "province": "",
+   "psychologists": 10,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/bantul/",
+   "lat": -7.8982543,
+   "lng": 110.3855534,
+   "services": [
+    {
+     "name": "Puskesmas Banguntapan 2",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/S7zooM2ZN2C9TaLf7",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "Puskesmas Bambanglipuro",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/haVy6RWh1kGCPkPn9",
+     "address": "Puskesmas Bambanglipuro, Jalan Dawatanpaker, Sidomulyo, Bambang lipuro, Bantul, Daerah Istimewa Yogyakarta, 55772, Indonesia",
+     "phone": null,
+     "lat": -7.9558263,
+     "lng": 110.2928718
+    },
+    {
+     "name": "Puskesmas Dlingo 2",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/DnNagMHCcwB2engBA",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "Puskesmas Imogiri 1",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/2ESmEDjCXDA3g92WA",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "Puskesmas Imogiri 2",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/AutQFjcqjeMHXQK77",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "Puskesmas Jetis 2",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/SFLu2bpjtAnnd3WMA",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "Puskesmas Kasihan 1",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/RLLvNgxxxBR85P7W7",
+     "address": "Puskesmas Kasihan 1, Jalan Bibis, Bangunjiwo, Kasihan, Bantul, Daerah Istimewa Yogyakarta, 55184, Indonesia",
+     "phone": null,
+     "lat": -7.8369694,
+     "lng": 110.3121185
+    },
+    {
+     "name": "Puskesmas Kasihan 2",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/WpudUW5YNzfEYRS36",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "Puskesmas Kretek",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/qHZzz19mjbrHjFww5",
+     "address": "Puskesmas Kretek, Jalan Parangtritis, RT 38, Sidomulyo, Donotirto, Kretek, Bantul, Daerah Istimewa Yogyakarta, 55764, Indonesia",
+     "phone": null,
+     "lat": -7.9725132,
+     "lng": 110.3188374
+    },
+    {
+     "name": "Puskesmas Pajangan",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/LMC4jhh1Ro5Jao6y9",
+     "address": "Puskesmas Pajangan, Jalan Sedayu - Pajangan, Sendangsari, Pajangan, Bantul, Daerah Istimewa Yogyakarta, 55751, Indonesia",
+     "phone": null,
+     "lat": -7.8934081,
+     "lng": 110.2896644
+    },
+    {
+     "name": "Puskesmas Pandak 2",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/5UXd2X5X8V6RddGK7",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "Puskesmas Pleret",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/ZtYytyRhvhPnp83b7",
+     "address": "Puskesmas Pleret, Gang Tobanan 9, Wonokromo, Pleret, Bantul, Daerah Istimewa Yogyakarta, 55791, Indonesia",
+     "phone": null,
+     "lat": -7.86423,
+     "lng": 110.3897192
+    },
+    {
+     "name": "Puskesmas Pundong",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/Ys7zhLMVdYmzrwhd7",
+     "address": "Puskesmas Pundong, Jalan Joyowinoto, Srihardono, Pundong, Bantul, Daerah Istimewa Yogyakarta, 55771, Indonesia",
+     "phone": null,
+     "lat": -7.9567888,
+     "lng": 110.3437436
+    },
+    {
+     "name": "Puskesmas Sanden",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/ruAaHE8Txp7FWjqLA",
+     "address": "Puskesmas Sanden, Jalan Raya Sanden, Srigading, Sanden, Bantul, Daerah Istimewa Yogyakarta, 55763, Indonesia",
+     "phone": null,
+     "lat": -7.9667318,
+     "lng": 110.2649866
+    },
+    {
+     "name": "Puskesmas Sewon 1",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/ewqn2pdtKvc7W2eb8",
+     "address": "Puskesmas Sewon 1, Jalan Parangtritis, Panggungharjo, Sewon, Bantul, Daerah Istimewa Yogyakarta, 55186, Indonesia",
+     "phone": null,
+     "lat": -7.8608951,
+     "lng": 110.3534057
+    },
+    {
+     "name": "Puskesmas Srandakan",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/GrHdwTR4uGbjvwxn6",
+     "address": "Puskesmas Srandakan, Jalan Srandakan, Trimurti, Srandakan, Bantul, Daerah Istimewa Yogyakarta, 55663, Indonesia",
+     "phone": null,
+     "lat": -7.938125,
+     "lng": 110.2507658
+    },
+    {
+     "name": "RSUD Panembahan Senopati",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/FbD5A7FeWa4ENKKn6",
+     "address": "RSUD Panembahan Senopati, Jalan Dokter Wahidin Sudiro Husodo, Bantul, Daerah Istimewa Yogyakarta, 55714, Indonesia",
+     "phone": "+62 274 367386",
+     "lat": -7.8926538,
+     "lng": 110.3382116
+    },
+    {
+     "name": "RS Universitas Islam Indonesia",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS Universitas Islam Indonesia, Jalan Srandakan, Wijirejo, Pandak, Bantul, Daerah Istimewa Yogyakarta, 55761, Indonesia",
+     "phone": null,
+     "lat": -7.9088006,
+     "lng": 110.2954993
+    },
+    {
+     "name": "PKU Muhammadiyah Bantul",
+     "kind": "lainnya",
+     "mapsUrl": null,
+     "address": "RSU PKU Muhammadiyah, Jalan Jendral Sudirman, Gandekan, Bantul, Daerah Istimewa Yogyakarta, 55711, Indonesia",
+     "phone": null,
+     "lat": -7.8869182,
+     "lng": 110.3303281
+    }
+   ]
+  },
+  {
+   "slug": "gunung-kidul",
+   "name": "Gunung Kidul",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/gunung-kidul/",
+   "lat": -7.9930377,
+   "lng": 110.5579309,
+   "services": []
+  },
+  {
+   "slug": "kulon-progo",
+   "name": "Kulon Progo",
+   "province": "",
+   "psychologists": 5,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/kulon-progo/",
+   "lat": -7.8123076,
+   "lng": 110.1479828,
+   "services": []
+  },
+  {
+   "slug": "sleman",
+   "name": "Sleman",
+   "province": "",
+   "psychologists": 44,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/sleman/",
+   "lat": -7.6894175,
+   "lng": 110.3812904,
+   "services": [
+    {
+     "name": "Puskesmas Berbah",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/8Xp5Y8jmnsbYHK1s6",
+     "address": "Puskesmas Berbah, Jalan Sendangtirto, Sendangtirto, Berbah, Sleman, Daerah Istimewa Yogyakarta, 55573, Indonesia",
+     "phone": null,
+     "lat": -7.8203532,
+     "lng": 110.4299812
+    },
+    {
+     "name": "Puskesmas Cangkringan",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/mDXRi45FGbX9kxor5",
+     "address": "Puskesmas Induk Cangkringan, Jalan Wukir - Argomulyo, Argomulyo, Cangkringan, Sleman, Daerah Istimewa Yogyakarta, 55583, Indonesia",
+     "phone": null,
+     "lat": -7.6647336,
+     "lng": 110.4564339
+    },
+    {
+     "name": "Puskesmas Depok 1",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/A65c5wLXvti8dgJo6",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "Puskesmas Depok 2",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/xVW7caGkJawrNUin6",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "Puskesmas Depok 3",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/LaGatysdcNCkzA4d7",
+     "address": "Puskesmas Depok 3, 50A, Jalan Kompleks Kolombo, Samirono, Catur Tunggal, Depok, Sleman, Daerah Istimewa Yogyakarta, 55221, Indonesia",
+     "phone": null,
+     "lat": -7.7782571,
+     "lng": 110.3894453
+    },
+    {
+     "name": "Puskesmas Gamping 1",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/A6gvJnngAHnnptg56",
+     "address": "Puskesmas Gamping 1, Jalan Wates, RW 25, DUSUN BODEH, Ambarketawang, Gamping, Sleman, Daerah Istimewa Yogyakarta, 55294, Indonesia",
+     "phone": null,
+     "lat": -7.8006691,
+     "lng": 110.3202937
+    },
+    {
+     "name": "Puskesmas Gamping 2",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/xNPGtjNiSzGc3Qzq8",
+     "address": "puskesmas gamping 2, Jalan Cokrowijayan, Banyuraden, Gamping, Sleman, Daerah Istimewa Yogyakarta, 55293, Indonesia",
+     "phone": null,
+     "lat": -7.7830944,
+     "lng": 110.3377936
+    },
+    {
+     "name": "Puskesmas Godean 1",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/m4rV8F2NvJvAuko19",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "Puskesmas Godean 2",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/QL8pDBReAN1mMoiu7",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "Puskesmas Kalasan",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/tHbgt4T6fJMHtYEFA",
+     "address": "Puskesmas Kalasan, Jalan Raya Purwomartani, Purwomartani, Kalasan, Sleman, Daerah Istimewa Yogyakarta, 55571, Indonesia",
+     "phone": null,
+     "lat": -7.7584059,
+     "lng": 110.449279
+    },
+    {
+     "name": "Puskesmas Minggir",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/MojeKeyYYSMKABBm7",
+     "address": "PUSKESMAS MINGGIR, Jalan Kebon Agung, Sendangagung, Minggir, Sleman, Daerah Istimewa Yogyakarta, 55562, Indonesia",
+     "phone": null,
+     "lat": -7.7213439,
+     "lng": 110.2390385
+    },
+    {
+     "name": "Puskesmas Mlati 1",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/7gzXvg16QjJTtRnZ8",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "Puskesmas Mlati 2",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/ZECWcPS18hN3s5ik9",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "Puskesmas Moyudan",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/1c2TMfTcAU7TsVpc9",
+     "address": "Puskesmas Moyudan, Jalan Klangon-Gedongan, Sumberagung, Moyudan, Sleman, Daerah Istimewa Yogyakarta, 55563, Indonesia",
+     "phone": null,
+     "lat": -7.7760323,
+     "lng": 110.2528497
+    },
+    {
+     "name": "Puskesmas Ngaglik 1",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/CQmzjF4BdzH51rqX6",
+     "address": "Puskesmas Ngaglik 1, Jalan Kaliurang, Sinduharjo, Ngaglik, Sleman, Daerah Istimewa Yogyakarta, 55581, Indonesia",
+     "phone": null,
+     "lat": -7.7221319,
+     "lng": 110.4027359
+    },
+    {
+     "name": "Puskesmas Ngaglik 2",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/yerNFnnJ4dyyrjxW9",
+     "address": "Puskesmas Ngaglik 2, Jalan Palagan Tentara Pelajar, area pertokoan, Donoharjo, Ngaglik, Sleman, Daerah Istimewa Yogyakarta, 55581, Indonesia",
+     "phone": null,
+     "lat": -7.6896841,
+     "lng": 110.3886917
+    },
+    {
+     "name": "Puskesmas Ngemplak 1",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/LfknFZL9RUWYDjdw9",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "Puskesmas Ngemplak 2",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/eZCsJG8KaSLasnno8",
+     "address": "Puskesmas Ngemplak 2 (Halte 2), Jalan Besi Raya, Widodomartani, Ngemplak, Sleman, Daerah Istimewa Yogyakarta, 55584, Indonesia",
+     "phone": null,
+     "lat": -7.7029712,
+     "lng": 110.4444596
+    },
+    {
+     "name": "Puskesmas Pakem",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/1SccW2m5nJjQhmY79",
+     "address": "Puskesmas Pakem, 084, Pakembinangun, Pakem, Sleman, Daerah Istimewa Yogyakarta, 55786, Indonesia",
+     "phone": null,
+     "lat": -7.6601889,
+     "lng": 110.4216864
+    },
+    {
+     "name": "Puskesmas Prambanan",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/AMAPhzTrc8eczPzo9",
+     "address": "Puskesmas Prambanan, Jalan Piyungan - Prambanan, Bokoharjo, Prambanan, Sleman, Daerah Istimewa Yogyakarta, 57454, Indonesia",
+     "phone": null,
+     "lat": -7.7620268,
+     "lng": 110.4895264
+    },
+    {
+     "name": "Puskesmas Sleman",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/9gU1pG3hHcj8QxJUA",
+     "address": "Puskesmas Sleman, Jalan Flamboyan, Triharjo, Sleman, Daerah Istimewa Yogyakarta, 55514, Indonesia",
+     "phone": null,
+     "lat": -7.7018728,
+     "lng": 110.3465007
+    },
+    {
+     "name": "Puskesmas Seyegan",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/XRFPRnL2sTeZd97q6",
+     "address": "Puskesmas Seyegan, Jalan Kebonagung, Margokaton, Seyegan, Sleman, Daerah Istimewa Yogyakarta, 55561, Indonesia",
+     "phone": null,
+     "lat": -7.719269,
+     "lng": 110.3010263
+    },
+    {
+     "name": "Puskesmas Tempel 1",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/5JrC5H9Ch2VcC8kj6",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "Puskesmas Tempel 2",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/aXC6eZDhanqWiZAQ9",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "Puskesmas Turi",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/uZAfcU4P6yyMcMhb6",
+     "address": "Puskesmas Turi, Jalan Dusun Randu Songo, Donokerto, Turi, Sleman, Daerah Istimewa Yogyakarta, 55582, Indonesia",
+     "phone": null,
+     "lat": -7.6539155,
+     "lng": 110.3797116
+    },
+    {
+     "name": "RS UGM",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/rAbTpwJFft8FjuRn7",
+     "address": "RS Gigi dan Mulut UGM Prof. Soedomo, 1, Jalan Denta, Blimbingsari, Catur Tunggal, Depok, Mlati, Daerah Istimewa Yogyakarta, 55281, Indonesia",
+     "phone": null,
+     "lat": -7.7705993,
+     "lng": 110.3738577
+    },
+    {
+     "name": "RS Prambanan",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/mQPihssmizUHCwK66",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Happy Land",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/dE9ty28RSTSAqwTV9",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Sardjito",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/G5nB4WeuWD8ykcaG8",
+     "address": "RS Sardjito, Jalan Kesehatan, Blimbingsari, Catur Tunggal, Depok, Sleman, Daerah Istimewa Yogyakarta, 35216, Indonesia",
+     "phone": null,
+     "lat": -7.7679685,
+     "lng": 110.3734566
+    },
+    {
+     "name": "Jogja International Hospital",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/tq43nnWrCayXqYYf6",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS IY PDHI",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/EvMfPRCuE4RWN2ah8",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSUD Kota Yogyakarta",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/KAerFJ8eKUisbn6S8",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Siloam",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/P3Fdd62Cpcx2WAEz5",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSJ Grhasia",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/jjSanjBLfuw91cKz6",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "Unit Konsultasi Psikologi UGM",
+     "kind": "lainnya",
+     "mapsUrl": "https://goo.gl/maps/UgbLoxu2m7RmrKEa6",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "yogyakarta",
+   "name": "Yogyakarta",
+   "province": "",
+   "psychologists": 19,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/yogyakarta/",
+   "lat": -7.7953473,
+   "lng": 110.3672845,
+   "services": [
+    {
+     "name": "RS Bethesda",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/BfyUP5zGVChZuzBPA",
+     "address": "Stroke Center RS Bethesda, Jalan Dokter Wahidin, Klitren, Gondokusuman, Kota Yogyakarta, Depok, Daerah Istimewa Yogyakarta, 55222, Indonesia",
+     "phone": null,
+     "lat": -7.7835128,
+     "lng": 110.3785095
+    },
+    {
+     "name": "RS Panti Rapih",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/L2UhZCYt3PFBhwik7",
+     "address": "RS Panti Rapih, Jalan Colombo, Catur Tunggal, Sagan, Catur Tunggal, Depok, Sleman, Daerah Istimewa Yogyakarta, 55281, Indonesia",
+     "phone": null,
+     "lat": -7.7765438,
+     "lng": 110.3774104
+    },
+    {
+     "name": "Puskesmas Danurejan 1",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/GrHdwTR4uGbjvwxn6",
+     "address": "Puskesmas Danurejan 1, Gang Sido Mulyo, Bausasran, Danurejan, Kota Yogyakarta, Depok, Daerah Istimewa Yogyakarta, 55211, Indonesia",
+     "phone": null,
+     "lat": -7.7945514,
+     "lng": 110.375218
+    },
+    {
+     "name": "Puskesmas Danurejan 2",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/1ZEFTd2LiZq26TSs6",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "Puskesmas Gedongtengen",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/1xZBve3vjeLN5idA7",
+     "address": "Puskesmas Gedong Tengen, Gang Manunggal, Pringgokusuman, Gedongtengen, Kota Yogyakarta, Depok, Daerah Istimewa Yogyakarta, 55272, Indonesia",
+     "phone": null,
+     "lat": -7.7911172,
+     "lng": 110.3577253
+    },
+    {
+     "name": "Puskesmas Gondokusuman 1",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/nDgaQ4NaN6thb52h9",
+     "address": "Puskesmas Gondokusuman 1, Jalan Pengok Kidul, Baciro, Gondokusuman, Kota Yogyakarta, Depok, Daerah Istimewa Yogyakarta, 55225, Indonesia",
+     "phone": null,
+     "lat": -7.793748,
+     "lng": 110.3807483
+    },
+    {
+     "name": "Puskesmas Gondokusuman 2",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/RbXqwyzRhB6JyBGA8",
+     "address": "Puskesmas Gondokusuman 2, Jalan Profesor Dokter Sardjito, Terban, Gondokusuman, Kota Yogyakarta, Sleman, Daerah Istimewa Yogyakarta, 55222, Indonesia",
+     "phone": null,
+     "lat": -7.7786435,
+     "lng": 110.3710038
+    },
+    {
+     "name": "Puskesmas Gondomanan",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/ccUEQkAC7F5NMJY68",
+     "address": "Puskesmas Gondomanan, Jalan Lobaningratan, Ngupasan, Gondomanan, Kota Yogyakarta, Depok, Daerah Istimewa Yogyakarta, 55121, Indonesia",
+     "phone": null,
+     "lat": -7.803923,
+     "lng": 110.3705055
+    },
+    {
+     "name": "Puskesmas Jetis",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/QGU5hfzhU9AspxE8A",
+     "address": "Puskesmas Jetis, Jalan Diponegoro, Bumijo, Jetis, Kota Yogyakarta, Depok, Daerah Istimewa Yogyakarta, 55231, Indonesia",
+     "phone": null,
+     "lat": -7.7832918,
+     "lng": 110.3624668
+    },
+    {
+     "name": "Puskesmas Kotagede 1",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/Qw9h5MAfYtr8615x6",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "Puskesmas Kotagede 2",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/ATykHVWeWHw75yBk9",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "Puskesmas Mergangsan",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/FjqraGWgsJKxR2Yf9",
+     "address": "Puskesmas Mergangsan, Gang Brajapermana, Wirogunan, Mergangsan, Kota Yogyakarta, Depok, Daerah Istimewa Yogyakarta, 55151, Indonesia",
+     "phone": null,
+     "lat": -7.8101201,
+     "lng": 110.3753222
+    },
+    {
+     "name": "Puskesmas Ngampilan",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/xcaBSPhVep7v9sMz7",
+     "address": "Puskesmas Ngampilan, Jalan K. Haji Wakhid Hasyim, Notoprajan, Ngampilan, Kota Yogyakarta, Depok, Daerah Istimewa Yogyakarta, 55262, Indonesia",
+     "phone": null,
+     "lat": -7.8035607,
+     "lng": 110.3558577
+    },
+    {
+     "name": "Puskesmas Mantrijeron",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/sy7Pt7bitnejfWha8",
+     "address": "Puskesmas Mantirejon, Jalan Mayor Jenderal Donald Isaac Panjaitan, Suryodiningratan, Mantrijeron, Kota Yogyakarta, Depok, Daerah Istimewa Yogyakarta, 55141, Indonesia",
+     "phone": null,
+     "lat": -7.8206163,
+     "lng": 110.3615447
+    },
+    {
+     "name": "Puskesmas Tegalrejo",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/42U7TgffVyB5p4Pv5",
+     "address": "Puskesmas Tegalrejo, Jalan Marga Agung, Karangwaru, Tegalrejo, Kota Yogyakarta, Depok, Daerah Istimewa Yogyakarta, 55241, Indonesia",
+     "phone": "+62274586841",
+     "lat": -7.7725209,
+     "lng": 110.3615735
+    },
+    {
+     "name": "Puskesmas Umbulharjo 1",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/4EqKtFMywWweAo5k6",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "Puskesmas Umbulharjo 2",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/vGBpiDMvmTLvxSwp8",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "Puskesmas Wirobrajan",
+     "kind": "puskesmas",
+     "mapsUrl": "https://goo.gl/maps/xhxqG2DroiXQXUhb9",
+     "address": "Puskesmas Wirobrajan, Jalan Daradasih, Patangpuluhan, Wirobrajan, Kota Yogyakarta, Depok, Daerah Istimewa Yogyakarta, 55251, Indonesia",
+     "phone": null,
+     "lat": -7.8106089,
+     "lng": 110.3480899
+    },
+    {
+     "name": "RS Wirosaban",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/CtVQW79uRrWwUffs9",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "bangkalan",
+   "name": "Bangkalan",
+   "province": "",
+   "psychologists": 4,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/bangkalan/",
+   "lat": -7.0463602,
+   "lng": 112.8961792,
+   "services": [
+    {
+     "name": "RSUD Syarifah Ambami Rato Ebu",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/Lypn6Hg2dC47aAWX8",
+     "address": "RSUD Syarifah Ambami Rato Ebu, Jalan Pemuda Kaffa, Bangkalan, Jawa Timur, 69116, Indonesia",
+     "phone": null,
+     "lat": -7.0286136,
+     "lng": 112.7598884
+    }
+   ]
+  },
+  {
+   "slug": "banyuwangi",
+   "name": "Banyuwangi",
+   "province": "",
+   "psychologists": 3,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/banyuwangi/",
+   "lat": -8.3325711,
+   "lng": 114.141579,
+   "services": [
+    {
+     "name": "RSUD Blambangan Banyuwangi",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://g.page/rsudblambangan?share",
+     "address": "RSUD Blambangan, 49, Jalan Letnan Kolonel Istiqlah, Gajahliling, Singomayan Timur, Banyuwangi, Giri, Banyuwangi, Jawa Timur, 68415, Indonesia",
+     "phone": null,
+     "lat": -8.2085805,
+     "lng": 114.3658178
+    }
+   ]
+  },
+  {
+   "slug": "blitar",
+   "name": "Blitar",
+   "province": "",
+   "psychologists": 9,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/blitar/",
+   "lat": -8.0982442,
+   "lng": 112.1650769,
+   "services": [
+    {
+     "name": "RSUD Ngudi Waluyo Wlingi",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://g.page/rsngudiwaluyo?share",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "bojonegoro",
+   "name": "Bojonegoro",
+   "province": "",
+   "psychologists": 3,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/bojonegoro/",
+   "lat": -7.2278714,
+   "lng": 111.81462,
+   "services": [
+    {
+     "name": "RSUD R. Sosodoro Djatikoesoemo",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/gd7QLbqxpWsFogpn6",
+     "address": "RSUD Dr. R. Sosodoro Djatikoesoemo, 36, Jalan Veteran, Campurjo, Bojonegoro, Jawa Timur, 62115, Indonesia",
+     "phone": null,
+     "lat": -7.1601152,
+     "lng": 111.8999913
+    },
+    {
+     "name": "RSIA Fatma Bojonegoro",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "gresik",
+   "name": "Gresik",
+   "province": "",
+   "psychologists": 4,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/gresik/",
+   "lat": -5.7933465,
+   "lng": 112.6598223,
+   "services": [
+    {
+     "name": "RSUD Ibnu Sina",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/XZkejW4u2KoihkDL6",
+     "address": "RSUD Ibnu Sina, Jalan Dokter Wahidin Sudirohusodo, Kembangan, Gresik, Jawa Timur, 61124, Indonesia",
+     "phone": null,
+     "lat": -7.1687567,
+     "lng": 112.6012283
+    }
+   ]
+  },
+  {
+   "slug": "jember",
+   "name": "Jember",
+   "province": "",
+   "psychologists": 4,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/jember/",
+   "lat": -8.2633237,
+   "lng": 113.6278541,
+   "services": [
+    {
+     "name": "RS Citra Husada Jember",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS Citra Husada, Jalan Teratai, Jember, Jawa Timur, 68133, Indonesia",
+     "phone": null,
+     "lat": -8.166594,
+     "lng": 113.6800213
+    },
+    {
+     "name": "RS Bina Sehat",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS Bina Sehat, Gang 11, Jember, Jawa Timur, 68133, Indonesia",
+     "phone": null,
+     "lat": -8.1807654,
+     "lng": 113.6844758
+    }
+   ]
+  },
+  {
+   "slug": "jombang",
+   "name": "Jombang",
+   "province": "",
+   "psychologists": 2,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/jombang/",
+   "lat": -7.561464,
+   "lng": 112.2413044,
+   "services": [
+    {
+     "name": "RSUD Kabupaten Jombang",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/QpCwaCkpzGKvAM5m7",
+     "address": "RSUD Jombang, Jalan Empu Tantular, Kwijenan, Kepanjen, Jombang, Jawa Timur, 61416, Indonesia",
+     "phone": "+62 321 863502; +62 321 865716",
+     "lat": -7.5500944,
+     "lng": 112.2373322
+    }
+   ]
+  },
+  {
+   "slug": "kediri",
+   "name": "Kediri",
+   "province": "",
+   "psychologists": 13,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/kediri/",
+   "lat": -7.8111057,
+   "lng": 112.0046051,
+   "services": [
+    {
+     "name": "RSUD Gambiran",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://g.page/rsudgambirankediri?share",
+     "address": "RSUD Gambiran, Jalan Kapten Pierre Tendean, Permata Hijau, Singonegaran, Pesantren, Kota Kediri, Jawa Timur, 64127, Indonesia",
+     "phone": null,
+     "lat": -7.8394398,
+     "lng": 112.032363
+    }
+   ]
+  },
+  {
+   "slug": "lamongan",
+   "name": "Lamongan",
+   "province": "",
+   "psychologists": 2,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/lamongan/",
+   "lat": -7.1229318,
+   "lng": 112.3281935,
+   "services": []
+  },
+  {
+   "slug": "madiun",
+   "name": "Madiun",
+   "province": "",
+   "psychologists": 8,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/madiun/",
+   "lat": -7.6290837,
+   "lng": 111.5168819,
+   "services": [
+    {
+     "name": "RSUP dr. Soedono",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/54Ny1tWghKbj8tF46",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Paru Manguharjo",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://g.page/rs-paru-manguharjo-madiun?share",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "magetan",
+   "name": "Magetan",
+   "province": "",
+   "psychologists": 2,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/magetan/",
+   "lat": -7.6542489,
+   "lng": 111.3360565,
+   "services": []
+  },
+  {
+   "slug": "malang",
+   "name": "Malang",
+   "province": "",
+   "psychologists": 27,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/malang/",
+   "lat": -7.9771308,
+   "lng": 112.6340265,
+   "services": [
+    {
+     "name": "RSU UMM",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://g.page/Rumah-Sakit-UMM?share",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Wava Husada",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/FNpSY2ZazGpXbSqi7",
+     "address": "RS Wava Husada, 23, Ketawang, Malang, Kabupaten Malang, Jawa Timur, 65613, Indonesia",
+     "phone": null,
+     "lat": -8.1163119,
+     "lng": 112.5744195
+    },
+    {
+     "name": "RSUD Dr. Saiful Anwar",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/3jjtbgwCkKLpGmWN8",
+     "address": "RSUD dr. Saiful Anwar, 2, Jalan Jaksa Agung Suprapto, Klojen, Kota Malang, Klojen, Jawa Timur, 65111, Indonesia",
+     "phone": "+62 341 362101",
+     "lat": -7.9732675,
+     "lng": 112.6320399
+    },
+    {
+     "name": "RSJ Dr. Radjiman Wediodiningrat",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/bP2B7E67x2EwKZK1A",
+     "address": "RSJ Dr. Radjiman Wediodiningrat, Gang Mawar, Sumping Wetan, Sumberporong, Kabupaten Malang, Jawa Timur, 65211, Indonesia",
+     "phone": null,
+     "lat": -7.8227863,
+     "lng": 112.7179932
+    },
+    {
+     "name": "RSUD dr. M. Ashar",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/CZchmgjXthYqEUVy8",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Universitas Brawijaya",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/vc6cz6CwwUPcuvxz6",
+     "address": "RS Universitas Brawijaya, Jalan Soekarno-Hatta, Jatimulyo, Kota Malang, Lowokwaru, Jawa Timur, 65142, Indonesia",
+     "phone": "+62 341 403 000",
+     "lat": -7.9413452,
+     "lng": 112.6215875
+    },
+    {
+     "name": "RS Universitas Muhammadiyah Malang",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS Universitas Muhammadiyah Malang, Gang IX, RW 07, Kel Tlogomas, Kec Lowokwaru, Kota Malang, Tlogomas, Kota Malang, Lowokwaru, Jawa Timur, 65144, Indonesia",
+     "phone": null,
+     "lat": -7.926869,
+     "lng": 112.5990118
+    },
+    {
+     "name": "RS Wava Husada",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS Wava Husada, 23, Ketawang, Malang, Kabupaten Malang, Jawa Timur, 65613, Indonesia",
+     "phone": null,
+     "lat": -8.1163119,
+     "lng": 112.5744195
+    },
+    {
+     "name": "RS Hermina Surabaya",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "nganjuk",
+   "name": "Nganjuk",
+   "province": "",
+   "psychologists": 2,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/nganjuk/",
+   "lat": -7.6150161,
+   "lng": 111.9465075,
+   "services": []
+  },
+  {
+   "slug": "pacitan",
+   "name": "Pacitan",
+   "province": "",
+   "psychologists": 4,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/pacitan/",
+   "lat": -8.1017184,
+   "lng": 111.1446711,
+   "services": [
+    {
+     "name": "RSUD dr. Darsono",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/vdtQmTnGy1SDtgMUA",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "pamekasan",
+   "name": "Pamekasan",
+   "province": "",
+   "psychologists": 3,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/pamekasan/",
+   "lat": -7.0708133,
+   "lng": 113.5003939,
+   "services": []
+  },
+  {
+   "slug": "pasuruan",
+   "name": "Pasuruan",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/pasuruan/",
+   "lat": -7.7508114,
+   "lng": 112.818483,
+   "services": [
+    {
+     "name": "RSI Masyithoh",
+     "kind": "lainnya",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "ponorogo",
+   "name": "Ponorogo",
+   "province": "",
+   "psychologists": 9,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/ponorogo/",
+   "lat": -7.9712266,
+   "lng": 111.4988929,
+   "services": [
+    {
+     "name": "RSUD dr. Harjono",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/ATEDpkWfCApPPEH98",
+     "address": "RSUD Dr. Harjono Ponorogo, 32, Madusari, Ponorogo, Jawa Timur, 63419, Indonesia",
+     "phone": null,
+     "lat": -7.8901845,
+     "lng": 111.4601432
+    }
+   ]
+  },
+  {
+   "slug": "probolinggo",
+   "name": "Probolinggo",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/probolinggo/",
+   "lat": -7.7441461,
+   "lng": 113.2158401,
+   "services": []
+  },
+  {
+   "slug": "sidoarjo",
+   "name": "Sidoarjo",
+   "province": "",
+   "psychologists": 10,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/sidoarjo/",
+   "lat": -7.4539769,
+   "lng": 112.6593869,
+   "services": [
+    {
+     "name": "RSUD Sidoarjo",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://g.page/rsudsidoarjo?share",
+     "address": "RSUD Sidoarjo Barat, Jalan Raya Kemerakan, Tambak Kemerakan, Krian, Sidoarjo, Jawa Timur, 61262, Indonesia",
+     "phone": null,
+     "lat": -7.4060301,
+     "lng": 112.5852186
+    },
+    {
+     "name": "RSI Siti Hajar Sidoarjo",
+     "kind": "lainnya",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "situbondo",
+   "name": "Situbondo",
+   "province": "",
+   "psychologists": 2,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/situbondo/",
+   "lat": -7.7986089,
+   "lng": 114.264743,
+   "services": []
+  },
+  {
+   "slug": "tuban",
+   "name": "Tuban",
+   "province": "",
+   "psychologists": 3,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/tuban/",
+   "lat": -6.9596385,
+   "lng": 111.8932266,
+   "services": []
+  },
+  {
+   "slug": "tulungagung",
+   "name": "Tulungagung",
+   "province": "",
+   "psychologists": 2,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/tulungagung/",
+   "lat": -8.0729035,
+   "lng": 111.8996408,
+   "services": []
+  },
+  {
+   "slug": "batu",
+   "name": "Batu",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/batu/",
+   "lat": -7.8711667,
+   "lng": 112.5269482,
+   "services": []
+  },
+  {
+   "slug": "mojokerto",
+   "name": "Mojokerto",
+   "province": "",
+   "psychologists": 4,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/mojokerto/",
+   "lat": -7.5413377,
+   "lng": 112.5094975,
+   "services": [
+    {
+     "name": "RS Kamar Medika",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "Rumah Sakit Gatoel",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "Rumah Sakit Gatoel, Jalan Jawa, Kranggan, Kota Mojokerto, Jawa Timur, 61321, Indonesia",
+     "phone": null,
+     "lat": -7.4804571,
+     "lng": 112.4351996
+    }
+   ]
+  },
+  {
+   "slug": "surabaya",
+   "name": "Surabaya",
+   "province": "",
+   "psychologists": 32,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/surabaya/",
+   "lat": -7.2462836,
+   "lng": 112.7377674,
+   "services": [
+    {
+     "name": "RSJ Menur",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/FV1Ftw3PJZGeNEJ18",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Husada Utama",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/bVuhiojBD5rkjNkM8",
+     "address": "Gedung Utama RS Adi Husada, Jalan Telasih, RW 10, Ketabang, Genteng, Surabaya, Jawa Timur, 60161, Indonesia",
+     "phone": null,
+     "lat": -7.2516888,
+     "lng": 112.7462643
+    },
+    {
+     "name": "RSUD dr. Mohamad Soewandhie",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://g.page/rssoewandhie?share",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSU dr. Soetomo",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/T92oGckPbVfGx8Wf9",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSUD Bhakti Dharma Husada",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/P1C7Un18TYrQCihC9",
+     "address": "RSUD Bhakti Dharma Husada, Jalan Kendung I C, RW 03, Sememi, Benowo, Surabaya, Jawa Timur, 60197, Indonesia",
+     "phone": null,
+     "lat": -7.2557965,
+     "lng": 112.6358661
+    },
+    {
+     "name": "RSU Haji Surabaya",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/hwteEHssh23FsbRB7",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Universitas Airlangga",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/g2ikTDVdsg9H6nK89",
+     "address": "Atm Center RS Universitas Airlangga, Jalan Dharmahusada Permai, Mulyorejo, Surabaya, Jawa Timur, 60115, Indonesia",
+     "phone": null,
+     "lat": -7.2700624,
+     "lng": 112.7853088
+    },
+    {
+     "name": "RS TNI-AL Dr.Ramelan",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Adi Husada Undaan Wetan",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Adi Husada Kapasari",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS Adi Husada Kapasari B, Jalan Kapasari, RW 07, Kapasan, Simokerto, Surabaya, Jawa Timur, 60141, Indonesia",
+     "phone": null,
+     "lat": -7.2430776,
+     "lng": 112.7521926
+    },
+    {
+     "name": "Premier Surabaya",
+     "kind": "lainnya",
+     "mapsUrl": null,
+     "address": "RS Premier Surabaya, Jalan Nginden Intan Barat, RW 11, Ngiden Jangkungan, Sukolilo, Surabaya, Jawa Timur, 60299, Indonesia",
+     "phone": null,
+     "lat": -7.3048488,
+     "lng": 112.7651381
+    }
+   ]
+  },
+  {
+   "slug": "pandeglang",
+   "name": "Pandeglang",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/pandeglang/",
+   "lat": -6.5473765,
+   "lng": 105.7994879,
+   "services": [
+    {
+     "name": "RSUD Berkah Pandeglang",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/kkitBg6T1dyg1GJt7",
+     "address": "RSUD Berkah Pandeglang, Raya Labuan, RW 006, Saruni, Pandeglang, Banten, 42217, Indonesia",
+     "phone": null,
+     "lat": -6.3300126,
+     "lng": 106.0747255
+    }
+   ]
+  },
+  {
+   "slug": "serang",
+   "name": "Serang",
+   "province": "",
+   "psychologists": 6,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/serang/",
+   "lat": -6.1169662,
+   "lng": 106.1518079,
+   "services": [
+    {
+     "name": "RSUD dr. Dradjat Prawiranegara",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/m8LvWTWGSbKGhf9z8",
+     "address": "RSUD Dr. Dradjat Prawiranegara, Jalan Ki Uju, Serang, Banten, 42117, Indonesia",
+     "phone": null,
+     "lat": -6.1207919,
+     "lng": 106.1521767
+    }
+   ]
+  },
+  {
+   "slug": "tangerang",
+   "name": "Tangerang",
+   "province": "",
+   "psychologists": 29,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/tangerang/",
+   "lat": -6.1761924,
+   "lng": 106.6382161,
+   "services": [
+    {
+     "name": "RS St. Carolus Summarecon",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS St. Carolus Summarecon Serpong, Jalan Gading Golf Timur, Gading Serpong, Cihuni, Pagedangan, Kabupaten Tangerang, Banten, 15117, Indonesia",
+     "phone": null,
+     "lat": -6.247025,
+     "lng": 106.6418474
+    },
+    {
+     "name": "RS Awal Bros Tangerang",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Pondok Indah - Bintaro Jaya",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS Pondok Indah Bintaro, Jalan Discovery Bintaro, Discovery Residences, Pulo, Parigi Lama, Pondok Aren, Tangerang Selatan, Banten, 15277, Indonesia",
+     "phone": null,
+     "lat": -6.2714616,
+     "lng": 106.6970579
+    },
+    {
+     "name": "RS Hermina Ciputat",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "cilegon",
+   "name": "Cilegon",
+   "province": "",
+   "psychologists": 3,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/cilegon/",
+   "lat": -6.017389,
+   "lng": 106.0537688,
+   "services": [
+    {
+     "name": "RSUD Cilegon",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/S6QfrBqDNCkDEa417",
+     "address": "RSUD Panggungrawi Cilegon, Jalan Tol Jakarta–Merak, Kependilan, Panggung Rawi, Cilegon, Banten, 42413, Indonesia",
+     "phone": null,
+     "lat": -6.0015107,
+     "lng": 106.0674645
+    },
+    {
+     "name": "Krakatau Medika Hospital",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS Krakatau Medika, Jalan Besi IV, Perumahan Krakatau Steel, Kotasari, Cilegon, Banten, 42436, Indonesia",
+     "phone": null,
+     "lat": -5.9892067,
+     "lng": 106.0330068
+    }
+   ]
+  },
+  {
+   "slug": "tangerang-selatan",
+   "name": "Tangerang Selatan",
+   "province": "",
+   "psychologists": 13,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/tangerang-selatan/",
+   "lat": -6.3227016,
+   "lng": 106.7085737,
+   "services": [
+    {
+     "name": "RS Hermina Ciputat",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "badung",
+   "name": "Badung",
+   "province": "",
+   "psychologists": 4,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/badung/",
+   "lat": -8.5445874,
+   "lng": 115.1985235,
+   "services": []
+  },
+  {
+   "slug": "bangli",
+   "name": "Bangli",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/bangli/",
+   "lat": -8.3336175,
+   "lng": 115.368046,
+   "services": [
+    {
+     "name": "RSJ Provinsi Bali",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "gianyar",
+   "name": "Gianyar",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/gianyar/",
+   "lat": -8.4821436,
+   "lng": 115.2855901,
+   "services": []
+  },
+  {
+   "slug": "denpasar",
+   "name": "Denpasar",
+   "province": "",
+   "psychologists": 15,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/denpasar/",
+   "lat": -8.6653349,
+   "lng": 115.2176191,
+   "services": [
+    {
+     "name": "RSUD Wangaya",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/ANv68Zk1qzZRNV8t7",
+     "address": "Rumah Sakit Umum Daerah Wangaya, 133, Jalan Kartini, Dauh Puri Kaja, Denpasar Utara, Denpasar, Bali, 80113, Indonesia",
+     "phone": null,
+     "lat": -8.6484764,
+     "lng": 115.2128339
+    },
+    {
+     "name": "RSUP Sanglah",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/5tELPdRuZUFyvXgw5",
+     "address": "Rumah Sakit Umum Daerah Sanglah, Jalan Pulau Nias, Dauh Puri Kelod, Denpasar Barat, Denpasar, Bali, 80114, Indonesia",
+     "phone": "+62 361 227913",
+     "lat": -8.6756139,
+     "lng": 115.2116757
+    },
+    {
+     "name": "RS Bali Mandara",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/QKVLUtspoEERxadf8",
+     "address": "RS Bali Mandara, Jalan Bypass Ngurah Rai, Sanur Kauh, Denpasar Selatan, Denpasar, Bali, 80227, Indonesia",
+     "phone": null,
+     "lat": -8.7042192,
+     "lng": 115.2487177
+    },
+    {
+     "name": "RS Bhayangkara Denpasar",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "Bali Loyal Hospital",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "dompu",
+   "name": "Dompu",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/dompu/",
+   "lat": -8.5164771,
+   "lng": 118.3312161,
+   "services": []
+  },
+  {
+   "slug": "lombok-barat",
+   "name": "Lombok Barat",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/lombok-barat/",
+   "lat": -8.6718889,
+   "lng": 116.122048,
+   "services": []
+  },
+  {
+   "slug": "lombok-tengah",
+   "name": "Lombok Tengah",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/lombok-tengah/",
+   "lat": -8.703071,
+   "lng": 116.2899373,
+   "services": []
+  },
+  {
+   "slug": "mataram",
+   "name": "Mataram",
+   "province": "",
+   "psychologists": 7,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/mataram/",
+   "lat": -8.5837726,
+   "lng": 116.10685,
+   "services": [
+    {
+     "name": "RSJ Mutiara Sukma",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/HzjehMGip5W78x1TA",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSUD Provinsi NTB",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/7G1ZaFB1Pey7vTrHA",
+     "address": "RSUD Provinsi NTB, Jalan Jaya Lengkara, Lingk. Dasan Cermen Utara, Kel. Dasan Cermen, Dasancermen, Mataram, Kec. Mataram, Nusa Tenggara Barat, 83232, Indonesia",
+     "phone": null,
+     "lat": -8.6079937,
+     "lng": 116.1289241
+    },
+    {
+     "name": "RS Bhayangkara Mataram",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS BHAYANGKARA, Jalan Cancer, Kebon Lelang, Kel. Banjar, Pajeruk, Mataram, Kec. Ampenan, Nusa Tenggara Barat, 83112, Indonesia",
+     "phone": null,
+     "lat": -8.5772774,
+     "lng": 116.0845687
+    }
+   ]
+  },
+  {
+   "slug": "alor",
+   "name": "Alor",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/alor/",
+   "lat": -8.2911448,
+   "lng": 124.7777164,
+   "services": []
+  },
+  {
+   "slug": "kupang",
+   "name": "Kupang",
+   "province": "",
+   "psychologists": 7,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/kupang/",
+   "lat": -10.1632209,
+   "lng": 123.6017755,
+   "services": []
+  },
+  {
+   "slug": "kubu-raya",
+   "name": "Kubu Raya",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/kubu-raya/",
+   "lat": -0.3694841,
+   "lng": 109.5123558,
+   "services": []
+  },
+  {
+   "slug": "melawi",
+   "name": "Melawi",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/melawi/",
+   "lat": -0.7239359,
+   "lng": 111.6559533,
+   "services": []
+  },
+  {
+   "slug": "sambas",
+   "name": "Sambas",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/sambas/",
+   "lat": 1.52191,
+   "lng": 109.413809,
+   "services": []
+  },
+  {
+   "slug": "sekadau",
+   "name": "Sekadau",
+   "province": "",
+   "psychologists": 2,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/sekadau/",
+   "lat": 0.0219108,
+   "lng": 110.8883392,
+   "services": []
+  },
+  {
+   "slug": "sintang",
+   "name": "Sintang",
+   "province": "",
+   "psychologists": 2,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/sintang/",
+   "lat": 0.0635957,
+   "lng": 111.4866203,
+   "services": [
+    {
+     "name": "RSUD Ade Muhammad Djoen",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/JsopUW1uhTRFmySG6",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "pontianak",
+   "name": "Pontianak",
+   "province": "",
+   "psychologists": 10,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/pontianak/",
+   "lat": -0.0226903,
+   "lng": 109.3447488,
+   "services": [
+    {
+     "name": "RSJD Sungai Bangkong",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/FSSiEXTu3BdR4L7D9",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSJD Pontianak",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/LR8Jv5m6iKR7Tg9TA",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSUD Sultan Syarif Mohamad Alkadrie",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RSUD Sultan Syarif Mohamad Alkadrie, Sejahtera 2, Sungai Beliung, Pontianak Barat, Pontianak, Kalimantan Barat, 78114, Indonesia",
+     "phone": null,
+     "lat": -0.0090927,
+     "lng": 109.2940164
+    }
+   ]
+  },
+  {
+   "slug": "singkawang",
+   "name": "Singkawang",
+   "province": "",
+   "psychologists": 4,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/singkawang/",
+   "lat": 0.9069861,
+   "lng": 108.9889657,
+   "services": []
+  },
+  {
+   "slug": "waringin-barat",
+   "name": "Waringin Barat",
+   "province": "",
+   "psychologists": 3,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/waringin-barat/",
+   "lat": -2.504212,
+   "lng": 111.6468097,
+   "services": []
+  },
+  {
+   "slug": "waringin-timur",
+   "name": "Waringin Timur",
+   "province": "",
+   "psychologists": 2,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/waringin-timur/",
+   "lat": -6.1843063,
+   "lng": 106.8809303,
+   "services": []
+  },
+  {
+   "slug": "seruyan",
+   "name": "Seruyan",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/seruyan/",
+   "lat": -2.1201765,
+   "lng": 112.1650251,
+   "services": []
+  },
+  {
+   "slug": "palangka-raya",
+   "name": "Palangka Raya",
+   "province": "",
+   "psychologists": 12,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/palangka-raya/",
+   "lat": -2.2072919,
+   "lng": 113.9164372,
+   "services": []
+  },
+  {
+   "slug": "barito-kuala",
+   "name": "Barito Kuala",
+   "province": "",
+   "psychologists": 2,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/barito-kuala/",
+   "lat": -3.0192964,
+   "lng": 114.6779323,
+   "services": []
+  },
+  {
+   "slug": "hulu-sungai-selatan",
+   "name": "Hulu Sungai Selatan",
+   "province": "",
+   "psychologists": 3,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/hulu-sungai-selatan/",
+   "lat": -2.7125808,
+   "lng": 115.1587771,
+   "services": [
+    {
+     "name": "RSUD Brigjend. H. Hasan Basry Kandangan",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/KbNvZob8xmvNLL8U8",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSUD Daha Sejahtera",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/CCZ2h4Z5gLK95XA98",
+     "address": "RSUD Daha Sejahtera, Jalan Lingkar Timur, Pihanin Raya, Hulu Sungai Selatan, Kalimantan Selatan, Indonesia",
+     "phone": null,
+     "lat": -2.6360242,
+     "lng": 115.118679
+    },
+    {
+     "name": "RS Ceria Kandangan",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "hulu-sungai-tengah",
+   "name": "Hulu Sungai Tengah",
+   "province": "",
+   "psychologists": 2,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/hulu-sungai-tengah/",
+   "lat": -2.6187577,
+   "lng": 115.4292997,
+   "services": [
+    {
+     "name": "RSUD H. Damanhuri Barabai",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/kezbKaek2DrCZdwf7",
+     "address": "RSUD H. Damanhuri, Jalan Murakata, Barabai Barat, Hulu Sungai Tengah, Kalimantan Selatan, 71311, Indonesia",
+     "phone": null,
+     "lat": -2.5895168,
+     "lng": 115.3747333
+    }
+   ]
+  },
+  {
+   "slug": "hulu-sungai-utara",
+   "name": "Hulu Sungai Utara",
+   "province": "",
+   "psychologists": 3,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/hulu-sungai-utara/",
+   "lat": -2.4242449,
+   "lng": 115.1597061,
+   "services": []
+  },
+  {
+   "slug": "tanah-bumbu",
+   "name": "Tanah Bumbu",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/tanah-bumbu/",
+   "lat": -3.4473328,
+   "lng": 115.7063933,
+   "services": [
+    {
+     "name": "RSUD dr. H. Andi Abdurrahman Noor",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/FkaPVhoZDpECaugw8",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "tanah-laut",
+   "name": "Tanah Laut",
+   "province": "",
+   "psychologists": 2,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/tanah-laut/",
+   "lat": -3.8440385,
+   "lng": 114.9888593,
+   "services": []
+  },
+  {
+   "slug": "tapin",
+   "name": "Tapin",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/tapin/",
+   "lat": -2.862273,
+   "lng": 115.010964,
+   "services": []
+  },
+  {
+   "slug": "banjar-baru",
+   "name": "Banjar Baru",
+   "province": "",
+   "psychologists": 9,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/banjar-baru/",
+   "lat": -3.4430503,
+   "lng": 114.8308481,
+   "services": [
+    {
+     "name": "RSJ Sambang Lihum",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/hCcRavku7k9QgzyR8",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSUD Idaman Banjarbaru",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/Kw2DqezhxmPJaCpJ6",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "banjarmasin",
+   "name": "Banjarmasin",
+   "province": "",
+   "psychologists": 11,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/banjarmasin/",
+   "lat": -3.3187496,
+   "lng": 114.5925828,
+   "services": [
+    {
+     "name": "RSUD Sultan Suriansyah",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/6ZpuRzRpMa3ZqPuT8",
+     "address": "RSUD Sultan Suriansyah Banjarmasin, 4, Jalan Rantauan Darat, Kelayan Selatan, Banjarmasin Selatan, Banjarmasin, Kalimantan Selatan, 70234, Indonesia",
+     "phone": "+62 511 678 2000;+62 812 8866 6684",
+     "lat": -3.3328748,
+     "lng": 114.5850367
+    },
+    {
+     "name": "RSUD H. Moch. Ansari Saleh",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/BYk7HSrH5pjLqXRY8",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSUD Ulin Banjarmasin",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/SgpbdKbEtUbBytU88",
+     "address": "Rumah Sakit Umum Daerah Ulin, 43, Jalan Jenderal Achmad Yani, Sungai Baru, Banjarmasin Tengah, Banjarmasin, Kalimantan Selatan, 70233, Indonesia",
+     "phone": "+62 511 3252 180",
+     "lat": -3.322295,
+     "lng": 114.6007167
+    }
+   ]
+  },
+  {
+   "slug": "berau",
+   "name": "Berau",
+   "province": "",
+   "psychologists": 6,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/berau/",
+   "lat": 1.7767536,
+   "lng": 117.2691764,
+   "services": []
+  },
+  {
+   "slug": "kutai-kartanegara",
+   "name": "Kutai Kartanegara",
+   "province": "",
+   "psychologists": 5,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/kutai-kartanegara/",
+   "lat": 0.195633,
+   "lng": 116.2004167,
+   "services": []
+  },
+  {
+   "slug": "kutai-timur",
+   "name": "Kutai Timur",
+   "province": "",
+   "psychologists": 2,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/kutai-timur/",
+   "lat": 0.9453607,
+   "lng": 117.0110884,
+   "services": []
+  },
+  {
+   "slug": "paser",
+   "name": "Paser",
+   "province": "",
+   "psychologists": 4,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/paser/",
+   "lat": -1.6896674,
+   "lng": 116.0158218,
+   "services": []
+  },
+  {
+   "slug": "balikpapan",
+   "name": "Balikpapan",
+   "province": "",
+   "psychologists": 13,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/balikpapan/",
+   "lat": -1.2398711,
+   "lng": 116.8593379,
+   "services": [
+    {
+     "name": "RS Siloam Balikpapan",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "Jalan RS Siloam, Sungai Nangka, Balikpapan Selatan, Balikpapan, Kalimantan Timur, 76114, Indonesia",
+     "phone": null,
+     "lat": -1.252146,
+     "lng": 116.8705232
+    },
+    {
+     "name": "RS Hermina Balikpapan",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS Hermina Balikpapan, Jalan M.T. Haryono, Sepinggan Baru, Balikpapan Selatan, Balikpapan, Kalimantan Timur, 76128, Indonesia",
+     "phone": null,
+     "lat": -1.2298589,
+     "lng": 116.8745943
+    }
+   ]
+  },
+  {
+   "slug": "bontang",
+   "name": "Bontang",
+   "province": "",
+   "psychologists": 4,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/bontang/",
+   "lat": 0.1236548,
+   "lng": 117.471708,
+   "services": [
+    {
+     "name": "RSUD Taman Husada Bontang",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/bvekjHPgV95N58228",
+     "address": "RSUD TAMAN HUSADA BONTANG, 65, Jalan S. Parman, Gunung Telihan, Bontang, Kalimantan Timur, 75313, Indonesia",
+     "phone": null,
+     "lat": 0.1428833,
+     "lng": 117.4479444
+    },
+    {
+     "name": "RSI Bontang",
+     "kind": "lainnya",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "samarinda",
+   "name": "Samarinda",
+   "province": "",
+   "psychologists": 11,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/samarinda/",
+   "lat": -0.5017804,
+   "lng": 117.1393089,
+   "services": [
+    {
+     "name": "RSUD Abdul Wahab Sjahranie",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/GFZn1JR4m7GFwaSU8",
+     "address": "RSUD Abdul Wahab Sjahranie, Jalan Trisari II, Sidodadi, Samarinda Ulu, Samarinda, Kalimantan Timur, 75123, Indonesia",
+     "phone": "+62 541 738118",
+     "lat": -0.4812221,
+     "lng": 117.1438379
+    },
+    {
+     "name": "RSJD Atma Husada Mahakam",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RSJD Atma Husada Mahakam, Kakap, Sungai Dama, Samarinda Ilir, Samarinda, Kalimantan Timur, 75381, Indonesia",
+     "phone": null,
+     "lat": -0.5055731,
+     "lng": 117.1601983
+    }
+   ]
+  },
+  {
+   "slug": "malinau",
+   "name": "Malinau",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/malinau/",
+   "lat": 2.6185545,
+   "lng": 115.690497,
+   "services": []
+  },
+  {
+   "slug": "tarakan",
+   "name": "Tarakan",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/tarakan/",
+   "lat": 3.3000169,
+   "lng": 117.6330159,
+   "services": [
+    {
+     "name": "RSUD Tarakan",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/EwnGBKhuhEZRUEk7A",
+     "address": "Jalan RSUD Dr Jusuf SK, Kampung I Skip, Tarakan, Kalimantan Utara, 77112, Indonesia",
+     "phone": null,
+     "lat": 3.3171894,
+     "lng": 117.6050617
+    }
+   ]
+  },
+  {
+   "slug": "minahasa-utara",
+   "name": "Minahasa Utara",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/minahasa-utara/",
+   "lat": 1.5332955,
+   "lng": 124.9999397,
+   "services": []
+  },
+  {
+   "slug": "manado",
+   "name": "Manado",
+   "province": "",
+   "psychologists": 5,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/manado/",
+   "lat": 1.4900447,
+   "lng": 124.8407673,
+   "services": [
+    {
+     "name": "RSJ Prof. dr. V.L. Ratumbuysang",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/abuFB8qYqVR3VrZw5",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RSUP Prof. dr. R. D. Kandou",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/wDrKrX3qLAa1jbc7A",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Siloam Manado",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS Siloam Manado, Jalan Sam Ratulangi, Wenang Utara, Manado, Wenang, Sulawesi Utara, 95111, Indonesia",
+     "phone": null,
+     "lat": 1.4874279,
+     "lng": 124.8378714
+    }
+   ]
+  },
+  {
+   "slug": "palu",
+   "name": "Palu",
+   "province": "",
+   "psychologists": 8,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/palu/",
+   "lat": -0.9051548,
+   "lng": 119.8722373,
+   "services": [
+    {
+     "name": "RSUD Anutapura",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/s8KsB7awsodjm9xL7",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "gowa",
+   "name": "Gowa",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/gowa/",
+   "lat": -5.3290868,
+   "lng": 119.7660277,
+   "services": []
+  },
+  {
+   "slug": "sinjai",
+   "name": "Sinjai",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/sinjai/",
+   "lat": -5.2006665,
+   "lng": 120.1441865,
+   "services": []
+  },
+  {
+   "slug": "soppeng",
+   "name": "Soppeng",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/soppeng/",
+   "lat": -4.3188696,
+   "lng": 119.9185062,
+   "services": []
+  },
+  {
+   "slug": "makassar",
+   "name": "Makassar",
+   "province": "",
+   "psychologists": 11,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/makassar/",
+   "lat": -5.1342962,
+   "lng": 119.4124282,
+   "services": [
+    {
+     "name": "RS dr. Wahidin Sudirohusodo",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/zepXjGsFefZmzwhu7",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "name": "RS Mitra Husada Makassar",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": "RS Mitra Husada, Jalan Gunung Merapi, Pisang Selatan, Ujung Pandang, Makassar, Sulawesi Selatan, 90114, Indonesia",
+     "phone": null,
+     "lat": -5.1443041,
+     "lng": 119.4174661
+    }
+   ]
+  },
+  {
+   "slug": "kolaka",
+   "name": "Kolaka",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/kolaka/",
+   "lat": -4.1213511,
+   "lng": 121.6929444,
+   "services": []
+  },
+  {
+   "slug": "konawe-utara",
+   "name": "Konawe Utara",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/konawe-utara/",
+   "lat": -3.4549579,
+   "lng": 121.976257,
+   "services": []
+  },
+  {
+   "slug": "baubau",
+   "name": "Baubau",
+   "province": "",
+   "psychologists": 2,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/baubau/",
+   "lat": -5.4620298,
+   "lng": 122.6057655,
+   "services": []
+  },
+  {
+   "slug": "kendari",
+   "name": "Kendari",
+   "province": "",
+   "psychologists": 7,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/kendari/",
+   "lat": -3.9918068,
+   "lng": 122.5180066,
+   "services": [
+    {
+     "name": "RSJ Kendari",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/Qjp4FKtH4UDqynWZA",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "gorontalo",
+   "name": "Gorontalo",
+   "province": "",
+   "psychologists": 3,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/gorontalo/",
+   "lat": 0.7186174,
+   "lng": 122.4555927,
+   "services": []
+  },
+  {
+   "slug": "mamuju-utara",
+   "name": "Mamuju Utara",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/mamuju-utara/",
+   "lat": null,
+   "lng": null,
+   "services": []
+  },
+  {
+   "slug": "ambon",
+   "name": "Ambon",
+   "province": "",
+   "psychologists": 5,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/ambon/",
+   "lat": -3.6959434,
+   "lng": 128.178785,
+   "services": []
+  },
+  {
+   "slug": "pulau-morotai",
+   "name": "Pulau Morotai",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/pulau-morotai/",
+   "lat": 2.3129234,
+   "lng": 128.4418556,
+   "services": []
+  },
+  {
+   "slug": "ternate",
+   "name": "Ternate",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/ternate/",
+   "lat": 0.7852043,
+   "lng": 127.3832342,
+   "services": []
+  },
+  {
+   "slug": "fakfak",
+   "name": "Fakfak",
+   "province": "",
+   "psychologists": 2,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/fakfak/",
+   "lat": -3.2704023,
+   "lng": 133.0888477,
+   "services": [
+    {
+     "name": "RSUD Fakfak",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/SrpNv6KBqicWPV4o6",
+     "address": "RSUD Fakfak, Jalan Jenderal Sudirman, Kel. Wagom, Fakfak, Papua Barat, 98611, Indonesia",
+     "phone": null,
+     "lat": -2.9285898,
+     "lng": 132.2962305
+    }
+   ]
+  },
+  {
+   "slug": "manokwari",
+   "name": "Manokwari",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/manokwari/",
+   "lat": -0.9776762,
+   "lng": 133.7538039,
+   "services": []
+  },
+  {
+   "slug": "sorong",
+   "name": "Sorong",
+   "province": "",
+   "psychologists": 2,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/sorong/",
+   "lat": -0.8634105,
+   "lng": 131.2544805,
+   "services": []
+  },
+  {
+   "slug": "mappi",
+   "name": "Mappi",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/mappi/",
+   "lat": -6.3295533,
+   "lng": 139.2877312,
+   "services": []
+  },
+  {
+   "slug": "merauke",
+   "name": "Merauke",
+   "province": "",
+   "psychologists": 3,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/merauke/",
+   "lat": -8.4902766,
+   "lng": 140.395582,
+   "services": []
+  },
+  {
+   "slug": "jayapura",
+   "name": "Jayapura",
+   "province": "",
+   "psychologists": 1,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/jayapura/",
+   "lat": -2.5387539,
+   "lng": 140.7037389,
+   "services": []
+  },
+  {
+   "slug": "padang-panjang",
+   "name": "Padang Panjang",
+   "province": "",
+   "psychologists": 0,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/padang-panjang/",
+   "lat": -0.4654636,
+   "lng": 100.3932441,
+   "services": [
+    {
+     "name": "RSUD Padang Panjang",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/8B82QHDMrFaYu1et5",
+     "address": "RSUD Padang Panjang, RSUD Kota Padang Panjang, Bukik Kanduang, Ganting, Padang Panjang Timur, Padang Panjang, Sumatera Barat, 27111, Indonesia",
+     "phone": null,
+     "lat": -0.4603519,
+     "lng": 100.4185215
+    }
+   ]
+  },
+  {
+   "slug": "merangin",
+   "name": "Merangin",
+   "province": "",
+   "psychologists": 0,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/merangin/",
+   "lat": -2.2084472,
+   "lng": 102.1171064,
+   "services": [
+    {
+     "name": "RSD Kolonel Abundjani Bangko",
+     "kind": "lainnya",
+     "mapsUrl": "https://goo.gl/maps/F4NEbeKaiJoKvRL38",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "banyu-asin",
+   "name": "Banyu Asin",
+   "province": "",
+   "psychologists": 0,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/banyu-asin/",
+   "lat": -1.8784837,
+   "lng": 105.7504367,
+   "services": [
+    {
+     "name": "RS Hermina Opi Jakabaring",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "lebong",
+   "name": "Lebong",
+   "province": "",
+   "psychologists": 0,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/lebong/",
+   "lat": -3.0534115,
+   "lng": 102.2089661,
+   "services": [
+    {
+     "name": "RSUD Lebong",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/1xBX1HRuX3v1Lhcp7",
+     "address": "RSUD Lebong, Jalan Lintas Curup - Muara Aman, Ujung Tanjung I, Lebong, Bengkulu, 39267, Indonesia",
+     "phone": null,
+     "lat": -3.1373871,
+     "lng": 102.2590314
+    }
+   ]
+  },
+  {
+   "slug": "lampung-timur",
+   "name": "Lampung Timur",
+   "province": "",
+   "psychologists": 0,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/lampung-timur/",
+   "lat": -5.1197116,
+   "lng": 105.5951515,
+   "services": [
+    {
+     "name": "RSUD Sukadana",
+     "kind": "rumah_sakit",
+     "mapsUrl": null,
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "bondowoso",
+   "name": "Bondowoso",
+   "province": "",
+   "psychologists": 0,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/bondowoso/",
+   "lat": -7.9451279,
+   "lng": 113.882059,
+   "services": [
+    {
+     "name": "RSUD dr. H. Koesnadi",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/NS8yP198qELywfJR6",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "ngawi",
+   "name": "Ngawi",
+   "province": "",
+   "psychologists": 0,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/ngawi/",
+   "lat": -7.4781536,
+   "lng": 111.2796796,
+   "services": [
+    {
+     "name": "RSUD dr. Soeroto Ngawi",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/QXMprxJPNRzn6njF6",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "lombok-timur",
+   "name": "Lombok Timur",
+   "province": "",
+   "psychologists": 0,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/lombok-timur/",
+   "lat": -8.6330934,
+   "lng": 116.5587704,
+   "services": [
+    {
+     "name": "RSUD dr. R. Soedjono Selong",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/cdi1V1FqhyZt568z6",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "sumbawa",
+   "name": "Sumbawa",
+   "province": "",
+   "psychologists": 0,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/sumbawa/",
+   "lat": -8.5949025,
+   "lng": 117.2716068,
+   "services": [
+    {
+     "name": "RS H. L. Manambai Abdulkadir",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/bX6gr3vJXBueTU6U9",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "slug": "tabalong",
+   "name": "Tabalong",
+   "province": "",
+   "psychologists": 0,
+   "sourceUrl": "https://data.ipkindonesia.or.id/layanan-psikologi-klinis/tabalong/",
+   "lat": -1.8363209,
+   "lng": 115.5155337,
+   "services": [
+    {
+     "name": "RSUD H. Badaruddin Kasim",
+     "kind": "rumah_sakit",
+     "mapsUrl": "https://goo.gl/maps/yncbggERdDdGRwpi6",
+     "address": null,
+     "phone": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  }
+ ]
+}
