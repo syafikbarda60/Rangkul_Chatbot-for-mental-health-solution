@@ -26,7 +26,7 @@ const urlView = () => new URLSearchParams(window.location.search).get("view");
 const PRIORITY_TONE = { tinggi: "bg-redink-wash text-redink", sedang: "bg-stabilo-wash text-[#6b5c00]", rendah: "bg-background text-ink-soft neu-inset-sm" };
 
 export default function Tugas() {
-  const { tasks, courses, blocks, bookings, user } = useRangkul();
+  const { tasks, courses, blocks, user } = useRangkul();
   const asked = useSyncExternalStore(noop, urlView, () => null);
   const [picked, setView] = useState<View | null>(null);
   const view: View = picked ?? (VIEWS.some((v) => v.id === asked) ? (asked as View) : "board");
@@ -48,7 +48,7 @@ export default function Tugas() {
     setPlanning(true);
     setCoach({ mood: "Thinking", text: "Aku sedang membaca beban task dan deadline-mu supaya pembagian waktunya tidak terlalu berat." });
     try {
-      const plan = await requestAutoPlan({ userId: user.id, tasks, blocks, bookings, courses });
+      const plan = await requestAutoPlan({ userId: user.id, tasks, blocks, courses });
       act((s) => {
         for (const block of plan.blocks) s.blocks.push({ ...block, id: crypto.randomUUID() });
         for (const target of plan.targets) {

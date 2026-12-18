@@ -52,7 +52,7 @@ function assistantText(text: string) {
 }
 
 export default function Curhat() {
-  const { sessions, tasks, blocks, bookings, courses, journals, user, chatLockUntil, ready } = useRangkul();
+  const { sessions, tasks, blocks, courses, journals, user, chatLockUntil, ready } = useRangkul();
   const [activeId, setActiveId] = useState<string | null>(null);
   const [text, setText] = useState("");
   const [pendingMessageId, setPendingMessageId] = useState<string | null>(null);
@@ -203,7 +203,7 @@ export default function Curhat() {
         sessionId = await newSession();
         if (sessionId !== previousId) showPending(sessionId, previousId);
       }
-      const agenda = [...blocks, ...bookings].filter((b) => +new Date(b.end) > Date.now());
+      const agenda = blocks.filter((b) => +new Date(b.end) > Date.now());
       if (/atur ulang/i.test(msg)) {
         const previous = active?.messages.findLast((m) => m.card?.type === "schedule" && !m.card.accepted)?.card;
         if (previous?.type === "schedule") agenda.push(...previous.blocks.map((b) => ({ ...b, taskId: null, id: uid() })));
@@ -218,7 +218,7 @@ export default function Curhat() {
           accountId: user.id,
           tasks: contextTasks.map(({ id, title, status, priority, deadline, targetAt, difficulty, estimateMinutes }) =>
             ({ id, title, status, priority, deadline, targetAt, difficulty, estimateMinutes })),
-          blocks: agenda.slice(0, 200).map(({ start, end, ...slot }) => ({ start, end, taskId: "taskId" in slot ? slot.taskId : null })),
+          blocks: agenda.slice(0, 200).map(({ start, end, taskId }) => ({ start, end, taskId })),
           courses: courses.map((course) => course.name),
           dailyMinutes,
           journal: selectedJournal ? { mood: selectedJournal.mood, note: sendJournalNote ? selectedJournal.content.slice(0, 600) : undefined } : undefined,
@@ -280,7 +280,7 @@ export default function Curhat() {
     const card = active?.messages.find((m) => m.id === messageId)?.card;
     if (card?.type !== "schedule" || card.accepted) return;
     const now = +new Date();
-    const taken = [...blocks, ...bookings];
+    const taken = blocks;
     if (card.blocks.some((b) => {
       const task = tasks.find((t) => t.id === b.taskId);
       return !task || task.status === "done" || +new Date(b.start) <= now || +new Date(b.end) > +new Date(task.deadline) ||

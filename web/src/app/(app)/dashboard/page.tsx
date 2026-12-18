@@ -36,7 +36,7 @@ const LEVEL = {
 };
 
 export default function Dashboard() {
-  const { user, tasks, courses, blocks, bookings, journals, sessions } = useRangkul();
+  const { user, tasks, courses, blocks, journals, sessions } = useRangkul();
   const load = useMemo(() => weekLoad(tasks), [tasks]);
   const color = (cid: string | null) => courses.find((c) => c.id === cid)?.color ?? "#8a93a6";
   const course = (cid: string | null) => courses.find((c) => c.id === cid)?.name;
@@ -54,7 +54,6 @@ export default function Dashboard() {
   const now = new Date();
   const agenda = [
     ...blocks.map((b) => ({ id: b.id, title: b.title, start: b.start, end: b.end, kind: b.createdBy === "ai" ? "Blok dari saran AI" : "Blok belajar" })),
-    ...bookings.map((b) => ({ id: b.id, title: "Sesi konsultasi", start: b.start, end: b.end, kind: b.status === "menunggu" ? "Menunggu konfirmasi" : "Terkonfirmasi" })),
   ]
     .filter((a) => new Date(a.end) > now)
     .sort((a, b) => +new Date(a.start) - +new Date(b.start))

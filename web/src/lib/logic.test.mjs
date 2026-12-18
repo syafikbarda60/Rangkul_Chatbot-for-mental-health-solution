@@ -342,3 +342,23 @@ test("streak: day boundaries follow the given timezone, slime stays supportive",
   assert.equal(empty.state, "none");
   assert.equal(empty.count, 0);
 });
+
+test("help directory: nearest first, city centre stands in for an unknown spot", async () => {
+  const { places, nearest, directionsUrl, fmtKm } = await import("./help.ts");
+  const city = (slug, lat, lng, services) => ({ slug, name: slug, province: "P", psychologists: 1, lat, lng, sourceUrl: "", checkedAt: "", services });
+  const svc = (id, lat, lng, mapsUrl = null) => ({ id, name: id, kind: "rumah_sakit", address: null, phone: null, mapsUrl, lat, lng });
+  const all = places([
+    city("semarang", -6.99, 110.42, [svc("rs-a", -6.98, 110.41), svc("rs-b", null, null)]),
+    city("jakarta", -6.2, 106.82, [svc("rs-c", -6.21, 106.8, "https://goo.gl/maps/x")]),
+    city("nowhere", null, null, [svc("rs-d", null, null)]),
+  ]);
+  const near = nearest(all, { lat: -6.981, lng: 110.409 });
+  assert.deepEqual(near.map((p) => p.id), ["rs-a", "rs-b", "rs-c"]); // rs-d has no position at all
+  assert.equal(near[1].approx, true);
+  assert.ok(near[2].km > 300 && near[2].km < 500);
+  assert.equal(directionsUrl(near[2]), "https://goo.gl/maps/x");
+  assert.match(directionsUrl(near[0]), /destination=-6.98,110.41/);
+  assert.match(directionsUrl(near[1]), /search\/\?api=1&query=rs-b%2C%20semarang/);
+  assert.equal(fmtKm(0.42), "420 m");
+  assert.equal(fmtKm(3.25), "3,3 km");
+});

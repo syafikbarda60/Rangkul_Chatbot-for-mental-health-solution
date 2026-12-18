@@ -8,12 +8,12 @@ import { Icon } from "@/components/Icon";
 import { Field, PageHeader, panel } from "@/components/kit";
 import { fmtDayLong } from "@/lib/format";
 import { api } from "@/lib/api";
-import { act, endAccount, resetAll, useRangkul } from "@/lib/store";
+import { act, endAccount, saved, useRangkul } from "@/lib/store";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 export default function Profil() {
-  const { user, sessions, journals, tasks, courses, autoPlan } = useRangkul();
+  const { user, journals, tasks, courses, autoPlan } = useRangkul();
   const [error, setError] = useState("");
   const [perm, setPerm] = useState<NotificationPermission | "none">("default");
   // Read once on mount: the browser's permission lives outside React.
@@ -31,7 +31,7 @@ export default function Profil() {
     const label = what === "sessions" ? "semua percakapan curhat" : "semua jurnal";
     if (!(await ask(`Hapus ${label}?`, "Tindakan ini tidak bisa dibatalkan."))) return;
     try {
-      if (what === "sessions" && user?.id) await api("/chat/sessions", "DELETE");
+      if (what === "sessions") await api("/chat/sessions", "DELETE");
       act((s) => {
         s[what] = [];
         if (what === "sessions") { s.chatLockUntil = null; s.lastCrisisAt = null; }
@@ -45,13 +45,14 @@ export default function Profil() {
   async function deleteAccount() {
     if (!(await ask("Hapus akun?", "Akun beserta seluruh datanya akan dihapus dan tidak bisa dikembalikan.", { ok: "Hapus akun", face: "sad", word: "HAPUS" }))) return;
     try {
-      if (user?.id) await api("/me", "DELETE");
-      resetAll();
+      await api("/me", "DELETE");
+      endAccount();
       window.location.replace("/");
     } catch (e) { setError((e as Error).message); }
   }
   async function logout() {
     try {
+      await saved(); // let the last changes reach the server first
       await api("/auth/keluar", "POST");
       endAccount();
       window.location.replace("/masuk");
@@ -66,7 +67,7 @@ export default function Profil() {
       <div className="grid gap-5 lg:grid-cols-2">
         <section className={`${panel} p-6`}>
           <h2 className="text-base font-medium">Data diri</h2>
-          <form onSubmit={save} className="mt-4 space-y-4">
+          <form key={`${user?.id}-${user?.status}`} onSubmit={save} className="mt-4 space-y-4">
             <Field label="Nama panggilan"><Input name="name" required defaultValue={user?.name} /></Field>
             <Field label="Email"><Input value={user?.email ?? ""} disabled /></Field>
             <Field label="Kamu seorang">
@@ -122,8 +123,8 @@ export default function Profil() {
           <div className="mt-5 grid gap-3 md:grid-cols-3">
             <div className="rounded-2xl neu-inset-sm p-4">
               <p className="font-semibold">Percakapan curhat</p>
-              <p className="text-sm text-ink-soft">{user?.id ? "Riwayat di akunmu" : `${sessions.length} sesi tersimpan`}</p>
-              <Button onClick={() => wipe("sessions")} disabled={!user?.id && !sessions.length} variant="outline" className="mt-3">Hapus semua</Button>
+              <p className="text-sm text-ink-soft">Riwayat di akunmu</p>
+              <Button onClick={() => wipe("sessions")} variant="outline" className="mt-3">Hapus semua</Button>
             </div>
             <div className="rounded-2xl neu-inset-sm p-4">
               <p className="font-semibold">Jurnal</p>

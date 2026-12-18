@@ -1,4 +1,4 @@
-// Shapes follow the PRD database schema, so the mock store can be swapped for route handlers.
+// Shapes the pages work with; lib/store maps the API rows to them.
 export type TaskStatus = "todo" | "doing" | "done";
 export type Priority = "rendah" | "sedang" | "tinggi";
 export type Difficulty = "ringan" | "sedang" | "berat";
@@ -58,17 +58,8 @@ export interface ChatSession {
   summary?: string;
 }
 
-export interface Counselor { id: string; name: string; type: "psikolog" | "konselor"; bio: string; focus: string[] }
-export interface Slot { id: string; counselorId: string; start: string; end: string }
-export interface Booking {
-  id: string;
-  slotId: string;
-  counselorId: string;
-  start: string;
-  end: string;
-  status: "menunggu" | "terkonfirmasi";
-  note: string;
-  createdAt: string;
-}
 export interface Hotline { name: string; phone: string; description: string }
+/** One place with clinical psychology services, from IPK Indonesia's directory (GET /api/help). */
+export interface HelpService { id: string; name: string; kind: "rumah_sakit" | "puskesmas" | "klinik" | "biro" | "lainnya"; address: string | null; phone: string | null; mapsUrl: string | null; lat: number | null; lng: number | null }
+export interface HelpCity { slug: string; name: string; province: string; psychologists: number; lat: number | null; lng: number | null; sourceUrl: string; checkedAt: string; services: HelpService[] }
 export interface Assessment { id: string; code: "PHQ-9" | "GAD-7"; score: number; level: string; createdAt: string }

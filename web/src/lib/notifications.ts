@@ -17,11 +17,6 @@ export function notifications(s: State, now = new Date()): Notif[] {
   if (load.level === "berat") {
     out.push({ id: `heavy-${now.toDateString()}`, title: "Minggu ini padat", body: "Rangkul bisa membantu membagi waktumu.", href: "/curhat?mulai=atur", tone: "warn" });
   }
-  for (const b of s.bookings) {
-    if (new Date(b.start) > now && +new Date(b.start) - +now < 2 * 864e5) {
-      out.push({ id: `bk-${b.id}`, title: "Sesi konsultasi segera", body: `Status: ${b.status === "menunggu" ? "menunggu konfirmasi" : "terkonfirmasi"}.`, href: "/konsultasi", tone: "ok" });
-    }
-  }
   const auto = s.blocks.filter((b) => b.auto && +new Date(b.start) > +now);
   if (auto.length) {
     out.push({ id: `auto-${auto.map((b) => b.id).join("").slice(0, 64)}`, title: "Jadwal belajar diatur otomatis", body: `${auto.length} blok belajar menunggu di kalender.`, href: "/tugas?view=kalender", tone: "info" });

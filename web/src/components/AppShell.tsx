@@ -6,7 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { autoBlocks } from "@/lib/mock-ai";
 import { notifications } from "@/lib/notifications";
-import { act, uid, useRangkul } from "@/lib/store";
+import { act, dismissSyncError, uid, useRangkul } from "@/lib/store";
 import { Icon, type IconName } from "./Icon";
 import { motion } from "motion/react";
 import { Logo, LogoMark } from "./Logo";
@@ -34,16 +34,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const router = useRouter();
   const store = useRangkul();
-  const { user, ready } = store;
+  const { user, ready, signedOut } = store;
   const [menuOpen, setMenuOpen] = useState(false);
   const [slim, setSlim] = useState(false);
   const read = new Set(store.readNotifs);
   const unread = ready ? notifications(store).filter((n) => !read.has(n.id)).length : 0;
 
-  // ponytail: client-side guard for the mock; real isolation is the session check in every route handler.
+  // The session ran out while the page was open (proxy.ts checks it on each page load; the API on each request).
   useEffect(() => {
-    if (ready && !user) router.replace(`/masuk?lanjut=${encodeURIComponent(path)}`);
-  }, [ready, user, path, router]);
+    if (signedOut) router.replace(`/masuk?lanjut=${encodeURIComponent(path)}`);
+  }, [signedOut, path, router]);
 
   // Penjadwalan otomatis: with it on, open tasks get study blocks without being asked (lib/mock-ai).
   // Safe to rerun: a task with a block ahead is skipped, so the second pass adds nothing.
@@ -190,6 +190,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {!(ready && user) && <div className="neu-inset h-64 animate-pulse rounded-2xl" aria-label="Memuat" />}
         <div hidden={!(ready && user)} className="h-full">{children}</div>
       </main>
+      {store.syncError && (
+        <div role="alert" className="fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-md items-start gap-3 rounded-2xl bg-ink px-4 py-3 text-sm text-white shadow-lg">
+          <span className="flex-1">Perubahan terakhir belum tersimpan: {store.syncError} Data dimuat ulang dari server.</span>
+          <button type="button" onClick={dismissSyncError} className="font-medium text-stabilo underline-offset-2 hover:underline">Tutup</button>
+        </div>
+      )}
       <PopHost />
       <SlimeBuddy />
 

@@ -16,8 +16,8 @@ const START_H = 7, END_H = 23, ROW = 44; // hour grid 07:00-23:00
 const MONTH = new Intl.DateTimeFormat("id-ID", { month: "long", year: "numeric" });
 const WD = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
 
-type Ev = { id: string; title: string; start: string; end: string; kind: "ai" | "user" | "konsultasi" };
-const TONE = { ai: "bg-pen text-white", user: "bg-mint text-ink", konsultasi: "bg-ink text-white" };
+type Ev = { id: string; title: string; start: string; end: string; kind: "ai" | "user" };
+const TONE = { ai: "bg-pen text-white", user: "bg-mint text-ink", };
 
 function monday(d: Date) {
   const x = startOfDay(d);
@@ -28,7 +28,7 @@ function monday(d: Date) {
 /** The calendar view of the Task page: deadlines, study blocks and consultations by week or month.
  *  Picking a deadline opens that task (`onTask`). */
 export function CalendarView({ onTask }: { onTask: (t: Task) => void }) {
-  const { tasks, blocks, bookings, courses } = useRangkul();
+  const { tasks, blocks, courses } = useRangkul();
   const [mode, setMode] = useState<"minggu" | "bulan">("minggu");
   const [cursor, setCursor] = useState(() => new Date());
   const [adding, setAdding] = useState(false);
@@ -38,8 +38,7 @@ export function CalendarView({ onTask }: { onTask: (t: Task) => void }) {
 
   const events: Ev[] = useMemo(() => [
     ...blocks.map((b) => ({ id: b.id, title: b.title, start: b.start, end: b.end, kind: b.createdBy === "ai" ? ("ai" as const) : ("user" as const) })),
-    ...bookings.map((b) => ({ id: b.id, title: "Sesi konsultasi", start: b.start, end: b.end, kind: "konsultasi" as const })),
-  ], [blocks, bookings]);
+  ], [blocks]);
   const color = (cid: string | null) => courses.find((c) => c.id === cid)?.color ?? "#8a93a6";
   const dueOn = (d: Date) => tasks.filter((t) => sameDay(t.deadline, d));
 
@@ -210,12 +209,10 @@ export function CalendarView({ onTask }: { onTask: (t: Task) => void }) {
         {picked && (
           <div className="space-y-4">
             <p className="text-ink-soft">{fmtDate(picked.start)}, {fmtTime(picked.start)} sampai {fmtTime(picked.end)}</p>
-            <p className="text-sm">{picked.kind === "ai" ? "Blok ini dari saran pembagian waktu Rangkul." : picked.kind === "user" ? "Blok belajar yang kamu buat." : "Sesi konsultasi. Kelola di halaman Konsultasi."}</p>
-            {picked.kind !== "konsultasi" && (
-              <Button onClick={() => { act((s) => { s.blocks = s.blocks.filter((b) => b.id !== picked.id); }); setPicked(null); }} variant="destructive">
-                <Icon name="trash" size={16} /> Hapus blok
-              </Button>
-            )}
+            <p className="text-sm">{picked.kind === "ai" ? "Blok ini dari saran pembagian waktu Rangkul." : "Blok belajar yang kamu buat."}</p>
+            <Button onClick={() => { act((s) => { s.blocks = s.blocks.filter((b) => b.id !== picked.id); }); setPicked(null); }} variant="destructive">
+              <Icon name="trash" size={16} /> Hapus blok
+            </Button>
           </div>
         )}
       </Modal>

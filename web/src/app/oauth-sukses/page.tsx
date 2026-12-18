@@ -7,8 +7,8 @@ import { api } from "@/lib/api";
 import { startAccount } from "@/lib/store";
 import type { User } from "@/lib/types";
 
-// Bridge: OAuth callback sets the HttpOnly session cookie server-side, but the
-// demo frontend guards on the localStorage store — hydrate it here, then go.
+// Bridge: the OAuth callback sets the HttpOnly session cookie server-side; this page
+// loads the account into the store from the API, then goes on.
 export default function OAuthSukses() {
   const router = useRouter();
   const [error, setError] = useState("");

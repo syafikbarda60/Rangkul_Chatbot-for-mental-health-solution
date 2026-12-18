@@ -1,170 +1,176 @@
 "use client";
-import { ask } from "@/components/Pop";
-import { useMemo, useState } from "react";
+// Konsultasi: where to find a clinical psychologist nearby, from IPK Indonesia's directory (GET /api/help).
+// Rangkul points the way and the student contacts the service directly, so there is no booking to confirm.
+import { useEffect, useMemo, useState } from "react";
 import { Icon } from "@/components/Icon";
-import { Field, Modal, PageHeader, panel } from "@/components/kit";
+import { HelpMap } from "@/components/HelpMap";
 import { NearbyHelp } from "@/components/NearbyHelp";
-import { COUNSELORS } from "@/lib/data";
-import { dayKey, fmtDate, fmtDayLong, fmtDayShort, fmtTime } from "@/lib/format";
-import { act, uid, useRangkul } from "@/lib/store";
-import type { Slot } from "@/lib/types";
+import { useHotlines } from "@/components/CrisisCard";
+import { PageHeader, panel } from "@/components/kit";
+import { api } from "@/lib/api";
+import { directionsUrl, fmtKm, KIND_LABEL, nearest, places, type LatLng } from "@/lib/help";
+import { fmtDate } from "@/lib/format";
+import { useRangkul } from "@/lib/store";
+import type { HelpCity } from "@/lib/types";
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
+
+const IPK_SEARCH = "https://data.ipkindonesia.or.id/cari-psikolog/";
+
+const STEPS = [
+  { n: "1", title: "Mulai dari psikolog", text: "Psikolog klinis di rumah sakit, puskesmas, atau biro psikologi. Untuk konsultasi dan terapi." },
+  { n: "2", title: "Psikiater bila perlu", text: "Kalau butuh obat atau penanganan medis, psikolog akan merujukmu ke psikiater." },
+  { n: "3", title: "Darurat? Jangan menunggu", text: "Ke IGD rumah sakit terdekat atau hubungi nomor di bawah, sekarang juga." },
+];
 
 export default function Konsultasi() {
-  const { slots, bookings, user } = useRangkul();
-  const [counselorId, setCounselorId] = useState(COUNSELORS[0].id);
-  const [day, setDay] = useState<string | null>(null);
-  const [slot, setSlot] = useState<Slot | null>(null);
-  const [done, setDone] = useState(false);
+  const { user } = useRangkul();
+  const hotlines = useHotlines();
+  const [cities, setCities] = useState<HelpCity[] | null>(null);
+  const [error, setError] = useState("");
+  const [me, setMe] = useState<LatLng | null>(null);
+  const [locating, setLocating] = useState(false);
+  const [chosen, setChosen] = useState<string | null>(null);
+  const [picked, setPicked] = useState<string | null>(null);
 
-  const booked = new Set(bookings.map((b) => b.slotId));
-  const open = useMemo(
-    () => slots.filter((s) => s.counselorId === counselorId && !booked.has(s.id) && new Date(s.start) > new Date()),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [slots, counselorId, bookings],
-  );
-  const days = [...new Map(open.map((s) => [dayKey(s.start), s.start])).values()];
-  const activeDay = day && days.some((d) => dayKey(d) === day) ? day : days[0] ? dayKey(days[0]) : null;
-  const daySlots = open.filter((s) => dayKey(s.start) === activeDay);
-  const counselor = (id: string) => COUNSELORS.find((c) => c.id === id)!;
-  const mine = [...bookings].sort((a, b) => +new Date(a.start) - +new Date(b.start));
+  useEffect(() => {
+    api<{ cities: HelpCity[] }>("/help")
+      .then(({ cities }) => setCities(cities))
+      .catch((e) => setError((e as Error).message));
+  }, []);
 
-  function confirmBooking(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    if (!slot) return;
-    const note = String(new FormData(e.currentTarget).get("note")).trim();
-    act((s) => s.bookings.push({
-      id: uid(), slotId: slot.id, counselorId: slot.counselorId, start: slot.start, end: slot.end,
-      status: "menunggu", note, createdAt: new Date().toISOString(),
-    }));
-    setDone(true);
+  // Until the student picks, a first guess from the campus or school name ("Universitas Diponegoro Semarang" -> Semarang).
+  const campus = user?.campus?.toLowerCase() ?? "";
+  const guess = campus ? cities?.find((c) => c.services.length && campus.includes(c.name.toLowerCase()))?.slug : undefined;
+  const citySlug = me ? "" : chosen ?? guess ?? "";
+
+  const all = useMemo(() => places(cities ?? []), [cities]);
+  const city = cities?.find((c) => c.slug === citySlug) ?? null;
+  const origin: LatLng | null = me ?? (city?.lat != null && city.lng != null ? { lat: city.lat, lng: city.lng } : null);
+  const list = useMemo(() => (origin ? nearest(all, origin, 12) : []), [all, origin?.lat, origin?.lng]); // eslint-disable-line react-hooks/exhaustive-deps
+  const focus = useMemo(() => (origin ? { ...origin, zoom: me ? 12 : 11 } : null), [origin?.lat, origin?.lng, me]); // eslint-disable-line react-hooks/exhaustive-deps
+  // The city whose psychologists to count: the chosen one, or the one the nearest place is in.
+  const here = city ?? (list[0] ? cities?.find((c) => c.slug === list[0].citySlug) : null) ?? null;
+
+  function locate() {
+    if (!navigator.geolocation) return setError("Browser ini tidak bisa membaca lokasi. Pilih kotamu saja.");
+    setLocating(true);
+    setError("");
+    navigator.geolocation.getCurrentPosition(
+      (p) => { setMe({ lat: p.coords.latitude, lng: p.coords.longitude }); setLocating(false); },
+      () => { setError("Lokasi tidak diizinkan. Pilih kotamu saja."); setLocating(false); },
+      { timeout: 10000, maximumAge: 6e5 },
+    );
   }
-  async function cancel(id: string) {
-    if (!(await ask("Batalkan sesi ini?", "Kamu bisa memesan jadwal lain kapan saja.", { ok: "Batalkan sesi", face: "sad" }))) return;
-    act((s) => { s.bookings = s.bookings.filter((b) => b.id !== id); });
-  }
+
+  const withServices = (cities ?? []).filter((c) => c.services.length);
+  const provinces = [...new Set(withServices.map((c) => c.province))];
+  const total = all.length;
 
   return (
     <>
-      <PageHeader title="Konsultasi" lead="Jadwalkan sesi dengan psikolog atau konselor. Gratis dan rahasia. Sesi yang kamu pilih ikut tampil di kalender." />
+      <PageHeader title="Konsultasi" lead="Temukan psikolog klinis dan layanan psikologi terdekat, lalu hubungi mereka langsung untuk membuat janji." />
 
-      {mine.length > 0 && (
-        <section className="mb-6" aria-label="Sesi kamu">
-          <h2 className="mb-3 text-base font-medium">Sesi kamu</h2>
-          <ul className="grid gap-5 md:grid-cols-2">
-            {mine.map((b) => {
-              const c = counselor(b.counselorId);
-              const past = new Date(b.end) < new Date();
-              return (
-                <li key={b.id} className={`${panel} flex items-center gap-4 p-4 ${past ? "opacity-60" : ""}`}>
-                  <div className="neu-inset-sm w-16 shrink-0 rounded-2xl py-2 text-center">
-                    <p className="text-xs capitalize">{fmtDayShort(b.start)}</p>
-                    <p className="font-display text-lg font-medium leading-none">{new Date(b.start).getDate()}</p>
-                    <p className="text-xs">{fmtTime(b.start)}</p>
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate font-medium">{c.name}</p>
-                    <p className={`text-sm font-medium ${b.status === "menunggu" ? "text-[#6b5c00]" : "text-mint-deep"}`}>
-                      {past ? "Selesai" : b.status === "menunggu" ? "Menunggu konfirmasi" : "Terkonfirmasi"}
-                    </p>
-                    {b.note && <p className="truncate text-sm text-ink-soft">{b.note}</p>}
-                  </div>
-                  {!past && <Button onClick={() => cancel(b.id)} variant="ghost" size="sm" className="text-redink hover:text-redink">Batalkan</Button>}
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      )}
+      <section aria-label="Alur mencari bantuan" className="mb-6 grid gap-4 md:grid-cols-3">
+        {STEPS.map((s) => (
+          <div key={s.n} className={`${panel} flex gap-4 p-5`}>
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-pen font-display text-lg text-white">{s.n}</span>
+            <span>
+              <span className="block font-medium">{s.title}</span>
+              <span className="mt-1 block text-sm text-ink-soft">{s.text}</span>
+            </span>
+          </div>
+        ))}
+      </section>
 
-      {/* minmax(0, ...) keeps the sideways day strip from stretching the column past a phone screen */}
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-        <section aria-label="Pilih konselor">
-          <h2 className="mb-3 text-base font-medium">Pilih konselor</h2>
-          <ul className="space-y-5">
-            {COUNSELORS.map((c) => (
-              <li key={c.id}>
-                <button
-                  onClick={() => { setCounselorId(c.id); setDay(null); }}
-                  aria-pressed={counselorId === c.id}
-                  className={`flex w-full gap-4 rounded-2xl p-5 text-left transition-[box-shadow,transform] duration-150 ${counselorId === c.id ? "neu-inset" : "neu-raised hover:-translate-y-0.5"}`}
-                >
-                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-mint font-display text-lg font-medium text-mint-deep">
-                    {c.name.split(" ").slice(0, 2).map((w) => w[0]).join("")}
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block font-medium">{c.name}</span>
-                    <span className="text-sm font-medium capitalize text-pen">{c.type}</span>
-                    <span className="mt-1 block text-sm text-ink-soft">{c.bio}</span>
-                    <span className="mt-2 flex flex-wrap gap-1.5">
-                      {c.focus.map((f) => <span key={f} className="rounded-md neu-raised-sm px-2 py-0.5 text-xs font-medium text-ink-soft">{f}</span>)}
-                    </span>
-                  </span>
-                </button>
+      <section aria-label="Lokasi" className={`${panel} mb-5 flex flex-wrap items-end gap-3 p-4 sm:p-5`}>
+        <Button onClick={locate} disabled={locating}><Icon name="pin" size={18} /> {locating ? "Mencari lokasimu..." : me ? "Perbarui lokasiku" : "Pakai lokasiku"}</Button>
+        <label className="min-w-56 flex-1 text-sm font-medium">
+          <span className="mb-1 block text-ink-soft">atau pilih kota</span>
+          <NativeSelect value={citySlug} onChange={(e) => { setChosen(e.target.value); setMe(null); setPicked(null); }} className="w-full" aria-label="Kota">
+            <NativeSelectOption value="">{cities ? "Pilih kota..." : "Memuat daftar kota..."}</NativeSelectOption>
+            {provinces.map((p) => (
+              <optgroup key={p} label={p}>
+                {withServices.filter((c) => c.province === p).map((c) => <NativeSelectOption key={c.slug} value={c.slug}>{c.name}</NativeSelectOption>)}
+              </optgroup>
+            ))}
+          </NativeSelect>
+        </label>
+        <p className="w-full text-xs text-ink-soft">Lokasimu hanya dipakai di perangkat ini untuk mengurutkan jarak, dan tidak dikirim atau disimpan.</p>
+        {error && <p role="alert" className="w-full text-sm text-redink">{error}</p>}
+      </section>
+
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+        <div className={`${panel} h-fit p-2 lg:sticky lg:top-8`}>
+          <HelpMap places={all} focus={focus} me={me} picked={picked} onPick={setPicked} />
+        </div>
+
+        <section aria-label="Layanan terdekat" className="min-w-0">
+          {!cities && !error && <div className="neu-inset h-64 animate-pulse rounded-2xl" aria-label="Memuat" />}
+          {cities && !origin && (
+            <div className={`${panel} p-6`}>
+              <p className="font-medium">{total} layanan psikologi klinis di {withServices.length} kota</p>
+              <p className="mt-2 text-sm text-ink-soft">Pakai lokasimu atau pilih kota untuk melihat yang paling dekat. Ketuk titik di peta untuk melihat namanya.</p>
+            </div>
+          )}
+          {here && (
+            <div className="mb-4 rounded-2xl bg-stabilo/40 px-4 py-3 text-sm">
+              <b>{here.psychologists} psikolog klinis</b> dengan STR dan SIPPK aktif terdaftar di {here.name}.{" "}
+              <a href={IPK_SEARCH} target="_blank" rel="noopener noreferrer" className="font-medium text-pen underline-offset-2 hover:underline">Cari namanya di direktori IPK</a>
+            </div>
+          )}
+          <ul className="space-y-3">
+            {list.map((p) => (
+              <li key={p.id}>
+                <div className={`rounded-2xl p-4 transition-[box-shadow] duration-150 ${picked === p.id ? "neu-inset" : "neu-raised"}`}>
+                  <div className="flex items-start gap-3">
+                    <button type="button" onClick={() => setPicked(p.id)} className="min-w-0 flex-1 text-left" aria-label={`${p.name}, tunjukkan di peta`}>
+                      <span className="block font-medium hover:text-pen">{p.name}</span>
+                      <span className="text-sm text-ink-soft">{KIND_LABEL[p.kind]} · {p.city}</span>
+                    </button>
+                    <span className="shrink-0 text-sm font-medium tabular-nums text-pen">{p.approx ? (me ? `± ${fmtKm(p.km)}` : "") : fmtKm(p.km)}</span>
+                  </div>
+                  {p.address && <p className="mt-1 line-clamp-2 text-xs text-ink-soft">{p.address}</p>}
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <a href={directionsUrl(p)} target="_blank" rel="noopener noreferrer" className="neu-raised-sm inline-flex min-h-10 items-center gap-1.5 rounded-xl px-3 text-sm font-medium hover:text-pen active:neu-pressed">
+                      <Icon name="arrow" size={16} /> Petunjuk arah
+                    </a>
+                    {p.phone && (
+                      <a href={`tel:${p.phone.replace(/[^\d+]/g, "")}`} className="neu-raised-sm inline-flex min-h-10 items-center gap-1.5 rounded-xl px-3 text-sm font-medium hover:text-pen active:neu-pressed">
+                        <Icon name="phone" size={16} /> {p.phone}
+                      </a>
+                    )}
+                  </div>
+                  {p.approx && <p className="mt-2 text-xs text-ink-soft">Titik persisnya belum ada di peta; jarak dihitung dari pusat kota.</p>}
+                </div>
               </li>
             ))}
           </ul>
         </section>
-
-        <section className={`${panel} h-fit p-4 sm:p-5 lg:sticky lg:top-8`} aria-label="Pilih jadwal">
-          <h2 className="text-base font-medium">Pilih waktu</h2>
-          {days.length === 0 ? (
-            <p className="mt-4 text-ink-soft">Belum ada jadwal terbuka untuk konselor ini. Coba konselor lain, atau hubungi hotline jika mendesak.</p>
-          ) : (
-            <>
-              <div className="-mx-2 mt-5 flex gap-3 overflow-x-auto px-2 pb-3 pt-1">
-                {days.map((d) => (
-                  <button
-                    key={dayKey(d)}
-                    onClick={() => setDay(dayKey(d))}
-                    aria-pressed={activeDay === dayKey(d)}
-                    className={`w-16 shrink-0 rounded-2xl py-2 text-center transition-[box-shadow,color] duration-150 ${activeDay === dayKey(d) ? "neu-inset-sm text-pen" : "neu-raised-sm hover:text-pen"}`}
-                  >
-                    <span className="block text-xs capitalize">{fmtDayShort(d)}</span>
-                    <span className="block font-display text-base font-medium">{new Date(d).getDate()}</span>
-                    <span className="block text-[0.68rem]">{fmtDate(d).split(" ")[1]}</span>
-                  </button>
-                ))}
-              </div>
-              <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                {daySlots.map((s) => (
-                  <button key={s.id} onClick={() => { setSlot(s); setDone(false); }} className="rounded-2xl neu-raised-sm py-3 font-medium tabular-nums transition-transform duration-150 hover:-translate-y-px hover:text-pen active:neu-pressed">
-                    {fmtTime(s.start)} - {fmtTime(s.end)}
-                  </button>
-                ))}
-              </div>
-              <p className="mt-4 text-sm text-ink-soft">Sesi berlangsung 60 menit secara daring. Tautan dikirim setelah konselor mengonfirmasi.</p>
-            </>
-          )}
-        </section>
       </div>
 
-      <section className="mt-6" aria-label="Bantuan terdekat"><NearbyHelp campus={user?.campus} /></section>
+      <section aria-label="Bantuan darurat" className={`${panel} mt-6 p-5`}>
+        <p className="font-display text-lg font-medium text-redink">Butuh bantuan sekarang?</p>
+        <ul className="mt-3 grid gap-2 sm:grid-cols-3">
+          {hotlines.map((h) => (
+            <li key={h.phone}>
+              <a href={`tel:${h.phone.replace(/[^\d+]/g, "")}`} className="neu-raised-sm flex h-full flex-col rounded-xl px-4 py-3 hover:text-redink active:neu-pressed">
+                <span className="font-medium">{h.phone}</span>
+                <span className="text-sm text-ink-soft">{h.name}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-      <Modal open={slot !== null} onClose={() => setSlot(null)} title={done ? "Permintaan terkirim" : "Konfirmasi sesi"}>
-        {slot && (done ? (
-          <div className="space-y-4">
-            <p className="flex items-center gap-2 font-semibold text-mint-deep"><Icon name="check" /> Sesi masuk ke kalendermu dengan status menunggu konfirmasi.</p>
-            <p className="text-ink-soft">Konselor biasanya mengonfirmasi dalam 1x24 jam. Kalau keadaan mendesak, jangan menunggu: hubungi hotline.</p>
-            <Button onClick={() => setSlot(null)}>Selesai</Button>
-          </div>
-        ) : (
-          <form onSubmit={confirmBooking} className="space-y-4">
-            <div className="rounded-2xl neu-inset-sm p-4">
-              <p className="font-semibold">{counselor(slot.counselorId).name}</p>
-              <p className="text-sm capitalize text-ink-soft">{fmtDayLong(slot.start)}, {fmtTime(slot.start)} - {fmtTime(slot.end)}</p>
-            </div>
-            <Field label="Yang ingin kamu bicarakan" hint="Opsional. Hanya dibaca oleh konselor yang kamu pilih.">
-              <Textarea name="note" rows={3} maxLength={500} placeholder="Misalnya: sulit tidur sejak task menumpuk" />
-            </Field>
-            <div className="flex justify-end gap-2">
-              <Button type="button" onClick={() => setSlot(null)} variant="outline">Batal</Button>
-              <Button>Minta sesi</Button>
-            </div>
-          </form>
-        ))}
-      </Modal>
+      <section className="mt-6" aria-label="Cari di Google Maps"><NearbyHelp campus={user?.campus} /></section>
+
+      {cities?.[0] && (
+        <p className="mt-6 text-xs text-ink-soft">
+          Sumber: <a href={cities[0].sourceUrl.replace(/[^/]+\/$/, "")} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Direktori Psikologi Klinis IPK Indonesia</a>,
+          diperiksa {fmtDate(cities[0].checkedAt)}. Posisi di peta dari OpenStreetMap dan bisa meleset; selalu hubungi layanannya dulu sebelum datang.
+        </p>
+      )}
     </>
   );
 }
