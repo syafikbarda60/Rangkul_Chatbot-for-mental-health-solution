@@ -107,9 +107,9 @@ export default function Dashboard() {
           <div className="min-w-0 flex-1">
             <p className="text-sm font-medium capitalize text-white/75">{fmtDayLong(now)}</p>
             <h1 className="mt-2 text-[2.2rem] leading-[1.02] md:text-5xl">
-              <em className="font-serif text-[1.25em] font-normal leading-none">{greeting()[0]}</em>{greeting().slice(1)}, {user?.name.split(" ")[0]}.
+              {greeting()}, {user?.name.split(" ")[0]}.
             </h1>
-            <p className="mt-4 max-w-2xl font-serif text-lg leading-snug text-white/90 md:text-xl" aria-live="polite">{say}</p>
+            <p className="mt-4 max-w-2xl text-lg leading-snug text-white/90 md:text-xl" aria-live="polite">{say}</p>
             <div className="mt-5 flex flex-wrap gap-2">
               {checkIn && <Link href="/curhat?mulai=atur" className={buttonVariants({ size: "sm" })}>Bagi waktu task-ku</Link>}
               <Link href="/curhat" className={checkIn ? GHOST : buttonVariants({ size: "sm" })}>{checkIn ? "Ceritakan dulu" : "Curhat ke Rangkul"}</Link>

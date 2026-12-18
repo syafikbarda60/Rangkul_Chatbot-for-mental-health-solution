@@ -49,11 +49,11 @@ export function AuthFrame({ title, lead, children, aside, scene = "dusk", mood =
       </header>
 
       {/* the tagline, split around the form (wide screens) */}
-      <p aria-hidden="true" className={`pointer-events-none absolute left-[5vw] top-1/2 hidden -translate-y-1/2 font-serif text-[clamp(3.5rem,6.2vw,7rem)] leading-[0.92] text-white/90 [text-shadow:0_2px_30px_rgb(21_27_43/0.6)] ${side}`}>
-        Task<br />tertata,
+      <p aria-hidden="true" className={`pointer-events-none absolute left-[5vw] top-1/2 hidden -translate-y-1/2 font-script text-[clamp(3.5rem,6.2vw,7rem)] leading-[0.95] text-white/90 [text-shadow:0_2px_30px_rgb(21_27_43/0.6)] ${side}`}>
+        Plan it.<br />Feel it.
       </p>
-      <p aria-hidden="true" className={`pointer-events-none absolute right-[5vw] top-1/2 hidden -translate-y-1/2 text-right font-serif text-[clamp(3.5rem,6.2vw,7rem)] leading-[0.92] text-white/90 [text-shadow:0_2px_30px_rgb(21_27_43/0.6)] ${side}`}>
-        hati<br /><em className="text-stabilo">lega.</em>
+      <p aria-hidden="true" className={`pointer-events-none absolute right-[5vw] top-1/2 hidden -translate-y-1/2 text-right font-script text-[clamp(3.5rem,6.2vw,7rem)] leading-[0.95] text-white/90 [text-shadow:0_2px_30px_rgb(21_27_43/0.6)] ${side}`}>
+        <em className="not-italic text-stabilo">Live it.</em>
       </p>
 
       <main className={`mx-auto flex w-full flex-col items-center self-center px-5 pb-6 ${wide ? "max-w-[44rem] [--s:clamp(10rem,27vh,17rem)] [@media(max-height:760px)]:[--s:19vh]" : "max-w-[27rem] [--s:clamp(13rem,44vh,27rem)] [@media(max-height:760px)]:[--s:36vh]"}`}>
@@ -62,12 +62,12 @@ export function AuthFrame({ title, lead, children, aside, scene = "dusk", mood =
           <Slime mood={shown} eyes={face === "closed" ? "closed" : face === "peek" ? "peek" : "open"} look={face !== "closed"} tap="" label="" zoom={1.55} lift={0.1} />
         </div>
         <div ref={card} onFocus={sync} onBlur={sync} onClick={sync} className="paper relative w-full rounded-3xl px-6 py-5 text-ink shadow-[0_30px_70px_-24px_rgb(8_12_22/0.75)] sm:px-8 sm:py-6">
-          <h1 className="text-[2rem] leading-[1.04] sm:text-[2.3rem]"><em className="font-serif text-[1.22em] font-normal leading-none">{title[0]}</em>{title.slice(1)}</h1>
-          <p className="mt-2 font-serif text-lg leading-snug text-ink-soft">{lead}</p>
+          <h1 className="text-[2rem] leading-[1.04] sm:text-[2.3rem]">{title}</h1>
+          <p className="mt-2 text-base leading-relaxed text-ink-soft">{lead}</p>
           <div className="mt-5">{children}</div>
         </div>
         {aside && (
-          <div className="mt-4 max-w-sm text-center text-sm [@media(max-height:820px)]:hidden text-white/85 [text-shadow:0_1px_12px_rgb(21_27_43/0.8)] [&_.font-display]:font-serif [&_.font-display]:text-xl [&_.font-display]:font-normal [&_.text-3xl]:text-xl [&_.text-ink-soft]:mt-1 [&_.text-ink-soft]:text-white/70">
+          <div className="mt-4 max-w-sm text-center text-sm [@media(max-height:820px)]:hidden text-white/85 [text-shadow:0_1px_12px_rgb(21_27_43/0.8)] [&_.font-display]:text-lg [&_.font-display]:font-semibold [&_.text-3xl]:text-xl [&_.text-ink-soft]:mt-1 [&_.text-ink-soft]:text-white/70">
             {aside}
           </div>
         )}

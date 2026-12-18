@@ -1,7 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect x="0" y="0" width="64" height="64" rx="16" fill="#3346d3"/>
-  <path d="M23 19 C14.5 25 14.5 39 23 45" fill="none" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round"/>
-  <path d="M41 19 C49.5 25 49.5 39 41 45" fill="none" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round"/>
-  <circle cx="32" cy="32" r="5.4" fill="#ffffff"/>
-  <path d="M25.5 15.5 C29.5 12.6 34.5 12.6 38.5 15.5" fill="none" stroke="#f5e663" stroke-width="4.42" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="arm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d5cf5"/><stop offset="1" stop-color="#3346d3"/></linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18c79b"/><stop offset="1" stop-color="#19a2ad"/></linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffcb3d"/><stop offset="1" stop-color="#ffad0d"/></linearGradient>
+  </defs>
+  <!-- two arms held round someone who lifts theirs, under a warm arc -->
+  <path d="M18.8 16.6A22 22 0 0 0 19.6 49.4M45.2 16.6A22 22 0 0 1 44.4 49.4" fill="none" stroke="url(#arm)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M23.6 11.6Q32 6.6 40.4 11.6" fill="none" stroke="url(#sun)" stroke-width="4.6" stroke-linecap="round"/>
+  <g fill="url(#body)">
+    <path d="M19.3 31.4C19.3 39.6 24.6 43.2 32 43.2S44.7 39.6 44.7 31.4" fill="none" stroke="url(#body)" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M24.6 41.2C27 43.6 26.9 50 21.7 54.2Q32 57.4 42.3 54.2C37.1 50 37 43.6 39.4 41.2Z"/>
+  </g>
+  <circle cx="32" cy="32.4" r="7" fill="url(#arm)"/>
 </svg>

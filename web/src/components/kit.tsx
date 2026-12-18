@@ -15,9 +15,9 @@ export function PageHeader({ title, lead, actions }: { title: string; lead?: str
     <header className="mb-7 flex flex-wrap items-end justify-between gap-4">
       <div ref={ink} className="max-w-2xl">
         {/* the landing's heading voice: a serif initial, a serif lead (DESIGN.md, Typography); written in, then underlined in pen */}
-        <h1 data-ink-text className="text-[2rem] leading-[1.05] md:text-[2.5rem]"><em className="font-serif text-[1.25em] font-normal leading-none">{title[0]}</em>{title.slice(1)}</h1>
+        <h1 data-ink-text className="text-[2rem] leading-[1.05] md:text-[2.5rem]">{title}</h1>
         <PenStroke className="-mt-0.5 h-3 w-40 text-pen md:w-48" />
-        {lead && <p className="mt-2 font-serif text-lg leading-snug text-ink-soft md:text-xl">{lead}</p>}
+        {lead && <p className="mt-2 text-base leading-relaxed text-ink-soft md:text-lg">{lead}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-3">{actions}</div>}
     </header>

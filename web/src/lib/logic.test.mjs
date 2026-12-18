@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { isCrisis, normalize } from "./crisis.ts";
 import { visibleScheduleBlocks, weekLoad } from "./workload.ts";
-import { parseAnnouncement, parseWibDeadline, requestsTaskAddition, statedDeadline } from "./autofill.ts";
+import { parseAnnouncement, parseWibDeadline, requestedTitle, requestsTaskAddition, statedDeadline } from "./autofill.ts";
 import { autoBlocks, proposeBlocks, respond } from "./mock-ai.ts";
 import { proposeTaskPlan } from "./server/schedule.ts";
 import { checkIns } from "./notifications.ts";
@@ -361,4 +361,12 @@ test("help directory: nearest first, city centre stands in for an unknown spot",
   assert.match(directionsUrl(near[1]), /search\/\?api=1&query=rs-b%2C%20semarang/);
   assert.equal(fmtKm(0.42), "420 m");
   assert.equal(fmtKm(3.25), "3,3 km");
+});
+
+test("chat fallback: task title without a comma", () => {
+  assert.equal(requestedTitle("Tolong tambah tugas: presentasi kelompok Biologi hari Kamis jam 10.00"), "presentasi kelompok Biologi");
+  assert.equal(requestedTitle("tambah tugas laporan fisika, deadline besok"), "laporan fisika");
+  assert.equal(requestedTitle("tugas: rangkuman bab 2 besok jam 9"), "rangkuman bab 2");
+  assert.equal(requestedTitle("tambah tugas esai sejarah"), "esai sejarah");
+  assert.equal(requestedTitle("ada tugas dong"), null);
 });

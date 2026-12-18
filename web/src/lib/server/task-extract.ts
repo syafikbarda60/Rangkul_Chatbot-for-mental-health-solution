@@ -1,4 +1,4 @@
-import { parseAnnouncement, parseWibDeadline, requestsTaskAddition, statedDeadline } from "../autofill";
+import { parseAnnouncement, parseWibDeadline, requestedTitle, requestsTaskAddition, statedDeadline } from "../autofill";
 import type { ChatCard, Difficulty, TaskDraft } from "../types";
 import { completeAI, modelJson, unsafeReply } from "./ai";
 
@@ -60,9 +60,10 @@ export type TaskChatReply = { reply: string; source: "model" | "local"; card?: E
 export async function readRequestedTask(text: string, courses: string[], sessionId: string): Promise<TaskChatReply> {
   const [result] = await extract(text, courses, sessionId, true);
   const explicit = statedDeadline(text);
-  const fallback = text.match(/\btugas(?:nya)?\s*:?\s+([^,;\n]+?)(?=\s*(?:[,;\n]|\b(?:deadline|dl|tenggat|mata kuliah|matkul)(?:nya)?\b))/i)?.[1]?.trim();
-  const localDraft = fallback && !/^(?:dong|ke|di|baru untuk|untuk)\b/i.test(fallback)
-    ? { ...parseAnnouncement(text, courses)[0], title: fallback.slice(0, 120), deadline: explicit } : undefined;
+  const fallback = requestedTitle(text);
+  // The local reader takes the date from the text itself ("hari Kamis jam 10.00"), so it may keep it without "deadline".
+  const read = fallback ? parseAnnouncement(text, courses)[0] : undefined;
+  const localDraft = read ? { ...read, title: fallback!.slice(0, 120), deadline: explicit ?? read.deadline } : undefined;
   const draft = result?.draft ?? localDraft;
   const source = result ? "model" : "local";
   if (!draft) return { source, reply: "Aku bisa mencatat tugasmu. Sebutkan judul, tenggat, mata kuliah, dan apa yang harus dikerjakan." };

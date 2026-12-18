@@ -154,14 +154,18 @@ function EndCard({ f }: { f: number }) {
   const mark = key(f, 290, 306);
   return (
     <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", gap: 26, flexDirection: "column" }}>
-      <svg width={150} height={150} viewBox="0 0 32 32" style={{ transform: `scale(${0.6 + mark * 0.4}) rotate(${(1 - mark) * -20}deg)`, opacity: mark }}>
-        <rect width="32" height="32" rx="10" fill={PEN} />
-        <path d="M9 21c-2.5-4-1-10 4-11.5" stroke="#fff" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeDasharray={20} strokeDashoffset={20 * (1 - draw)} />
-        <path d="M23 21c2.5-4 1-10-4-11.5" stroke="#f5e663" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeDasharray={20} strokeDashoffset={20 * (1 - draw)} />
-        <rect x="13" y="14" width="6" height="6" rx="1.6" fill="#fff" style={{ transformOrigin: "16px 17px", transform: `scale(${key(f, 312, 326)})` }} />
+      {/* the mark (components/Logo): the arms draw in, the one held rises, then the head and the arc */}
+      <svg width={150} height={150} viewBox="0 0 64 64" style={{ transform: `scale(${0.6 + mark * 0.4}) rotate(${(1 - mark) * -20}deg)`, opacity: mark }}>
+        <path d="M18.8 16.6A22 22 0 0 0 19.6 49.4M45.2 16.6A22 22 0 0 1 44.4 49.4" fill="none" stroke={PEN} strokeWidth="8" strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - draw} />
+        <g fill="#18b8a0" style={{ transformOrigin: "32px 56px", transform: `scale(${key(f, 306, 320)})` }}>
+          <path d="M19.3 31.4C19.3 39.6 24.6 43.2 32 43.2S44.7 39.6 44.7 31.4" fill="none" stroke="#18b8a0" strokeWidth="4.2" strokeLinecap="round" />
+          <path d="M24.6 41.2C27 43.6 26.9 50 21.7 54.2Q32 57.4 42.3 54.2C37.1 50 37 43.6 39.4 41.2Z" />
+        </g>
+        <circle cx="32" cy="32.4" r="7" fill={PEN} style={{ transformOrigin: "32px 32.4px", transform: `scale(${key(f, 312, 326)})` }} />
+        <path d="M23.6 11.6Q32 6.6 40.4 11.6" fill="none" stroke="#ffb81f" strokeWidth="4.6" strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - key(f, 316, 330)} />
       </svg>
       <MaskedWords text="Rangkul" at={304} f={f} size={72} />
-      <MaskedWords text="Task tertata, hati lega." at={314} f={f} size={28} weight={400} color={SOFT} stagger={3} />
+      <span style={{ fontFamily: "var(--font-yellowtail), cursive" }}><MaskedWords text="Plan it. Feel it. Live it." at={314} f={f} size={34} weight={400} color={SOFT} stagger={3} /></span>
     </AbsoluteFill>
   );
 }
@@ -173,7 +177,7 @@ function Flow() {
   const wipeOut = key(f, 278, 298, TRAVEL);
   const fadeAll = 1 - key(f, DURATION - 12, DURATION);
   return (
-    <AbsoluteFill style={{ background: STONE, fontFamily: "var(--font-mona), system-ui, sans-serif", color: INK, opacity: fadeAll }}>
+    <AbsoluteFill style={{ background: STONE, fontFamily: "var(--font-rethink), system-ui, sans-serif", color: INK, opacity: fadeAll }}>
       {f < 62 && <TitleCard f={f} />}
       {f >= 40 && f < 300 && (
         <AbsoluteFill style={{ clipPath: `circle(${wipeIn * 75 * (1 - wipeOut)}% at 50% 50%)`, transform: `scale(${1 - wipeOut * 0.08})`, filter: wipeOut > 0 ? `blur(${wipeOut * 4}px)` : undefined }}>

@@ -24,9 +24,6 @@ const CHAPTERS: Chapter[] = [
   { id: "cara-kerja", label: "Cara kerja" },
   { id: "keamanan", label: "Keamanan" },
 ];
-// Kept here too: a server page cannot read a plain value exported from a "use client" module.
-const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII"];
-const no = (id: string) => ROMAN[CHAPTERS.findIndex((c) => c.id === id)];
 
 // Course colours, the same the app uses.
 const C = { basdat: "#3346d3", stat: "#1f6e4c", web: "#b0548a" };
@@ -62,21 +59,18 @@ function Thing({ o, className }: { o: Obj; className: string }) {
 }
 const arrow = <Icon name="arrow" size={16} className="transition-transform duration-150 group-hover/button:translate-x-0.5" />;
 
-/** A chapter heading: numeral and label, then a headline whose first letter is a serif swash. */
-/** A chapter heading: numeral and label, then a headline whose first letter is a serif swash. The headline is
- *  written in and underlined in pen as it scrolls into view (landing/Ink), and `mark` is highlighted in the lead. */
+/** A chapter heading: label, then the headline, written in and underlined in pen as it scrolls into view
+ *  (landing/Ink); `mark` is highlighted in the lead. */
 function Head({ id, title, lead, mark, center }: { id: string; title: string; lead: string; mark?: string; center?: boolean }) {
   const [before, after] = mark ? lead.split(mark) : [lead, ""];
   return (
     <>
-      <p className={`flex items-baseline gap-2 text-sm font-medium text-pen ${center ? "justify-center" : ""}`}><span className="font-serif text-base">{no(id)}</span> {CHAPTERS.find((c) => c.id === id)!.label}</p>
+      <p className={`font-script text-[1.7rem] leading-none text-pen ${center ? "text-center" : ""}`}>{CHAPTERS.find((c) => c.id === id)!.label}</p>
       <div data-ink>
-        <h2 id={`${id}-h`} data-ink-text className="mt-3 text-[2.3rem] leading-[1.02] sm:text-5xl">
-          <em className="font-serif text-[1.3em] font-normal leading-none">{title[0]}</em>{title.slice(1)}
-        </h2>
+        <h2 id={`${id}-h`} data-ink-text className="mt-2 text-[2.3rem] leading-[1.02] sm:text-5xl">{title}</h2>
         <PenStroke className={`mt-1 h-3.5 w-44 text-pen sm:w-56 ${center ? "mx-auto" : ""}`} />
       </div>
-      <p className={`mt-4 max-w-lg font-serif text-[1.45rem] leading-snug text-ink ${center ? "mx-auto" : ""}`}>{before}{mark && <mark data-mark>{mark}</mark>}{after}</p>
+      <p className={`mt-4 max-w-lg text-xl leading-relaxed text-ink ${center ? "mx-auto" : ""}`}>{before}{mark && <mark data-mark>{mark}</mark>}{after}</p>
     </>
   );
 }
@@ -95,7 +89,7 @@ function Taped({ children }: { children: React.ReactNode }) {
 /** A handwritten margin note with an arrow down to the screen; both are drawn in as they scroll into view. */
 function MarginNote({ text, flip, center }: { text: string; flip?: boolean; center?: boolean }) {
   return (
-    <div data-ink className={`mb-4 flex items-end gap-1.5 font-serif text-lg italic leading-tight text-pen ${flip ? "" : "flex-row-reverse"} ${center ? "justify-center" : ""}`}>
+    <div data-ink className={`mb-4 flex items-end gap-1.5 font-script text-2xl leading-tight text-pen ${flip ? "" : "flex-row-reverse"} ${center ? "justify-center" : ""}`}>
       <svg viewBox="0 0 40 40" fill="none" aria-hidden="true" className={`size-9 shrink-0 ${flip ? "" : "-scale-x-100"}`}>
         <path data-ink-stroke d="M6 6c12 1 22 9 24 26" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
         <path data-ink-stroke d="M23 27l7 6 4-9" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
@@ -117,10 +111,6 @@ function Tile({ name, children }: { name: string; children: React.ReactNode }) {
   );
 }
 
-/** The chapter's numeral, set huge and faint behind its words: the page reads like a notebook's chapters. */
-function Numeral({ id, right, center }: { id: string; right?: boolean; center?: boolean }) {
-  return <span data-numeral aria-hidden="true" className={`pointer-events-none absolute -top-6 -z-10 select-none font-serif text-[11rem] leading-none text-ink/[0.06] lg:text-[17rem] ${center ? "left-1/2 -translate-x-1/2" : right ? "right-0" : "left-0"}`}>{no(id)}</span>;
-}
 
 /** A chapter, asymmetric: the words and the app's screen swap sides from one chapter to the next; the screen is
  *  taped in straight under a handwritten margin note and drifts against the words as you scroll. The 3D object
@@ -131,8 +121,7 @@ function ObjectChapter({ id, title, lead, mark, note, href, obj, flip, layout, c
   if (layout === "stack") return (
     <section id={id} tabIndex={-1} aria-labelledby={`${id}-h`} className="offscreen-skip wrap scroll-mt-24 overflow-x-clip py-20 outline-none lg:py-32">
       <div className="relative isolate mx-auto max-w-2xl text-center">
-        <Numeral id={id} center />
-        <Thing o={obj} className="mx-auto mb-1 size-36 sm:size-40" />
+        <Thing o={obj} className="mx-auto -mb-2 size-60 sm:size-72" />
         <Head id={id} title={title} lead={lead} mark={mark} center />
         {open}
       </div>
@@ -142,18 +131,17 @@ function ObjectChapter({ id, title, lead, mark, note, href, obj, flip, layout, c
       </Drift>
     </section>
   );
-  // A spread: narrow words low on the left, the screen wide and running off the page's right edge.
+  // A spread: narrow words low on the left, the screen wide on the right.
   if (layout === "wide") return (
     <section id={id} tabIndex={-1} aria-labelledby={`${id}-h`} className="offscreen-skip wrap grid scroll-mt-24 items-end gap-12 overflow-x-clip py-20 outline-none lg:grid-cols-12 lg:py-32">
       <div className="relative isolate lg:col-span-4 lg:mb-16">
-        <Numeral id={id} />
         <div className="relative">
-          <Thing o={obj} className="-ml-3 mb-1 size-36 sm:size-40" />
+          <Thing o={obj} className="-ml-6 -mb-2 size-60 sm:size-72" />
           <Head id={id} title={title} lead={lead} mark={mark} />
           {open}
         </div>
       </div>
-      <Drift by={-40} className="relative lg:col-span-8 lg:col-start-5 lg:-mr-[clamp(20px,5.56vw,80px)]">
+      <Drift by={-40} className="relative lg:col-span-8 lg:col-start-5">
         <MarginNote text={note} />
         <Taped><Tile name={id}>{children}</Tile></Taped>
       </Drift>
@@ -162,9 +150,8 @@ function ObjectChapter({ id, title, lead, mark, note, href, obj, flip, layout, c
   return (
     <section id={id} tabIndex={-1} aria-labelledby={`${id}-h`} className="offscreen-skip wrap grid scroll-mt-24 items-center gap-12 overflow-x-clip py-20 outline-none lg:grid-cols-12 lg:py-32">
       <div className={`relative isolate lg:row-start-1 lg:col-span-5 ${flip ? "lg:col-start-8 lg:mt-24" : "lg:-mt-16"}`}>
-        <Numeral id={id} right={flip} />
         <div className="relative">
-          <Thing o={obj} className={`-ml-3 mb-1 size-36 sm:size-40 ${flip ? "lg:ml-auto lg:-mr-3" : ""}`} />
+          <Thing o={obj} className={`-ml-6 -mb-2 size-60 sm:size-72 ${flip ? "lg:ml-auto lg:-mr-6" : ""}`} />
           <Head id={id} title={title} lead={lead} mark={mark} />
           {open}
         </div>
@@ -178,7 +165,8 @@ function ObjectChapter({ id, title, lead, mark, note, href, obj, flip, layout, c
 }
 
 /** Each fact on its own taped note, straight, at its own height. */
-const NOTE = ["bg-stabilo-wash lg:translate-y-4", "bg-mint lg:-translate-y-3", "bg-pen-wash lg:translate-y-7", "bg-redink-wash lg:-translate-y-1"];
+// each fact note's accent: its pin and the little bar above its number
+const NOTE = ["bg-stabilo", "bg-mint-deep", "bg-pen", "bg-redink"];
 
 export default function Landing() {
   return (
@@ -208,16 +196,15 @@ export default function Landing() {
         <OpeningScene chapters={CHAPTERS} />
         <ChapterRail chapters={CHAPTERS} />
 
-        <div id="isi-bab" className="paper lg:pl-64">
-          <section aria-label="Rangkul dalam angka" className="offscreen-skip wrap pb-10 pt-6">
+        <div id="isi-bab" className="paper overflow-x-clip lg:pl-64">
+          <section aria-label="Rangkul dalam angka" className="wrap pb-10 pt-10">
             <FactNotes facts={FACTS} looks={NOTE} />
           </section>
 
           {/* I. The slime reads a feeling as it is typed: the same reading the curhat page uses */}
           <section id="curhat" tabIndex={-1} aria-labelledby="curhat-h" className="offscreen-skip wrap grid scroll-mt-24 items-center gap-12 py-20 outline-none lg:grid-cols-12 lg:py-28">
             <div className="relative isolate lg:col-span-5">
-              <Numeral id="curhat" />
-              <Thing o={{ src: M("heart"), loop: ["Float", "Breathe_4_4"], tap: "Love_Burst", tilt: 0.1 }} className="-ml-3 mb-1 size-36 sm:size-40" />
+              <Thing o={{ src: M("heart"), loop: ["Float", "Breathe_4_4"], tap: "Love_Burst", tilt: 0.1 }} className="-ml-6 -mb-2 size-60 sm:size-72" />
               <Head id="curhat" title="Teman curhat yang ikut merasakan" mark="membaca perasaan" lead="Rangkul membaca perasaan dari kata-katamu dan menjawab dengan wajahnya: ikut bernapas saat kamu cemas, menemani saat sedih, merayakan kabar baikmu." />
               <p className="mt-4 max-w-lg text-sm text-ink-soft">Asisten AI, bukan psikolog. Pesan berisiko selalu dijawab hotline terverifikasi.</p>
             </div>
@@ -228,7 +215,7 @@ export default function Landing() {
             <TaskDemo tasks={[["Normalisasi tabel 3NF", "Basis Data", C.basdat, "lewat 1 hari"], ["Laporan praktikum uji-t", "Statistika", C.stat, "2 hari lagi"], ["Landing page responsif", "Pemrograman Web", C.web, "2 hari lagi"]]} />
           </ObjectChapter>
 
-          <ObjectChapter layout="wide" id="kalender" title="Hari yang padat terlihat duluan" mark="langsung kelihatan" note="Kamis-nya numpuk, kan?" lead="Tenggat, blok belajar yang bisa dijadwalkan otomatis, dan sesi konsultasi. Kamis yang menumpuk langsung kelihatan." href="/daftar" obj={{ src: M("desk-calendar"), loop: ["Idle"], every: ["Flip", 4], tap: "Highlight", tilt: 0.3 }}>
+          <ObjectChapter layout="wide" id="kalender" title="Hari yang padat terlihat duluan" mark="langsung kelihatan" note="Kamis-nya numpuk, kan?" lead="Tenggat dan blok belajar yang bisa dijadwalkan otomatis. Kamis yang menumpuk langsung kelihatan." href="/daftar" obj={{ src: M("desk-calendar"), loop: ["Idle"], every: ["Flip", 4], tap: "Highlight", tilt: 0.3 }}>
             <WeekDemo />
           </ObjectChapter>
 
@@ -251,12 +238,11 @@ export default function Landing() {
           {/* VI. How it works: three steps beside the Remotion demo */}
           <section id="cara-kerja" data-pin tabIndex={-1} aria-labelledby="cara-kerja-h" className="offscreen-skip wrap grid scroll-mt-24 items-center gap-12 overflow-x-clip py-20 outline-none lg:grid-cols-12 lg:py-28">
             <div className="relative isolate min-w-0 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:mt-20">
-              <Numeral id="cara-kerja" right />
-              <Thing o={{ src: M("laptop"), intro: "Open", loop: ["Typing"], tilt: 0.35 }} className="-ml-3 mb-1 size-36 sm:size-40 lg:ml-auto lg:-mr-3" />
+              <Thing o={{ src: M("laptop"), intro: "Open", loop: ["Typing"], tilt: 0.35 }} className="-ml-6 -mb-2 size-60 sm:size-72 lg:ml-auto lg:-mr-6" />
               <Head id="cara-kerja" title="Dari pengumuman ke jadwal belajar" mark="jadi punya rencana" lead="Tempel, lihat, terima. Tiga langkah, dan minggu yang padat jadi punya rencana." />
               <ol data-steps className="mt-6 space-y-3">
                 {["Tempel pengumuman guru, dosen, atau atasan, periksa task-nya", "Lihat hari yang menumpuk di board dan kalender", "Terima blok belajar 90 menit dari Rangkul"].map((s, i) => (
-                  <li key={s} className="flex items-baseline gap-3 text-[0.95rem]"><span className="font-serif text-lg text-pen">{ROMAN[i]}.</span>{s}</li>
+                  <li key={s} className="flex items-baseline gap-3 text-[0.95rem]"><span className="font-semibold text-pen">{i + 1}.</span>{s}</li>
                 ))}
               </ol>
             </div>
@@ -270,8 +256,7 @@ export default function Landing() {
           {/* VII. Safety: the real crisis card beside three promises */}
           <section id="keamanan" tabIndex={-1} aria-labelledby="keamanan-h" className="offscreen-skip wrap grid scroll-mt-24 items-center gap-12 py-20 outline-none lg:grid-cols-12 lg:py-28">
             <div className="relative isolate min-w-0 lg:col-span-6">
-              <Numeral id="keamanan" />
-              <Thing o={{ src: M("shield"), loop: ["Idle"], every: ["Shine", 6], tap: "Protect" }} className="-ml-3 mb-1 size-36 sm:size-40" />
+              <Thing o={{ src: M("shield"), loop: ["Idle"], every: ["Shine", 6], tap: "Protect" }} className="-ml-6 -mb-2 size-60 sm:size-72" />
               <Head id="keamanan" title="Curhat dan jurnalmu tetap milikmu" mark="data sensitif" lead="Isi curhat dan jurnal adalah data sensitif. Rangkul memperlakukannya seperti itu sejak awal." />
               <ul className="mt-6 grid gap-3">
                 {SAFETY.map((x) => (
@@ -297,7 +282,7 @@ export default function Landing() {
               <Thing o={{ src: M("campus-bench"), loop: ["Breeze"], every: ["Bird_Visit", 8], tilt: 0.25 }} className="absolute right-[8%] top-[6%] size-56 max-md:hidden" />
               <Thing o={{ src: M("paper-plane"), intro: "Fold", loop: ["Fly"], tap: "Loop" }} className="absolute left-[5%] top-[6%] size-28 max-sm:right-4 max-sm:left-auto" />
               <div data-ink className="relative max-w-md rounded-2xl bg-background/70 p-5 backdrop-blur-sm">
-                <h2 id="tutup-h" data-ink-text className="text-3xl leading-tight sm:text-[2.4rem]">Minggu depan tidak harus <em className="font-serif font-normal">seberat ini</em></h2>
+                <h2 id="tutup-h" data-ink-text className="text-3xl leading-tight sm:text-[2.4rem]">Minggu depan tidak harus <em className="font-script text-[1.15em] font-normal not-italic text-pen">seberat ini</em></h2>
                 <p className="mt-2 text-ink-soft">Buat akun dalam satu menit, lalu tempel pengumuman pertamamu.</p>
               </div>
               <Link href="/daftar" className={`${buttonVariants({ size: "lg" })} relative shrink-0`}>Buat akun gratis {arrow}</Link>
@@ -308,7 +293,7 @@ export default function Landing() {
             <div className="grid gap-8 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-4">
               <div className="lg:col-span-2">
                 <Logo />
-                <p className="mt-3 max-w-sm text-sm text-ink-soft">Task tertata, hati lega. Rangkul bukan pengganti psikolog atau layanan darurat.</p>
+                <p className="mt-3 max-w-sm text-sm text-ink-soft"><span className="block font-script text-2xl text-pen">Plan it. Feel it. Live it.</span>Rangkul bukan pengganti psikolog atau layanan darurat.</p>
               </div>
               <nav aria-label="Produk" className="grid content-start gap-2 text-sm">
                 <p className="font-medium">Produk</p>

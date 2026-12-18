@@ -5,7 +5,6 @@
 //  [data-mark]          a highlighter swipe over a phrase
 //  [data-count]         numbers that count up
 //  [data-tape]          washi tape slapped on when its screen appears
-//  [data-numeral]       the faint chapter numbers drifting with the scroll
 //  [data-float]         3D objects floating slower than the page, with a slight sway
 //  [data-wipe]          screens opening from a smaller rounded window as they scroll in (a mask reveal)
 //  [data-pin]           a section held while its [data-steps] light up one by one (wide screens)
@@ -39,8 +38,6 @@ export function LandingInk() {
       });
       all("[data-tape]").forEach((el) =>
         gsap.from(el, { autoAlpha: 0, scale: 1.5, y: -14, duration: 0.5, ease: "back.out(2.2)", delay: el.matches(":nth-of-type(2)") ? 0.12 : 0, scrollTrigger: onView(el, "top 85%") }));
-      all("[data-numeral]").forEach((el) =>
-        gsap.fromTo(el, { yPercent: 25 }, { yPercent: -25, ease: "none", scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: true } }));
       all("[data-float]").forEach((el) =>
         gsap.fromTo(el, { yPercent: 18, rotate: -3 }, { yPercent: -18, rotate: 3, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.8 } }));
       all("[data-wipe]").forEach((el) =>

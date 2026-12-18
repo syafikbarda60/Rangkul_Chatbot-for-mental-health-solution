@@ -67,7 +67,7 @@ export default function Profil() {
       <div className="grid gap-5 lg:grid-cols-2">
         <section className={`${panel} p-6`}>
           <h2 className="text-base font-medium">Data diri</h2>
-          <form key={`${user?.id}-${user?.status}`} onSubmit={save} className="mt-4 space-y-4">
+          <form method="post" key={`${user?.id}-${user?.status}`} onSubmit={save} className="mt-4 space-y-4">
             <Field label="Nama panggilan"><Input name="name" required defaultValue={user?.name} /></Field>
             <Field label="Email"><Input value={user?.email ?? ""} disabled /></Field>
             <Field label="Kamu seorang">

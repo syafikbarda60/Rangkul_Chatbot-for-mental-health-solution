@@ -59,7 +59,7 @@ export default function Masuk() {
     >
       <GoogleButton />
       <div className="my-5"><OrLine /></div>
-      <form onSubmit={submit} onChange={() => error && setError("")} className="space-y-4">
+      <form method="post" onSubmit={submit} onChange={() => error && setError("")} className="space-y-4">
         <Field label="Email"><Input name="email" type="email" required autoComplete="email" defaultValue={user?.email} placeholder="nama@email.com" /></Field>
         <Field label="Kata sandi"><PasswordInput name="password" required autoComplete="current-password" /></Field>
         <Link href="/lupa-sandi" className="block text-right text-sm font-semibold text-pen hover:underline">Lupa kata sandi?</Link>

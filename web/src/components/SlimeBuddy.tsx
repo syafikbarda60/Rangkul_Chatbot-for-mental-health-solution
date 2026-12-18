@@ -29,7 +29,7 @@ function lineFor(path: string, s: ReturnType<typeof useRangkul>, now: number): S
   if (path.startsWith("/perasaan")) return { mood: "empathy", text: "Semua perasaan boleh hadir di sini, yang cerah maupun yang berat." };
   if (path.startsWith("/napas")) return { mood: "calm-breathing", text: "Tarik napas pelan-pelan bareng aku, ya." };
   if (path.startsWith("/asesmen")) return { mood: "thinking", text: "Ini bukan diagnosis, cuma cara mengenal dirimu sedikit lebih dekat." };
-  if (path.startsWith("/konsultasi")) return { mood: "hug", text: "Ngobrol dengan konselor itu langkah yang berani." };
+  if (path.startsWith("/konsultasi")) return { mood: "hug", text: "Mencari bantuan itu langkah yang berani." };
   if (path.startsWith("/notifikasi")) return { mood: "surprised", text: "Ini kabar terbaru buatmu." };
   if (path.startsWith("/profil")) return { mood: "shy", text: "Datamu hanya bisa dibaca oleh kamu." };
   return { mood: "idle", text: "Aku di sini kalau kamu butuh." };

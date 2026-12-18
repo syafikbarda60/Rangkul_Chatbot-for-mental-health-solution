@@ -59,7 +59,7 @@ export default function Daftar() {
     return (
       <AuthFrame wide scene="day" mood="Thinking" title="Sebelum mulai" lead="Baca dulu bagaimana Rangkul memakai datamu." aside={aside}>
         <ul className="grid gap-3 text-[0.9rem] sm:grid-cols-3 sm:gap-5">
-          <li className="flex gap-3 sm:flex-col sm:gap-2"><Icon name="lock" className="mt-0.5 shrink-0 text-pen" /><span>Isi curhat dienkripsi saat disimpan. Task, kalender, dan jurnal tersimpan di browser ini.</span></li>
+          <li className="flex gap-3 sm:flex-col sm:gap-2"><Icon name="lock" className="mt-0.5 shrink-0 text-pen" /><span>Isi curhat dan jurnal dienkripsi saat disimpan, dan semua datamu hanya bisa dibuka dari akunmu.</span></li>
           <li className="flex gap-3 sm:flex-col sm:gap-2"><Icon name="spark" className="mt-0.5 shrink-0 text-pen" /><span>Untuk membalas, Rangkul dapat mengirim pesan, riwayat sesi, dan ringkasan task ke penyedia AI. Jurnal hanya dibagikan saat kamu memilihnya.</span></li>
           <li className="flex gap-3 sm:flex-col sm:gap-2"><Icon name="trash" className="mt-0.5 shrink-0 text-pen" /><span>Kamu bisa menghapus sesi curhat, jurnal, atau seluruh akun kapan saja dari halaman Profil.</span></li>
         </ul>
@@ -90,7 +90,7 @@ export default function Daftar() {
     <AuthFrame wide alert={!!error} scene="day" mood="Excited" title="Buat akun Rangkul" lead="Gratis untuk siapa saja yang ingin minggunya lebih tertata." aside={aside}>
       <GoogleButton label="Daftar dengan Google" />
       <div className="my-5"><OrLine /></div>
-      <form onSubmit={next} className="space-y-4">
+      <form method="post" onSubmit={next} className="space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Nama panggilan"><Input name="name" required autoComplete="nickname" placeholder="Dina" /></Field>
           <Field label="Email"><Input name="email" type="email" required autoComplete="email" placeholder="nama@email.com" /></Field>

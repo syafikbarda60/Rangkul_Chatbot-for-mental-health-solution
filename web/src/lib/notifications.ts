@@ -39,7 +39,7 @@ export function checkIns(s: Pick<State, "journals" | "sessions" | "lastCrisisAt"
   // Three heavy or tired days among the last five entries this week.
   const week = s.journals.filter((j) => since(j.createdAt) < 7 * DAY).sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt)).slice(0, 5);
   if (week.filter((j) => j.mood === "berat" || j.mood === "lelah").length >= 3) {
-    out.push({ id: `streak-${week[0].id}`, title: "Beberapa hari ini terasa berat", body: "Bicara dengan psikolog bisa membantu. Jadwalkan sesi atau cari layanan terdekat.", href: "/konsultasi", tone: "warn" });
+    out.push({ id: `streak-${week[0].id}`, title: "Beberapa hari ini terasa berat", body: "Bicara dengan psikolog bisa membantu. Cari layanan terdekat di Konsultasi.", href: "/konsultasi", tone: "warn" });
   }
 
   const today = now.toDateString();

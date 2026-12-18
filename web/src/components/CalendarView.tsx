@@ -95,7 +95,6 @@ export function CalendarView({ onTask }: { onTask: (t: Task) => void }) {
       <div className="mb-5 flex flex-wrap gap-4 text-xs font-medium text-ink-soft">
         <span className="flex items-center gap-1.5"><span className="size-3 rounded bg-pen" /> Saran AI</span>
         <span className="flex items-center gap-1.5"><span className="size-3 rounded bg-mint" /> Blok buatanmu</span>
-        <span className="flex items-center gap-1.5"><span className="size-3 rounded bg-ink" /> Konsultasi</span>
         <span className="flex items-center gap-1.5"><span className="size-3 rounded border-2 border-redink" /> Tenggat</span>
       </div>
 
@@ -189,7 +188,7 @@ export function CalendarView({ onTask }: { onTask: (t: Task) => void }) {
       )}
 
       <Modal open={adding} onClose={() => setAdding(false)} title="Tambah blok belajar">
-        <form onSubmit={addBlock} className="space-y-4">
+        <form method="post" onSubmit={addBlock} className="space-y-4">
           <Field label="Untuk task">
             <NativeSelect name="task" defaultValue="">
               <option value="">Tidak terkait task</option>

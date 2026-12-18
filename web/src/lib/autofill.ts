@@ -19,6 +19,14 @@ const DEADLINE = /\b(?:deadline|dl|tenggat|batas|dikumpul(?:kan)?)(?:nya)?\s*[:=
 export const mentionsTaskAddition = (text: string) => ADD_TASK.test(text);
 export const requestsTaskAddition = (text: string) => DIRECT_ADD.test(text) && !CANCEL_ADD.test(text);
 
+/** The title in "tambah tugas: X ..." when the AI model is out: up to a comma, or to where the deadline or
+ *  the course starts ("hari Kamis", "besok", "jam 10", "deadline", "matkul"). Null for "tugas dong" and the like. */
+export function requestedTitle(text: string): string | null {
+  const stop = String.raw`deadline|dl|tenggat|mata kuliah|matkul|hari|besok|lusa|nanti|tanggal|tgl|jam|pukul|senin|selasa|rabu|kamis|jumat|jum'at|sabtu|minggu`;
+  const title = text.match(new RegExp(String.raw`\btugas(?:nya)?\s*:?\s+([^,;\n]+?)(?=\s*(?:[,;\n]|\b(?:${stop})(?:nya)?\b)|\s*$)`, "i"))?.[1]?.trim();
+  return title && !/^(?:dong|ke|di|baru untuk|untuk|baru)\b/i.test(title) ? title : null;
+}
+
 export function statedDeadline(text: string, now = new Date()): string | null {
   const match = DEADLINE.exec(text);
   if (!match) return null;

@@ -423,7 +423,7 @@ export default function Curhat() {
         <p className="text-xs text-ink-soft">{status}</p>
       </div>
       <div className="rounded-xl bg-white/80 p-3.5 shadow-[0_1px_1px_rgb(0_0_0/0.08)]">
-        <p className="font-serif text-lg leading-snug" aria-live="polite">{say}</p>
+        <p className="text-lg font-medium leading-snug" aria-live="polite">{say}</p>
         <p className="mt-1 text-xs text-ink-soft">{heard ? `Kamu terdengar ${heard}. ` : ""}Dibaca dari kata-katamu, bukan diagnosis.</p>
         <div className="neu-inset-sm mt-3 h-2.5 overflow-hidden rounded-full p-0.5" role="meter" aria-valuemin={0} aria-valuemax={10} aria-valuenow={level} aria-label="Tingkat beban dari percakapan">
           <div className="h-full rounded-full transition-all duration-700" style={{ width: `${Math.max(level, 0.5) * 10}%`, background: level >= 7 ? "var(--color-redink)" : level >= 4 ? "#e0b31c" : "var(--color-mint-deep)" }} />
@@ -448,7 +448,7 @@ export default function Curhat() {
             <p className="text-sm font-medium text-redink">Ingin ditindaklanjuti konselor?</p>
             <p className="mt-1 text-xs text-ink-soft">Isi curhat tidak ikut dibagikan.</p>
             <div className="mt-3 flex items-center gap-3">
-              <Link href="/konsultasi" className={buttonVariants({ variant: "destructive", size: "sm" })}>Jadwalkan konsultasi</Link>
+              <Link href="/konsultasi" className={buttonVariants({ variant: "destructive", size: "sm" })}>Cari psikolog terdekat</Link>
               <Link href="/bantuan" className="text-sm font-medium text-redink underline">Hotline</Link>
             </div>
           </>
@@ -574,7 +574,7 @@ export default function Curhat() {
             <div className={`mt-3 rounded-xl bg-white p-4 shadow-sm ${info ? "xl:hidden" : ""}`}>
               <p className="font-medium text-redink">Kedengarannya sangat berat. Mau konselor menghubungimu?</p>
               <div className="mt-2 flex flex-wrap gap-2">
-                <Link href="/konsultasi" className={buttonVariants({ variant: "destructive", size: "sm" })}>Jadwalkan konsultasi</Link>
+                <Link href="/konsultasi" className={buttonVariants({ variant: "destructive", size: "sm" })}>Cari psikolog terdekat</Link>
                 <Link href="/bantuan" className={buttonVariants({ variant: "outline", size: "sm" })}>Lihat hotline</Link>
               </div>
             </div>
@@ -599,7 +599,7 @@ export default function Curhat() {
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <Link href="/bantuan" className={buttonVariants({ variant: "destructive", size: "sm" })}>Bantuan terdekat</Link>
-                <Link href="/konsultasi" className={buttonVariants({ variant: "outline", size: "sm" })}>Jadwalkan konsultasi</Link>
+                <Link href="/konsultasi" className={buttonVariants({ variant: "outline", size: "sm" })}>Cari psikolog terdekat</Link>
               </div>
             </div>
           </div>
@@ -651,7 +651,7 @@ export default function Curhat() {
               </div>
               {selectedJournal && <p className="mt-2">Mood jurnal ini dikirim ke AI untuk satu balasan Curhat atau usulan jadwal.</p>}
             </details>
-            <form onSubmit={(e) => { e.preventDefault(); send(text); }} className="flex items-end gap-1.5">
+            <form method="post" onSubmit={(e) => { e.preventDefault(); send(text); }} className="flex items-end gap-1.5">
               <textarea
                 value={text}
                 onChange={(e) => setText(e.target.value)}

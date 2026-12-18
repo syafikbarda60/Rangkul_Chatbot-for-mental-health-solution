@@ -92,7 +92,7 @@ export function TaskForm({ task, courses, onDone }: { task?: Task; courses: Stat
   }
 
   return (
-    <form onSubmit={save} className="space-y-4">
+    <form method="post" onSubmit={save} className="space-y-4">
       <Field label="Judul task"><Input name="title" required maxLength={120} defaultValue={task?.title} placeholder="PR Matematika halaman 45" /></Field>
       <Field label="Topik" hint="Misalnya pelajaran, proyek kerja, organisasi, atau urusan pribadi. Ketik nama baru untuk menambah.">
         <Suggest name="course" maxLength={60} defaultValue={courses.find((c) => c.id === task?.courseId)?.name} placeholder="Matematika, Organisasi… (boleh kosong)" options={[...new Set([...courses.map((c) => c.name), ...SUBJECT_IDEAS])]} />

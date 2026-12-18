@@ -28,13 +28,13 @@ export default function LupaSandi() {
       aside={<p className="font-display text-3xl font-medium leading-tight">Tenang, task dan ceritamu tetap aman.</p>}
     >
       {step === "email" && (
-        <form onSubmit={(e) => { e.preventDefault(); setStep("kode"); }} className="space-y-4">
+        <form method="post" onSubmit={(e) => { e.preventDefault(); setStep("kode"); }} className="space-y-4">
           <Field label="Email"><Input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" /></Field>
           <Button className="w-full">Kirim kode</Button>
         </form>
       )}
       {step === "kode" && (
-        <form onSubmit={reset} className="space-y-4">
+        <form method="post" onSubmit={reset} className="space-y-4">
           <Field label="Kode verifikasi"><input name="otp" inputMode="numeric" maxLength={6} required className={`${input} tracking-[0.4em]`} autoComplete="one-time-code" /></Field>
           <Field label="Kata sandi baru"><PasswordInput name="password" required autoComplete="new-password" /></Field>
           {error && <p role="alert" className="text-sm font-semibold text-redink">{error}</p>}

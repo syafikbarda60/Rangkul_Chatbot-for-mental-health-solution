@@ -69,7 +69,7 @@ export default function Tugas() {
     <>
       <PageHeader
         title="Task"
-        lead="Semua tenggat, blok belajar, dan sesi konsultasi di satu tempat. Seret kartu untuk mengubah status."
+        lead="Semua tenggat dan blok belajar di satu tempat. Seret kartu untuk mengubah status."
         actions={
           <>
             <Button variant="outline" onClick={() => setPasting(true)}><Icon name="paste" size={18} /> Tempel pengumuman</Button>

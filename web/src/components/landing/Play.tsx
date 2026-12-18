@@ -1,51 +1,118 @@
 "use client";
-// The landing's interactions: each answers something the visitor does. The fact notes can be picked up
-// and moved, tasks tick off with a little burst, the heavy Thursday spreads out when asked, a tapped mood
+// The landing's interactions: each answers something the visitor does. The fact notes gather onto a
+// planner board as you scroll, tasks tick off with a little burst, the heavy Thursday spreads out when asked, a tapped mood
 // moves today's point on the graph, and fireflies scatter from the pointer at night. Transforms only, so
 // they stay cheap; all of it rests under reduced motion.
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion, type MotionValue } from "motion/react";
+import { AnimatePresence, LayoutGroup, motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/Icon";
 
 const C = { basdat: "#3346d3", stat: "#1f6e4c", web: "#b0548a", org: "#c77a12" };
 const SPRING = { type: "spring", stiffness: 380, damping: 30 } as const;
 
-/** Mouse and trackpad only: touch keeps its scroll, and a finger has no hover to answer. */
-function useFinePointer() {
-  const [fine, setFine] = useState(false);
-  // eslint-disable-next-line react-hooks/set-state-in-effect -- read once after mount: the server has no pointer
-  useEffect(() => setFine(matchMedia("(pointer: fine)").matches), []);
-  return fine;
+// Where each note is tossed from (vw/vh away from its slot), how it spins and flips on the way, and its tilt once pinned.
+const TOSS = [
+  { x: -38, y: -70, r: -70, ry: 60, end: -2 },
+  { x: 18, y: 85, r: 55, ry: -70, end: 1.5 },
+  { x: -22, y: 95, r: -40, ry: 80, end: -1 },
+  { x: 40, y: -80, r: 85, ry: -55, end: 2.5 },
+];
+// Soft extruded shapes drifting past at three depths: farther ones smaller, slower and fainter (left in vw, travel in
+// vh). Some carry a dot of accent colour, as if a button had come loose from the app.
+const SCRAPS = [
+  { l: 6, w: 30, h: 30, d: 0.5, spin: 160, r: "rounded-xl", dot: "bg-stabilo", z: "z-0", o: 0.6 },
+  { l: 22, w: 18, h: 18, d: 0.35, spin: -220, r: "rounded-full", dot: "", z: "z-0", o: 0.5 },
+  { l: 46, w: 40, h: 16, d: 0.45, spin: 200, r: "rounded-full", dot: "bg-pen", z: "z-0", o: 0.55 },
+  { l: 70, w: 34, h: 34, d: 0.6, spin: -140, r: "rounded-2xl", dot: "", z: "z-0", o: 0.6 },
+  { l: 88, w: 20, h: 20, d: 0.4, spin: 260, r: "rounded-full", dot: "bg-redink", z: "z-0", o: 0.5 },
+  { l: 10, w: 72, h: 72, d: 1.5, spin: -90, r: "rounded-[22px]", dot: "bg-mint-deep", z: "z-20", o: 1 },
+  { l: 82, w: 58, h: 58, d: 1.7, spin: 120, r: "rounded-full", dot: "bg-stabilo", z: "z-20", o: 1 },
+  { l: 56, w: 90, h: 34, d: 1.25, spin: -160, r: "rounded-full", dot: "", z: "z-20", o: 1 },
+];
+
+/** A soft shape drifting through the scene; the near ones rush past in front of the board. */
+function Scrap({ s, p }: { s: (typeof SCRAPS)[number]; p: MotionValue<number> }) {
+  const y = useTransform(p, [0, 1], [`${60 * s.d}vh`, `${-140 * s.d}vh`]);
+  const rotate = useTransform(p, [0, 1], [0, s.spin]);
+  return (
+    <motion.span aria-hidden="true" style={{ y, rotate, left: `${s.l}vw`, width: s.w, height: s.h, opacity: s.o }} className={`neu-raised pointer-events-none absolute top-full grid place-items-center ${s.r} ${s.z}`}>
+      {s.dot && <span className={`size-2 rounded-full ${s.dot}`} />}
+    </motion.span>
+  );
 }
 
-/** The facts on taped notes you can pick up and move around the strip; held, a note straightens and lifts. */
-export function FactNotes({ facts, looks }: { facts: { k: string; d: string }[]; looks: string[] }) {
-  const box = useRef<HTMLDListElement>(null);
-  const fine = useFinePointer();
-  const reduced = useReducedMotion();
-  const drag = fine && !reduced;
+/** One fact note: tossed in from off screen, it tumbles, swings past its slot and settles; then the pin goes in. */
+function BoardNote({ f, look, i, p }: { f: { k: string; d: string }; look: string; i: number; p: MotionValue<number> }) {
+  const s = TOSS[i % TOSS.length];
+  const from = 0.14 + i * 0.12, to = from + 0.3;
+  const t = useTransform(p, [from, to], [0, 1], { clamp: true });
+  // ease-out: fast through the air, soft at the board, with a small overshoot past the slot
+  const x = useTransform(t, [0, 0.75, 0.9, 1], [`${s.x}vw`, `${-s.x * 0.04}vw`, `${s.x * 0.015}vw`, "0vw"]);
+  const y = useTransform(t, [0, 0.75, 0.9, 1], [`${s.y}vh`, `${-s.y * 0.03}vh`, `${s.y * 0.01}vh`, "0vh"]);
+  const rotate = useTransform(t, [0, 0.45, 0.8, 1], [s.r, -s.r * 0.35, s.end - s.r * 0.06, s.end]);
+  const rotateY = useTransform(t, [0, 0.6, 1], [s.ry, -s.ry * 0.2, 0]);
+  const scale = useTransform(t, [0, 0.7, 0.88, 1], [1.7, 1.04, 0.97, 1]);
+  // lifted high off the board in the air, then pressed down to a soft resting extrusion
+  const shadow = useTransform(t, [0, 0.8, 1], ["26px 26px 48px var(--neu-lo), -26px -26px 48px var(--neu-hi)", "10px 10px 22px var(--neu-lo), -10px -10px 22px var(--neu-hi)", "5px 5px 12px var(--neu-lo), -5px -5px 12px var(--neu-hi)"]);
+  const pin = useTransform(p, [to + 0.02, to + 0.06], [0, 1], { clamp: true });
+  const pinY = useTransform(pin, [0, 1], [-18, 0]);
   return (
-    <>
-      <dl ref={box} className="grid grid-cols-2 gap-x-4 gap-y-6 pt-4 lg:grid-cols-4 lg:gap-x-8">
-        {facts.map((f, i) => (
-          <motion.div
-            key={f.k}
-            drag={drag}
-            dragConstraints={box}
-            dragElastic={0.2}
-            dragTransition={{ bounceStiffness: 300, bounceDamping: 18 }}
-            whileHover={drag ? { y: -4 } : undefined}
-            whileDrag={{ scale: 1.06, rotate: 0, zIndex: 20, boxShadow: "6px 24px 40px rgb(110 95 75 / 0.35)" }}
-            className={`relative rounded-[3px] px-5 pb-5 pt-6 shadow-[2px_8px_18px_rgb(110_95_75/0.22)] ${drag ? "cursor-grab active:cursor-grabbing" : ""} ${looks[i]}`}
-          >
-            <span data-tape aria-hidden="true" className="absolute -top-2.5 left-1/2 h-5 w-16 -translate-x-1/2 -rotate-3 bg-white/55 shadow-sm" />
-            <dt className="font-serif text-[2.2rem] leading-none text-ink">{/^\d+/.test(f.k) ? <><span data-count={f.k.match(/^\d+/)![0]}>{f.k.match(/^\d+/)![0]}</span>{f.k.replace(/^\d+/, "")}</> : f.k}</dt>
-            <dd className="mt-2 text-sm leading-snug text-ink/75">{f.d}</dd>
+    <motion.div style={{ x, y, rotate, rotateY, scale, boxShadow: shadow, transformPerspective: 900 }} className="relative z-10 rounded-2xl bg-[var(--neu-bg)] px-5 pb-5 pt-7 will-change-transform">
+      {/* the pin: a raised button with the note's colour in its centre */}
+      <motion.span aria-hidden="true" style={{ opacity: pin, y: pinY }} className="neu-raised-sm absolute left-1/2 top-2 grid size-5 -translate-x-1/2 place-items-center rounded-full">
+        <span className={`size-2 rounded-full ${look}`} />
+      </motion.span>
+      <span aria-hidden="true" className={`mb-3 block h-1.5 w-8 rounded-full ${look}`} />
+      <dt className="font-display text-[2.2rem] font-semibold leading-none text-ink">{f.k}</dt>
+      <dd className="mt-2 text-sm leading-snug text-ink/75">{f.d}</dd>
+    </motion.div>
+  );
+}
+
+/** The facts as notes tossed across the page. The scene holds while you scroll about two screens: the planner
+ *  board swings up from flat, scraps of paper drift past at three depths, the notes tumble in one by one and get
+ *  pinned, then a marker writes the board's title and rings the last note. Scrubbed, so scrolling back up throws
+ *  them all off again. Under reduced motion it is simply the pinned board. */
+export function FactNotes({ facts, looks }: { facts: { k: string; d: string }[]; looks: string[] }) {
+  const track = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: track, offset: ["start 0.6", "end end"] });
+  const smooth = useSpring(scrollYProgress, { stiffness: 110, damping: 24, restDelta: 0.0005 });
+  const still = useMotionValue(1);
+  const p = reduced ? still : smooth;
+  const rotateX = useTransform(p, [0, 0.22], [58, 0], { clamp: true });
+  const boardY = useTransform(p, [0, 0.22], ["18vh", "0vh"], { clamp: true });
+  const boardScale = useTransform(p, [0, 0.22], [0.78, 1], { clamp: true });
+  const write = useTransform(p, [0.86, 0.94], [0, 1], { clamp: true });
+  const title = useTransform(write, (v) => `inset(0 ${100 - v * 100}% 0 0)`);
+  const ring = useTransform(p, [0.93, 1], [0, 1], { clamp: true });
+  return (
+    <div ref={track} className={reduced ? "" : "h-[260vh]"}>
+      <div className={`flex items-center ${reduced ? "" : "sticky top-0 h-dvh"}`}>
+        {!reduced && SCRAPS.map((s, i) => <Scrap key={i} s={s} p={p} />)}
+        <div className="relative w-full [perspective:1400px]">
+          <motion.div style={{ rotateX, y: boardY, scale: boardScale }} className="origin-bottom">
+            <div className="neu-raised rounded-[30px] p-3 sm:p-4">
+            <div className="neu-inset rounded-[22px] p-5 sm:p-8">
+              <motion.p style={{ clipPath: title }} className="font-script text-4xl text-pen">Minggu ini</motion.p>
+              <dl className="relative mt-5 grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4 lg:gap-x-8">
+                {facts.map((f, i) => <BoardNote key={f.k} f={f} look={looks[i]} i={i} p={p} />)}
+                {/* the marker rings the last note */}
+                <svg viewBox="0 0 100 60" fill="none" preserveAspectRatio="none" aria-hidden="true" className="pointer-events-none absolute -bottom-3 -right-3 z-20 h-[calc(50%+1.5rem)] w-[calc(50%-0.5rem+1.5rem)] lg:h-[calc(100%+1.5rem)] lg:w-[calc(25%-1.5rem+1.5rem)]">
+                  <motion.path d="M52 4C20 2 3 14 4 31c1 19 30 26 54 25 24-1 39-11 38-27C95 11 72 2 44 6" stroke="var(--pen)" strokeWidth="1.6" strokeLinecap="round" vectorEffect="non-scaling-stroke" style={{ pathLength: ring, opacity: ring }} />
+                </svg>
+              </dl>
+            </div>
+            </div>
+            {/* the marker tray under the board: a groove with two markers resting in it */}
+            <div aria-hidden="true" className="neu-inset-sm mx-auto mt-4 flex h-6 w-2/3 items-center justify-end gap-3 rounded-full px-5">
+              <span className="neu-raised-sm flex h-3 w-14 items-center justify-end rounded-full pr-0.5"><span className="h-2 w-3 rounded-full bg-pen" /></span>
+              <span className="neu-raised-sm flex h-3 w-12 items-center justify-end rounded-full pr-0.5"><span className="h-2 w-3 rounded-full bg-redink" /></span>
+            </div>
           </motion.div>
-        ))}
-      </dl>
-      {drag && <p className="mt-4 text-right font-serif text-sm text-ink-soft">psst, catatannya bisa digeser</p>}
-    </>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -198,7 +265,7 @@ export function MoodDemo() {
         ))}
       </div>
       <AnimatePresence mode="wait" initial={false}>
-        <motion.p key={pick} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2 }} className="mt-3 font-serif text-[1.05rem] leading-snug text-ink">
+        <motion.p key={pick} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2 }} className="mt-3 text-[1.05rem] leading-snug text-ink">
           {reply}
         </motion.p>
       </AnimatePresence>

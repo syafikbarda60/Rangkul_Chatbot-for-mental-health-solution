@@ -42,7 +42,7 @@ export default function Asesmen() {
             <div className="mt-4 h-2.5 overflow-hidden rounded-full bg-line"><div className="h-full rounded-full bg-pen" style={{ width: `${(result.score / (total * 3)) * 100}%` }} /></div>
             <p className="mt-4 leading-relaxed">{lvl.note}</p>
             <div className="mt-6 flex flex-wrap gap-2">
-              <Link href="/konsultasi" className={btn.primary}>Jadwalkan konsultasi</Link>
+              <Link href="/konsultasi" className={btn.primary}>Cari psikolog terdekat</Link>
               <Link href="/curhat" className={btn.ghost}>Ceritakan ke Rangkul</Link>
               <Button onClick={() => setCode(null)} variant="ghost" size="sm">Kembali</Button>
             </div>

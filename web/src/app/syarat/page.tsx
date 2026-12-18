@@ -51,7 +51,7 @@ export default function Syarat() {
       <ol className="mt-8 space-y-8">
         {SECTIONS.map(([title, paragraphs], i) => (
           <li key={title}>
-            <h2 className="text-lg font-medium"><span className="mr-2 font-serif text-pen">{i + 1}.</span>{title}</h2>
+            <h2 className="text-lg font-medium"><span className="mr-2 text-pen">{i + 1}.</span>{title}</h2>
             <div className="mt-2 space-y-2 leading-relaxed text-ink-soft">{paragraphs.map((p) => <p key={p}>{p}</p>)}</div>
           </li>
         ))}

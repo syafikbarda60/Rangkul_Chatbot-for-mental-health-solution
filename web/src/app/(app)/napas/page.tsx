@@ -121,7 +121,7 @@ export default function BreathingPage() {
           </div>
 
           <div className="text-center" aria-live="polite">
-            <p className="font-serif text-[2.4rem] leading-none sm:text-5xl">{label}</p>
+            <p className="font-display text-[2.4rem] font-semibold leading-none sm:text-5xl">{label}</p>
             <p className="mt-2 h-6 text-lg tabular-nums text-white/75">{left !== null ? (mode === "guide" ? left : `${left} detik`) : ""}</p>
             {mode === "guide" && <Button onClick={run ? stop : start} className="mt-3 xl:hidden">{run ? "Berhenti" : done ? "Ulangi" : "Mulai"}</Button>}
           </div>
@@ -145,7 +145,7 @@ export default function BreathingPage() {
                       className={`w-full rounded-2xl px-3.5 py-2.5 text-left transition-shadow ${pid === p ? "neu-inset-sm" : "neu-raised-sm hover:-translate-y-px"}`}>
                       <span className="flex items-baseline justify-between gap-2">
                         <span className={`text-sm font-medium ${pid === p ? "text-pen" : ""}`}>{PATTERNS[p].name}</span>
-                        <span className="font-serif text-sm text-ink-soft">{PATTERNS[p].rhythm}</span>
+                        <span className="text-sm text-ink-soft">{PATTERNS[p].rhythm}</span>
                       </span>
                       <span className="mt-0.5 block text-xs leading-snug text-ink-soft">{PATTERNS[p].when}</span>
                     </button>
@@ -173,7 +173,7 @@ export default function BreathingPage() {
           <div className={`${panel} p-4`}>
             {done ? (
               <>
-                <p className="font-serif text-xl leading-snug">{done} putaran selesai. Bagaimana rasanya sekarang?</p>
+                <p className="font-display text-xl font-semibold leading-snug">{done} putaran selesai. Bagaimana rasanya sekarang?</p>
                 <Link href="/jurnal" className={`${buttonVariants({ variant: "outline", size: "sm" })} mt-3`}><Icon name="journal" size={16} /> Catat di jurnal</Link>
               </>
             ) : (

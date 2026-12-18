@@ -14,7 +14,6 @@ import { buttonVariants } from "../ui/button";
 import { preloadLanding } from "./preload";
 
 export interface Chapter { id: string; label: string }
-export const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 
 
 const L = "/landing/hero/";
@@ -64,13 +63,22 @@ const DROP_TOP = 3.43; // model units: where the Intro droplet starts (asset not
 function LogoDraw({ drop }: { drop: boolean }) {
   return (
     <svg viewBox="0 0 64 64" className={`op-logo ${drop ? "op-logo-drop" : ""}`} aria-hidden="true">
+      <defs>
+        <linearGradient id="op-arm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3d5cf5" /><stop offset="1" stopColor="#3346d3" /></linearGradient>
+        <linearGradient id="op-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#18c79b" /><stop offset="1" stopColor="#19a2ad" /></linearGradient>
+        <linearGradient id="op-sun" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#ffcb3d" /><stop offset="1" stopColor="#ffad0d" /></linearGradient>
+      </defs>
       <g className="op-frame">
-        <rect className="op-tile" width="64" height="64" rx="16" fill="#3346d3" />
-        <path className="op-line" pathLength={1} d="M23 19C14.5 25 14.5 39 23 45" fill="none" stroke="#fff" strokeWidth={5.2} strokeLinecap="round" />
-        <path className="op-line op-line-r" pathLength={1} d="M41 19C49.5 25 49.5 39 41 45" fill="none" stroke="#fff" strokeWidth={5.2} strokeLinecap="round" />
-        <path className="op-arc" pathLength={1} d="M25.5 15.5C29.5 12.6 34.5 12.6 38.5 15.5" fill="none" stroke="#f5e663" strokeWidth={4.42} strokeLinecap="round" />
+        <path className="op-line" pathLength={1} d="M18.8 16.6A22 22 0 0 0 19.6 49.4" fill="none" stroke="url(#op-arm)" strokeWidth={8} strokeLinecap="round" />
+        <path className="op-line op-line-r" pathLength={1} d="M45.2 16.6A22 22 0 0 1 44.4 49.4" fill="none" stroke="url(#op-arm)" strokeWidth={8} strokeLinecap="round" />
+        <g className="op-body">
+          <path d="M19.3 31.4C19.3 39.6 24.6 43.2 32 43.2S44.7 39.6 44.7 31.4" fill="none" stroke="url(#op-body)" strokeWidth={4.2} strokeLinecap="round" />
+          <path d="M24.6 41.2C27 43.6 26.9 50 21.7 54.2Q32 57.4 42.3 54.2C37.1 50 37 43.6 39.4 41.2Z" fill="url(#op-body)" />
+        </g>
+        <path className="op-arc" pathLength={1} d="M23.6 11.6Q32 6.6 40.4 11.6" fill="none" stroke="url(#op-sun)" strokeWidth={4.6} strokeLinecap="round" />
       </g>
-      <circle className="op-dot" cx="32" cy="32" r="5.4" fill="#fff" />
+      {/* the head: it becomes the slime's droplet */}
+      <circle className="op-dot" cx="32" cy="32.4" r="7" fill="url(#op-arm)" />
     </svg>
   );
 }
@@ -225,25 +233,25 @@ export function OpeningScene({ chapters }: { chapters: Chapter[] }) {
               <p className="text-xs font-medium uppercase tracking-[0.2em] text-white/85">Rangkul · web app untuk minggu yang sibuk</p>
               <h1 id="hero-h" className="mt-3 text-[clamp(2.8rem,7.2vw,7.4rem)] font-medium leading-[0.92]">
                 <span className="block">Planner task</span>
-                <span className="block md:pr-[3vw] md:text-right">dan teman <em className="font-serif text-[1.14em] font-normal text-stabilo">curhat</em></span>
+                <span className="block md:pr-[3vw] md:text-right">dan teman <em className="font-script text-[1.12em] font-normal not-italic text-stabilo">curhat</em></span>
               </h1>
             </div>
             <div className="mt-5 md:absolute md:inset-x-0 md:bottom-[7vh] md:mt-0">
               <div className="wrap flex items-end justify-between gap-8">
                 <div className="max-w-sm rounded-2xl border border-white/25 bg-[#151b2b]/45 p-5 backdrop-blur-[3px] [text-shadow:none]">
-                  <p className="font-serif text-xl leading-tight text-white/90">Task, kalender, jurnal, dan teman curhat AI. Gratis untuk siapa saja.</p>
+                  <p className="text-lg leading-snug text-white/90">Task, kalender, jurnal, dan teman curhat AI. Gratis untuk siapa saja.</p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     <Link href="/daftar" className={buttonVariants({ size: "sm" })}>Buat akun gratis</Link>
                     <Link href="/masuk" className="inline-flex h-8 items-center rounded-full border border-white/35 px-3 text-[0.8rem] font-medium transition-colors hover:bg-white/10">Masuk</Link>
                   </div>
                 </div>
                 <nav aria-label="Isi halaman" className="hidden w-52 lg:block">
-                  <p className="font-serif text-lg italic text-white/80">Daftar isi</p>
+                  <p className="font-script text-2xl text-white/85">Daftar isi</p>
                   <ol className="mt-2 space-y-0.5 text-sm">
-                    {chapters.map((c, i) => (
+                    {chapters.map((c) => (
                       <li key={c.id}>
                         <a href={`#${c.id}`} className="group flex items-baseline gap-2 font-medium transition-colors hover:text-stabilo">
-                          <span className="w-7 font-serif text-white/60">{ROMAN[i]}</span>{c.label}
+                          {c.label}
                           <span className="flex-1 border-b border-dotted border-white/30 group-hover:border-stabilo/60" />
                         </a>
                       </li>
@@ -270,7 +278,7 @@ export function OpeningScene({ chapters }: { chapters: Chapter[] }) {
         )}
 
         {!reduced && at("done") && (
-          <motion.p aria-hidden="true" style={{ opacity: hint }} className="absolute inset-x-0 bottom-5 z-10 text-center font-serif text-sm text-white/60">gulir pelan-pelan</motion.p>
+          <motion.p aria-hidden="true" style={{ opacity: hint }} className="absolute inset-x-0 bottom-5 z-10 text-center font-script text-xl text-white/75">gulir pelan-pelan</motion.p>
         )}
 
         {/* the night tears open onto the paper page */}
@@ -301,16 +309,15 @@ export function ChapterRail({ chapters }: { chapters: Chapter[] }) {
 
   return (
     <nav aria-label="Bab" className={`fixed inset-y-0 left-0 z-30 hidden w-64 flex-col justify-center gap-9 pl-8 pr-6 pt-16 transition-opacity duration-500 lg:flex ${shown ? "opacity-100" : "pointer-events-none opacity-0"}`}>
-      <p className="text-[1.7rem] font-semibold leading-[1.1] tracking-tight">Task tertata,<br /><span className="bg-[linear-gradient(transparent_58%,var(--color-stabilo-wash)_58%)] px-0.5 text-pen">hati lega.</span></p>
+      <p className="font-script text-[2.1rem] leading-[1.05]">Plan it.<br />Feel it.<br /><span className="bg-[linear-gradient(transparent_58%,var(--color-stabilo-wash)_58%)] px-0.5 text-pen">Live it.</span></p>
       <div>
       <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">Daftar isi</p>
       <ol className="space-y-1.5">
-        {chapters.map((c, i) => {
+        {chapters.map((c) => {
           const on = c.id === active;
           return (
             <li key={c.id}>
               <a href={`#${c.id}`} aria-current={on ? "true" : undefined} className={`flex items-baseline gap-2.5 text-lg font-medium transition-[color,transform] duration-300 ${on ? "translate-x-1.5 text-ink" : "text-ink/40 hover:text-ink/75"}`}>
-                <span className={`font-serif text-base ${on ? "text-pen" : ""}`}>{ROMAN[i]}</span>
                 {c.label}
                 <span className={`flex-1 border-b border-dotted ${on ? "border-ink/40" : "border-transparent"}`} />
               </a>
