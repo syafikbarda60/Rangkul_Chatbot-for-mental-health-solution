@@ -5,6 +5,7 @@ import {
   buildGoogleAuthUrl,
   getGoogleConfig,
   newOAuthState,
+  publicOrigin,
 } from "@/lib/server/oauth";
 
 const COOKIE_BASE = {
@@ -18,6 +19,7 @@ const COOKIE_BASE = {
 // GET /api/auth/google?lanjut=/dashboard — set state CSRF + tujuan, lalu redirect ke Google.
 export async function GET(req: Request) {
   const url = new URL(req.url);
+  const origin = publicOrigin(url.origin);
   const rawNext =
     url.searchParams.get("lanjut") ?? url.searchParams.get("next") ?? "/dashboard";
   const next = rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/dashboard";
@@ -33,7 +35,7 @@ export async function GET(req: Request) {
     return res;
   } catch {
     return NextResponse.redirect(
-      new URL(`/masuk?error=${encodeURIComponent("Login Google belum dikonfigurasi.")}`, url.origin)
+      new URL(`/masuk?error=${encodeURIComponent("Login Google belum dikonfigurasi.")}`, origin)
     );
   }
 }

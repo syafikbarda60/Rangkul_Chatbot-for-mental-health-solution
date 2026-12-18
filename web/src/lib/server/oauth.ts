@@ -9,6 +9,15 @@ const USERINFO_URL = "https://www.googleapis.com/oauth2/v3/userinfo";
 export const OAUTH_STATE_COOKIE = "rangkul_oauth_state";
 export const OAUTH_NEXT_COOKIE = "rangkul_oauth_next";
 
+export function publicOrigin(requestOrigin: string): string {
+  const redirectUri = (process.env.GOOGLE_REDIRECT_URI ?? "").trim();
+  try {
+    return redirectUri ? new URL(redirectUri).origin : requestOrigin;
+  } catch {
+    return requestOrigin;
+  }
+}
+
 export type GoogleProfile = {
   sub: string;
   email: string;
