@@ -16,6 +16,7 @@ import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Button } from "@/components/ui/button";
 
 const IPK_SEARCH = "https://data.ipkindonesia.or.id/cari-psikolog/";
+const PAGE_SIZE = 6;
 
 const STEPS = [
   { n: "1", title: "Mulai dari psikolog", text: "Psikolog klinis di rumah sakit, puskesmas, atau biro psikologi. Untuk konsultasi dan terapi." },
@@ -32,6 +33,7 @@ export default function Konsultasi() {
   const [locating, setLocating] = useState(false);
   const [chosen, setChosen] = useState<string | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
 
   useEffect(() => {
     api<{ cities: HelpCity[] }>("/help")
@@ -47,7 +49,9 @@ export default function Konsultasi() {
   const all = useMemo(() => places(cities ?? []), [cities]);
   const city = cities?.find((c) => c.slug === citySlug) ?? null;
   const origin: LatLng | null = me ?? (city?.lat != null && city.lng != null ? { lat: city.lat, lng: city.lng } : null);
-  const list = useMemo(() => (origin ? nearest(all, origin, 12) : []), [all, origin?.lat, origin?.lng]); // eslint-disable-line react-hooks/exhaustive-deps
+  const list = useMemo(() => (origin ? nearest(all, origin, all.length) : []), [all, origin?.lat, origin?.lng]); // eslint-disable-line react-hooks/exhaustive-deps
+  const pageCount = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+  const visibleList = list.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
   const focus = useMemo(() => (origin ? { ...origin, zoom: me ? 12 : 11 } : null), [origin?.lat, origin?.lng, me]); // eslint-disable-line react-hooks/exhaustive-deps
   // The city whose psychologists to count: the chosen one, or the one the nearest place is in.
   const here = city ?? (list[0] ? cities?.find((c) => c.slug === list[0].citySlug) : null) ?? null;
@@ -57,7 +61,7 @@ export default function Konsultasi() {
     setLocating(true);
     setError("");
     navigator.geolocation.getCurrentPosition(
-      (p) => { setMe({ lat: p.coords.latitude, lng: p.coords.longitude }); setLocating(false); },
+      (p) => { setMe({ lat: p.coords.latitude, lng: p.coords.longitude }); setPage(1); setLocating(false); },
       () => { setError("Lokasi tidak diizinkan. Pilih kotamu saja."); setLocating(false); },
       { timeout: 10000, maximumAge: 6e5 },
     );
@@ -87,7 +91,7 @@ export default function Konsultasi() {
         <Button onClick={locate} disabled={locating}><Icon name="pin" size={18} /> {locating ? "Mencari lokasimu..." : me ? "Perbarui lokasiku" : "Pakai lokasiku"}</Button>
         <label className="min-w-56 flex-1 text-sm font-medium">
           <span className="mb-1 block text-ink-soft">atau pilih kota</span>
-          <NativeSelect value={citySlug} onChange={(e) => { setChosen(e.target.value); setMe(null); setPicked(null); }} className="w-full" aria-label="Kota">
+          <NativeSelect value={citySlug} onChange={(e) => { setChosen(e.target.value); setMe(null); setPicked(null); setPage(1); }} className="w-full" aria-label="Kota">
             <NativeSelectOption value="">{cities ? "Pilih kota..." : "Memuat daftar kota..."}</NativeSelectOption>
             {provinces.map((p) => (
               <optgroup key={p} label={p}>
@@ -120,7 +124,7 @@ export default function Konsultasi() {
             </div>
           )}
           <ul className="space-y-3">
-            {list.map((p) => (
+             {visibleList.map((p) => (
               <li key={p.id}>
                 <div className={`rounded-2xl p-4 transition-[box-shadow] duration-150 ${picked === p.id ? "neu-inset" : "neu-raised"}`}>
                   <div className="flex items-start gap-3">
@@ -144,9 +148,20 @@ export default function Konsultasi() {
                   {p.approx && <p className="mt-2 text-xs text-ink-soft">Titik persisnya belum ada di peta; jarak dihitung dari pusat kota.</p>}
                 </div>
               </li>
-            ))}
-          </ul>
-        </section>
+             ))}
+           </ul>
+           {list.length > PAGE_SIZE && (
+             <nav aria-label="Pagination layanan terdekat" className="mt-4 flex items-center justify-between gap-3">
+               <Button type="button" variant="outline" onClick={() => setPage((current) => Math.max(1, current - 1))} disabled={page === 1}>
+                 Sebelumnya
+               </Button>
+               <span className="text-sm text-ink-soft" aria-live="polite">Halaman {page} dari {pageCount}</span>
+               <Button type="button" variant="outline" onClick={() => setPage((current) => Math.min(pageCount, current + 1))} disabled={page === pageCount}>
+                 Berikutnya
+               </Button>
+             </nav>
+           )}
+         </section>
       </div>
 
       <section aria-label="Bantuan darurat" className={`${panel} mt-6 p-5`}>

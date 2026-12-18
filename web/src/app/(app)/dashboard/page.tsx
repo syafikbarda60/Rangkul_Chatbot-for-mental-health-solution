@@ -223,6 +223,31 @@ export default function Dashboard() {
               </ul>
             )}
           </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Agenda</CardTitle>
+              <Link href="/tugas?view=kalender" className={buttonVariants({ variant: "ghost", size: "sm" })}>Buka kalender</Link>
+            </CardHeader>
+            {agenda.length === 0 ? (
+              <p className="py-4 text-sm text-ink-soft">Belum ada blok belajar. Minta Rangkul membagi waktumu di Curhat.</p>
+            ) : (
+              <ul className="space-y-2.5">
+                {agenda.map((a) => (
+                  <li key={a.id} className="neu-inset-sm flex gap-3 rounded-2xl p-3">
+                    <div className="w-14 shrink-0 text-center">
+                      <p className="text-xs font-semibold capitalize text-ink-soft">{fmtDayShort(a.start)}</p>
+                      <p className="text-lg font-medium leading-tight tabular-nums">{fmtTime(a.start)}</p>
+                    </div>
+                    <div className="min-w-0">
+                      <p className="truncate font-medium">{a.title}</p>
+                      <p className="text-xs text-ink-soft">{a.kind}, sampai {fmtTime(a.end)}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Card>
         </div>
 
         <div className="space-y-5">
@@ -267,31 +292,6 @@ export default function Dashboard() {
             <div className="flex gap-2 text-center text-[0.7rem] capitalize text-ink-soft">
               {study.map((d, i) => <span key={i} className={`flex-1 ${i === 0 ? "font-semibold text-ink" : ""}`}>{fmtDayShort(d.day)}</span>)}
             </div>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle>Agenda</CardTitle>
-              <Link href="/tugas?view=kalender" className={buttonVariants({ variant: "ghost", size: "sm" })}>Buka kalender</Link>
-            </CardHeader>
-            {agenda.length === 0 ? (
-              <p className="py-4 text-sm text-ink-soft">Belum ada blok belajar. Minta Rangkul membagi waktumu di Curhat.</p>
-            ) : (
-              <ul className="space-y-2.5">
-                {agenda.map((a) => (
-                  <li key={a.id} className="neu-inset-sm flex gap-3 rounded-2xl p-3">
-                    <div className="w-14 shrink-0 text-center">
-                      <p className="text-xs font-semibold capitalize text-ink-soft">{fmtDayShort(a.start)}</p>
-                      <p className="text-lg font-medium leading-tight tabular-nums">{fmtTime(a.start)}</p>
-                    </div>
-                    <div className="min-w-0">
-                      <p className="truncate font-medium">{a.title}</p>
-                      <p className="text-xs text-ink-soft">{a.kind}, sampai {fmtTime(a.end)}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
           </Card>
 
           {/* Advice for next week, read from the last seven days (it was the weekly-summary page) */}
