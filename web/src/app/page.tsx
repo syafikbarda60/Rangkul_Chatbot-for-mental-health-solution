@@ -53,7 +53,7 @@ const SAFETY: { i: IconName; t: string; d: string }[] = [
 function Thing({ o, className }: { o: Obj; className: string }) {
   return (
     <div data-float className={className}>
-      <ModelView turn src={o.src} label="" loop={o.loop} intro={o.intro} tap={o.tap} every={o.every} tilt={o.tilt ?? 0.2} zoom={o.zoom ?? 1.1} fallback={null} />
+      <ModelView turn src={o.src} label="" loop={o.loop} intro={o.intro} tap={o.tap} every={o.every} tilt={o.tilt ?? 0.2} zoom={o.zoom ?? 0.85} fallback={null} />
     </div>
   );
 }
