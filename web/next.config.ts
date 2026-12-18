@@ -6,15 +6,20 @@ const nextConfig: NextConfig = {
   // The landing's paintings and 3D models stay in the browser cache, so a return visit loads nothing again.
   // ponytail: a week, not "immutable", since the file names carry no hash; rename a file to push a change sooner.
   async headers() {
-    return [{ source: "/:dir(landing|models)/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }] }];
-  },
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
+    return [
+      {
+        source: "/:dir(landing|models)/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=604800, stale-while-revalidate=86400",
+          },
+        ],
       },
-    },
+    ];
+  },
+  experimental: {
+    turbopackPluginRuntimeStrategy: "workerThreads",
   },
 };
 
